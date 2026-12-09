@@ -29,6 +29,6 @@
   - `原创_千禧年规则怪谈/scripts/validate_timeline.py`、`generate_procedural_assets.mjs`、`smoke_test_studio.mjs`、`build_audio.py`、`render_video.mjs`
   - `原创_千禧年规则怪谈/output/ep01_final.mp4`、`output/ep01_qa_sheet.jpg`
 
-- **Git 提交**：待提交
+- **Git 提交**：`39fa518 feat: build 2008 02:47 XP screenlife studio and render ep01`
 
 ---
