@@ -1,0 +1,599 @@
+import argparse
+import array
+import json
+import math
+import random
+import struct
+import wave
+from pathlib import Path
+
+SAMPLE_RATE = 44100
+TWO_PI = 2.0 * math.pi
+
+
+def db_to_amp(db):
+    return math.pow(10.0, db / 20.0)
+
+
+def mix_mono(left, right, kernel, start_sec, gain=1.0, pan=0.0, hard_cut_sample=None):
+    s0 = int(round(start_sec * SAMPLE_RATE))
+    limit = hard_cut_sample if hard_cut_sample is not None else len(left)
+    limit = min(limit, len(left))
+    if s0 >= limit:
+        return
+    p = max(-1.0, min(1.0, pan))
+    lg = gain * math.sqrt(0.5 * (1.0 - p))
+    rg = gain * math.sqrt(0.5 * (1.0 + p))
+    end = min(limit, s0 + len(kernel))
+    for idx in range(max(0, s0), end):
+        v = kernel[idx - s0]
+        left[idx] += v * lg
+        right[idx] += v * rg
+
+
+def make_key_click(rng, heavy=False, mechanical_uniform=False):
+    dur = 0.068 if heavy else 0.050
+    n = int(SAMPLE_RATE * dur)
+    buf = array.array("f", [0.0] * n)
+    if mechanical_uniform:
+        f_body = 420.0
+        f_click = 3150.0
+        gain = 0.34
+    else:
+        f_body = rng.uniform(205.0, 275.0) if heavy else rng.uniform(340.0, 540.0)
+        f_click = rng.uniform(1650.0, 2350.0) if heavy else rng.uniform(2450.0, 4100.0)
+        gain = 0.44 if heavy else 0.27
+    rel_idx = int(SAMPLE_RATE * (0.032 if heavy else 0.022))
+    lp = 0.0
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        w = rng.uniform(-1.0, 1.0)
+        lp = lp * 0.68 + w * 0.32
+        hp = w - lp
+        trans = math.exp(-t * 370.0) * (hp * 0.72 + math.sin(TWO_PI * f_click * t) * 0.36)
+        body = math.exp(-t * (88.0 if heavy else 140.0)) * math.sin(TWO_PI * f_body * t) * 0.55
+        s = trans + body
+        if i >= rel_idx:
+            tr = (i - rel_idx) / SAMPLE_RATE
+            s += math.exp(-tr * 300.0) * hp * 0.22
+        buf[i] = s * gain
+    return buf
+
+
+def make_mouse_click(rng, double=False):
+    dur = 0.21 if double else 0.09
+    n = int(SAMPLE_RATE * dur)
+    buf = array.array("f", [0.0] * n)
+    offsets = (0.0, 0.105) if double else (0.0,)
+    for off in offsets:
+        s0 = int(off * SAMPLE_RATE)
+        sub_n = int(0.085 * SAMPLE_RATE)
+        up_idx = int(0.048 * SAMPLE_RATE)
+        lp = 0.0
+        for k in range(sub_n):
+            if s0 + k >= n:
+                break
+            t = k / SAMPLE_RATE
+            w = rng.uniform(-1.0, 1.0)
+            lp = lp * 0.55 + w * 0.45
+            hp = w - lp
+            s = math.exp(-t * 560.0) * (hp * 0.68 + math.sin(TWO_PI * 3650.0 * t) * 0.45) * 0.36
+            if k >= up_idx:
+                tu = (k - up_idx) / SAMPLE_RATE
+                s += math.exp(-tu * 650.0) * (hp * 0.52 + math.sin(TWO_PI * 4350.0 * tu) * 0.34) * 0.22
+            buf[s0 + k] += s
+    return buf
+
+
+def make_oo_didi():
+    dur = 0.34
+    n = int(SAMPLE_RATE * dur)
+    buf = array.array("f", [0.0] * n)
+    for idx_p, start in enumerate((0.0, 0.095, 0.19)):
+        s0 = int(start * SAMPLE_RATE)
+        plen = int(0.068 * SAMPLE_RATE)
+        base_f = 1320.0 + idx_p * 75.0
+        for k in range(plen):
+            if s0 + k >= n:
+                break
+            t = k / SAMPLE_RATE
+            env = min(1.0, t / 0.004) * math.exp(-t * 46.0)
+            f0 = base_f + 160.0 * (t / 0.068)
+            sig = (
+                0.68 * math.sin(TWO_PI * f0 * t)
+                + 0.24 * math.sin(TWO_PI * f0 * 2.0 * t)
+                + 0.08 * math.sin(TWO_PI * f0 * 3.0 * t)
+            )
+            buf[s0 + k] += sig * env * 0.45
+    return buf
+
+
+def make_mascot_alert(pitch_mult=1.0):
+    dur = 0.38
+    n = int(SAMPLE_RATE * dur)
+    buf = array.array("f", [0.0] * n)
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        pop = math.exp(-t * 180.0) * math.sin(TWO_PI * (780.0 + 900.0 * math.exp(-t * 90.0)) * t) * 0.55
+        chime_env = min(1.0, t / 0.004) * math.exp(-t * 14.0)
+        f1 = 1046.5 * pitch_mult
+        f2 = 1396.9 * pitch_mult
+        chime = (0.52 * math.sin(TWO_PI * f1 * t) + 0.38 * math.sin(TWO_PI * f2 * t + 0.4)) * chime_env
+        buf[i] = (pop + chime) * 0.55
+    return buf
+
+
+def make_paper_restore(rng):
+    dur = 0.36
+    n = int(SAMPLE_RATE * dur)
+    buf = array.array("f", [0.0] * n)
+    lp = 0.0
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        w = rng.uniform(-1.0, 1.0)
+        lp = lp * 0.42 + w * 0.58
+        bp = w - lp
+        burst1 = math.exp(-((t - 0.05) ** 2) / 0.0012)
+        burst2 = math.exp(-((t - 0.14) ** 2) / 0.0025)
+        burst3 = math.exp(-((t - 0.24) ** 2) / 0.0030)
+        env = 0.85 * burst1 + 0.65 * burst2 + 0.45 * burst3
+        tonal = math.sin(TWO_PI * (520.0 + 280.0 * t) * t) * 0.15
+        buf[i] = (bp * 0.78 + tonal) * env * 0.52
+    return buf
+
+
+def make_xp_critical_stop():
+    dur = 0.44
+    n = int(SAMPLE_RATE * dur)
+    buf = array.array("f", [0.0] * n)
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        atk = min(1.0, t / 0.003)
+        d_low = math.exp(-t * 10.5)
+        d_hi = math.exp(-t * 26.0)
+        low = (
+            0.56 * math.sin(TWO_PI * 156.0 * t)
+            + 0.44 * math.sin(TWO_PI * 208.0 * t)
+            + 0.32 * math.sin(TWO_PI * 312.0 * t)
+        ) * d_low
+        hi = (
+            0.30 * math.sin(TWO_PI * 624.0 * t)
+            + 0.18 * math.sin(TWO_PI * 936.0 * t)
+        ) * d_hi
+        buf[i] = (low + hi) * atk * 0.52
+    return buf
+
+
+def make_ctrl_a_shock(rng):
+    dur = 1.45
+    n = int(SAMPLE_RATE * dur)
+    buf = array.array("f", [0.0] * n)
+    lp = 0.0
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        atk = min(1.0, t / 0.008)
+        f_drop = 62.0 + 78.0 * math.exp(-t * 4.5)
+        sub = math.sin(TWO_PI * f_drop * t) * math.exp(-t * 2.4) * 0.62
+        metallic = (
+            math.sin(TWO_PI * 418.0 * t) * 0.22
+            + math.sin(TWO_PI * 611.0 * t) * 0.18
+            + math.sin(TWO_PI * 1288.0 * t) * 0.11
+        ) * math.exp(-t * 3.8)
+        w = rng.uniform(-1.0, 1.0)
+        lp = lp * 0.75 + w * 0.25
+        whoosh = (w - lp) * math.exp(-t * 11.0) * 0.25
+        buf[i] = (sub + metallic + whoosh) * atk * 0.68
+    return buf
+
+
+def make_hijack_snap(rng):
+    dur = 0.24
+    n = int(SAMPLE_RATE * dur)
+    buf = array.array("f", [0.0] * n)
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        env = min(1.0, t / 0.004) * math.exp(-t * 19.0)
+        freq = 1480.0 - 1120.0 * min(1.0, t / 0.14)
+        zap = math.sin(TWO_PI * freq * t) * 0.55 + rng.uniform(-1.0, 1.0) * math.exp(-t * 35.0) * 0.28
+        buf[i] = zap * env * 0.48
+    return buf
+
+
+def add_cold_open_buzz(left, right, dur_sec, gain_amp, rng):
+    # 0:00 -> 0:04.0 harsh CRT degauss hum + high-freq electronic beep, zero-tail hard cut at 4.0s
+    end_sample = min(len(left), int(round(min(4.0, dur_sec) * SAMPLE_RATE)))
+    for i in range(end_sample):
+        t = i / SAMPLE_RATE
+        atk = min(1.0, t / 0.012)
+        degauss = math.exp(-t * 0.85) * (
+            0.48 * math.sin(TWO_PI * 100.0 * t)
+            + 0.30 * math.sin(TWO_PI * 50.0 * t)
+            + 0.20 * math.sin(TWO_PI * 200.0 * t)
+        )
+        pulse = 1.0 if int(t * 7.5) % 2 == 0 else 0.38
+        beep_l = (0.34 * math.sin(TWO_PI * 3480.0 * t) + 0.18 * math.sin(TWO_PI * 5200.0 * t)) * pulse
+        beep_r = (0.34 * math.sin(TWO_PI * 3492.0 * t) + 0.18 * math.sin(TWO_PI * 5212.0 * t)) * pulse
+        static = rng.uniform(-1.0, 1.0) * 0.08 * math.exp(-t * 0.4)
+        left[i] += (degauss + beep_l + static) * atk * gain_amp
+        right[i] += (degauss + beep_r - static) * atk * gain_amp
+
+
+def add_room_tone(left, right, start_sec, end_sec, drop_sec, rng):
+    tile_n = SAMPLE_RATE * 2
+    tile_l = array.array("f", [0.0] * tile_n)
+    tile_r = array.array("f", [0.0] * tile_n)
+    b0 = b1 = 0.0
+    c0 = c1 = 0.0
+    base_amp = db_to_amp(-48.5)
+    for i in range(tile_n):
+        t = i / SAMPLE_RATE
+        w1 = rng.uniform(-1.0, 1.0)
+        w2 = rng.uniform(-1.0, 1.0)
+        b0 = 0.94 * b0 + 0.06 * w1
+        b1 = 0.84 * b1 + 0.16 * b0
+        c0 = 0.94 * c0 + 0.06 * w2
+        c1 = 0.84 * c1 + 0.16 * c0
+        fan = 0.22 * math.sin(TWO_PI * 120.0 * t) + 0.12 * math.sin(TWO_PI * 240.0 * t)
+        tile_l[i] = (b1 * 1.8 + fan) * base_amp
+        tile_r[i] = (c1 * 1.8 + fan * 0.95) * base_amp
+
+    s0 = int(round(start_sec * SAMPLE_RATE))
+    s1 = min(len(left), int(round(end_sec * SAMPLE_RATE)))
+    drop_s0 = int(round(drop_sec * SAMPLE_RATE))
+    drop_s1 = int(round((drop_sec + 2.2) * SAMPLE_RATE))
+
+    chunk = 2205  # 50ms envelope steps
+    for pos in range(s0, s1, chunk):
+        cend = min(s1, pos + chunk)
+        env = 0.35 if (drop_s0 <= pos <= drop_s1) else (0.72 if pos > drop_s1 else 1.0)
+        for idx in range(pos, cend):
+            ti = idx % tile_n
+            left[idx] += tile_l[ti] * env
+            right[idx] += tile_r[ti] * env
+
+
+def add_sub_bass_drone(left, right, start_sec, dur_sec, gain_amp, hard_cut_sample, rng):
+    tile_n = SAMPLE_RATE * 2
+    tile_l = array.array("f", [0.0] * tile_n)
+    tile_r = array.array("f", [0.0] * tile_n)
+    lp_l = 0.0
+    lp_r = 0.0
+    for i in range(tile_n):
+        t = i / SAMPLE_RATE
+        w1 = rng.uniform(-1.0, 1.0)
+        w2 = rng.uniform(-1.0, 1.0)
+        lp_l = 0.985 * lp_l + 0.015 * w1
+        lp_r = 0.985 * lp_r + 0.015 * w2
+        sub_l = (
+            0.52 * math.sin(TWO_PI * 52.0 * t)
+            + 0.30 * math.sin(TWO_PI * 78.0 * t)
+            + 0.18 * math.sin(TWO_PI * 104.5 * t)
+            + lp_l * 0.65
+        )
+        sub_r = (
+            0.52 * math.sin(TWO_PI * 52.5 * t)
+            + 0.30 * math.sin(TWO_PI * 77.5 * t)
+            + 0.18 * math.sin(TWO_PI * 104.0 * t)
+            + lp_r * 0.65
+        )
+        tile_l[i] = sub_l * gain_amp * 0.48
+        tile_r[i] = sub_r * gain_amp * 0.48
+
+    s0 = int(round(start_sec * SAMPLE_RATE))
+    s1 = min(hard_cut_sample, int(round((start_sec + dur_sec) * SAMPLE_RATE)))
+    fade_in = int(1.6 * SAMPLE_RATE)
+    fade_out = int(1.2 * SAMPLE_RATE)
+    chunk = 2205
+    for pos in range(s0, s1, chunk):
+        cend = min(s1, pos + chunk)
+        env = 1.0
+        if pos - s0 < fade_in:
+            env *= (pos - s0) / max(1, fade_in)
+        if s1 - pos < fade_out and s1 < hard_cut_sample:
+            env *= (s1 - pos) / max(1, fade_out)
+        for idx in range(pos, cend):
+            ti = idx % tile_n
+            left[idx] += tile_l[ti] * env
+            right[idx] += tile_r[ti] * env
+
+
+def add_ttplayer_melody(left, right, start_sec, dur_sec, gain_amp, hard_cut_sample, rng):
+    # 3s gentle retro 2007 synth melody, then swallowed after 2.0s by Wave Out Mix electrical hum
+    notes = [
+        (0.00, 0.42, 523.25),  # C5
+        (0.42, 0.42, 659.25),  # E5
+        (0.84, 0.46, 783.99),  # G5
+        (1.30, 0.48, 659.25),  # E5
+        (1.78, 0.50, 587.33),  # D5
+        (2.28, 0.55, 493.88),  # B4
+        (2.83, 0.70, 523.25),  # C5
+    ]
+    s0 = int(round(start_sec * SAMPLE_RATE))
+    n = int(round(dur_sec * SAMPLE_RATE))
+    end = min(hard_cut_sample, s0 + n)
+
+    for onset, ndur, freq in notes:
+        ns0 = s0 + int(onset * SAMPLE_RATE)
+        nlen = int(ndur * SAMPLE_RATE)
+        nend = min(end, ns0 + nlen)
+        for idx in range(ns0, nend):
+            t = (idx - ns0) / SAMPLE_RATE
+            rel_total = (idx - s0) / SAMPLE_RATE
+            duck = 1.0 if rel_total < 2.1 else max(0.12, 1.0 - (rel_total - 2.1) / 2.2)
+            env = min(1.0, t / 0.01) * math.exp(-t * 3.8) * duck
+            tone = 0.65 * math.sin(TWO_PI * freq * t) + 0.22 * math.sin(TWO_PI * freq * 2.0 * t)
+            left[idx] += tone * env * gain_amp * 0.78
+            right[idx] += tone * env * gain_amp * 0.84
+
+    # At +2.0s (when red recording icon appears), Wave Out Mix electrical hum rises over the melody
+    hum_start = s0 + int(1.9 * SAMPLE_RATE)
+    for idx in range(hum_start, end):
+        th = (idx - hum_start) / SAMPLE_RATE
+        env = min(1.0, th / 1.1) * max(0.0, 1.0 - max(0.0, th - 2.4) / 1.0)
+        hum = (
+            0.38 * math.sin(TWO_PI * 60.0 * th)
+            + 0.28 * math.sin(TWO_PI * 180.0 * th)
+            + 0.16 * math.sin(TWO_PI * 540.0 * th)
+            + rng.uniform(-1.0, 1.0) * 0.09
+        )
+        left[idx] += hum * env * gain_amp * 0.85
+        right[idx] += hum * env * gain_amp * 0.85
+
+
+def add_bsod_ear_ring(left, right, start_sec, hard_cut_sample, rng):
+    # 3:56 -> 4:01 (236.0s -> 241.0s): piercing 5.2kHz tinnitus + distorted electrical roar, hard cut at 241.0s!
+    s0 = int(round(start_sec * SAMPLE_RATE))
+    s1 = min(len(left), hard_cut_sample)
+    if s0 >= s1:
+        return
+    span = max(1, s1 - s0)
+    for idx in range(s0, s1):
+        t = (idx - s0) / SAMPLE_RATE
+        prog = (idx - s0) / span
+        atk = min(1.0, t / 0.025)
+        crescendo = 0.68 + 0.32 * prog
+        # 5.2 kHz piercing stereo tinnitus
+        ring_l = 0.44 * math.sin(TWO_PI * 5200.0 * t) + 0.14 * math.sin(TWO_PI * 2600.0 * t)
+        ring_r = 0.44 * math.sin(TWO_PI * 5211.0 * t) + 0.14 * math.sin(TWO_PI * 2604.0 * t)
+        # Distorted electrical transformer roar
+        raw_roar = (
+            0.62 * math.sin(TWO_PI * 60.0 * t)
+            + 0.45 * math.sin(TWO_PI * 120.0 * t + 0.3)
+            + 0.30 * math.sin(TWO_PI * 180.0 * t)
+            + 0.22 * math.sin(TWO_PI * 360.0 * t)
+            + rng.uniform(-1.0, 1.0) * 0.16
+        )
+        roar = math.tanh(raw_roar * 1.9) * 0.46
+        amp = atk * crescendo * 1.05
+        left[idx] += (ring_l + roar) * amp
+        right[idx] += (ring_r + roar * 0.98) * amp
+
+
+def main():
+    parser = argparse.ArgumentParser(description="从 ep01_timeline.json 离线合成 44.1kHz 立体声 WAV 音轨")
+    parser.add_argument("--timeline", default=None)
+    parser.add_argument("--output", default=None)
+    args = parser.parse_args()
+
+    project_root = Path(__file__).resolve().parent.parent
+    timeline_path = Path(args.timeline).resolve() if args.timeline else project_root / "story" / "ep01_timeline.json"
+    out_wav = Path(args.output).resolve() if args.output else project_root / "assets" / "audio" / "ep01_audio.wav"
+    out_wav.parent.mkdir(parents=True, exist_ok=True)
+
+    events = json.loads(timeline_path.read_text(encoding="utf-8"))
+    meta = events[0]
+    duration = float(meta.get("duration", 245.0))
+    total_samples = int(round(duration * SAMPLE_RATE))
+
+    # Find exact blackout hard-cut timestamp (241.0s)
+    hard_cut_sec = duration
+    for ev in events:
+        if ev.get("type") == "blackout" and ev.get("visible") and ev["t"] >= 235.0:
+            hard_cut_sec = float(ev["t"])
+            break
+    hard_cut_sample = int(round(hard_cut_sec * SAMPLE_RATE))
+
+    rng = random.Random(20070818)
+    left = array.array("f", [0.0] * total_samples)
+    right = array.array("f", [0.0] * total_samples)
+
+    # Prebuild SFX kernels
+    oo_didi_k = make_oo_didi()
+    xp_err_k = make_xp_critical_stop()
+    paper_k = make_paper_restore(rng)
+    ctrl_a_k = make_ctrl_a_shock(rng)
+    robo_key_k = make_key_click(rng, heavy=False, mechanical_uniform=True)
+
+    drop_sec = 85.2
+    for ev in events:
+        if ev.get("type") == "audio_cue" and ev.get("cue") == "room_tone_drop":
+            drop_sec = float(ev["t"])
+            break
+
+    # Subtle room & PC fan tone from Act 2 (4.0s) until hard cut (241.0s)
+    add_room_tone(left, right, 4.0, hard_cut_sec, drop_sec, rng)
+
+    mascot_alert_count = 0
+    for ev in events:
+        t = float(ev["t"])
+        etype = ev["type"]
+
+        if etype == "cursor_click":
+            is_dbl = bool(ev.get("double", False))
+            k = make_mouse_click(rng, double=is_dbl)
+            pan = rng.uniform(-0.18, 0.22)
+            mix_mono(left, right, k, t, gain=db_to_amp(-11.5), pan=pan, hard_cut_sample=hard_cut_sample)
+
+        elif etype == "ime_type":
+            steps = ev.get("steps") or []
+            for idx, st in enumerate(steps):
+                py = st.get("pinyin") or ""
+                if not py:
+                    continue
+                if idx > 0 and (steps[idx - 1].get("pinyin") or "") == py:
+                    # Candidate selection key tap
+                    mix_mono(
+                        left, right, make_key_click(rng, heavy=False),
+                        t + float(st["dt"]), gain=db_to_amp(-12.5),
+                        pan=rng.uniform(-0.15, 0.15), hard_cut_sample=hard_cut_sample,
+                    )
+                    continue
+                next_dt = float(steps[idx + 1]["dt"]) if idx + 1 < len(steps) else float(st["dt"]) + 1.0
+                span = max(0.18, (next_dt - float(st["dt"])) * 0.65)
+                letters = [ch for ch in py if ch != " "]
+                n_keys = max(1, len(letters))
+                for ki in range(n_keys):
+                    kt = t + float(st["dt"]) + (ki / n_keys) * span + rng.uniform(-0.008, 0.008)
+                    mix_mono(
+                        left, right, make_key_click(rng, heavy=False),
+                        kt, gain=db_to_amp(-13.0),
+                        pan=rng.uniform(-0.22, 0.22), hard_cut_sample=hard_cut_sample,
+                    )
+                # Spacebar commit thock at end of step
+                commit_t = t + next_dt - 0.03
+                mix_mono(
+                    left, right, make_key_click(rng, heavy=True),
+                    commit_t, gain=db_to_amp(-11.5),
+                    pan=0.0, hard_cut_sample=hard_cut_sample,
+                )
+
+        elif etype == "oo_msg" and ev.get("role") == "self":
+            # Crisp Enter key strike on sending message
+            mix_mono(
+                left, right, make_key_click(rng, heavy=True),
+                max(4.0, t - 0.04), gain=db_to_amp(-10.0),
+                pan=0.14, hard_cut_sample=hard_cut_sample,
+            )
+
+        elif etype == "ie_address_type":
+            txt = ev.get("text") or ""
+            dur = float(ev.get("dur", 1.8))
+            n_keys = max(1, len(txt))
+            for ki in range(n_keys):
+                kt = t + (ki / n_keys) * dur + rng.uniform(-0.006, 0.006)
+                mix_mono(
+                    left, right, make_key_click(rng, heavy=False),
+                    kt, gain=db_to_amp(-13.0),
+                    pan=rng.uniform(-0.18, 0.18), hard_cut_sample=hard_cut_sample,
+                )
+            mix_mono(
+                left, right, make_key_click(rng, heavy=True),
+                t + dur + 0.08, gain=db_to_amp(-10.5),
+                pan=0.12, hard_cut_sample=hard_cut_sample,
+            )
+
+        elif etype == "word_select_all" and ev.get("selected"):
+            # Ctrl+A two-key chord press right at reveal
+            mix_mono(left, right, make_key_click(rng, heavy=True), t - 0.03, gain=db_to_amp(-10.5), pan=-0.2, hard_cut_sample=hard_cut_sample)
+            mix_mono(left, right, make_key_click(rng, heavy=False), t, gain=db_to_amp(-10.5), pan=-0.12, hard_cut_sample=hard_cut_sample)
+
+        elif etype == "cursor_hijack":
+            snap_t = t + float(ev.get("tryDur", 0.45))
+            mix_mono(
+                left, right, make_hijack_snap(rng),
+                snap_t, gain=db_to_amp(-9.0),
+                pan=-0.25, hard_cut_sample=hard_cut_sample,
+            )
+
+        elif etype == "notepad_autotype":
+            txt = ev.get("text") or ""
+            cps = float(ev.get("cps", 9.2))
+            for ci, ch in enumerate(txt):
+                kt = t + ci / cps
+                if kt >= hard_cut_sec - 0.05:
+                    break
+                mix_mono(
+                    left, right, robo_key_k,
+                    kt, gain=db_to_amp(-10.8),
+                    pan=0.0, hard_cut_sample=hard_cut_sample,
+                )
+
+        elif etype == "audio_cue":
+            cue = ev.get("cue")
+            gain_db = float(ev.get("gainDb", -12.0))
+            gain_amp = db_to_amp(gain_db)
+
+            if cue == "cold_open_buzz":
+                add_cold_open_buzz(left, right, float(ev.get("dur", 3.98)), gain_amp, rng)
+            elif cue == "oo_didi":
+                mix_mono(left, right, oo_didi_k, t, gain=gain_amp, pan=0.15, hard_cut_sample=hard_cut_sample)
+            elif cue == "sub_bass_drone":
+                add_sub_bass_drone(left, right, t, float(ev.get("dur", 30.0)), gain_amp, hard_cut_sample, rng)
+            elif cue == "mascot_alert":
+                mascot_alert_count += 1
+                pm = 1.0 if mascot_alert_count == 1 else (0.94 - 0.05 * (mascot_alert_count - 2))
+                mix_mono(left, right, make_mascot_alert(pm), t, gain=gain_amp, pan=0.28, hard_cut_sample=hard_cut_sample)
+            elif cue == "paper_restore":
+                mix_mono(left, right, paper_k, t, gain=gain_amp, pan=-0.1, hard_cut_sample=hard_cut_sample)
+            elif cue == "ttplayer_melody":
+                add_ttplayer_melody(left, right, t, float(ev.get("dur", 5.0)), gain_amp, hard_cut_sample, rng)
+            elif cue == "ctrl_a_shock":
+                mix_mono(left, right, ctrl_a_k, t, gain=gain_amp, pan=0.0, hard_cut_sample=hard_cut_sample)
+            elif cue == "xp_critical_stop":
+                mix_mono(left, right, xp_err_k, t, gain=gain_amp, pan=rng.uniform(-0.15, 0.15), hard_cut_sample=hard_cut_sample)
+            elif cue == "bsod_ear_ring":
+                add_bsod_ear_ring(left, right, t, hard_cut_sample, rng)
+
+    # Enforce strict zero-tail silence across [0:03.98..0:04.00] cold-open cut and [241.000s..245.000s] ending cut
+    cold_cut_s0 = int(round(3.98 * SAMPLE_RATE))
+    cold_cut_s1 = int(round(4.02 * SAMPLE_RATE))
+    for idx in range(cold_cut_s0, min(total_samples, cold_cut_s1)):
+        left[idx] = 0.0
+        right[idx] = 0.0
+
+    for idx in range(hard_cut_sample, total_samples):
+        left[idx] = 0.0
+        right[idx] = 0.0
+
+    # Measure peak and scale / soft-limit climax peak cleanly to -1.2 dBFS without clipping
+    target_peak = db_to_amp(-1.2)
+    cur_peak = 1e-6
+    for i in range(hard_cut_sample):
+        al = abs(left[i])
+        ar = abs(right[i])
+        if al > cur_peak:
+            cur_peak = al
+        if ar > cur_peak:
+            cur_peak = ar
+
+    scale = target_peak / cur_peak
+
+    with wave.open(str(out_wav), "wb") as wf:
+        wf.setnchannels(2)
+        wf.setsampwidth(2)
+        wf.setframerate(SAMPLE_RATE)
+
+        block = 44100
+        pcm_buf = bytearray(block * 4)
+        for start in range(0, total_samples, block):
+            end = min(total_samples, start + block)
+            cnt = end - start
+            if cnt != block:
+                pcm_buf = bytearray(cnt * 4)
+            offset = 0
+            for idx in range(start, end):
+                if idx >= hard_cut_sample:
+                    il = 0
+                    ir = 0
+                else:
+                    vl = max(-0.98, min(0.98, left[idx] * scale))
+                    vr = max(-0.98, min(0.98, right[idx] * scale))
+                    il = int(round(vl * 32767.0))
+                    ir = int(round(vr * 32767.0))
+                struct.pack_into("<hh", pcm_buf, offset, il, ir)
+                offset += 4
+            wf.writeframes(pcm_buf)
+
+    print(json.dumps({
+        "status": "ok",
+        "output": str(out_wav),
+        "sample_rate": SAMPLE_RATE,
+        "channels": 2,
+        "duration_sec": duration,
+        "hard_cut_sec": hard_cut_sec,
+        "silent_tail_sec": round(duration - hard_cut_sec, 3),
+    }, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

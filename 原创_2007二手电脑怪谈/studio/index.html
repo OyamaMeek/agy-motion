@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=960, initial-scale=1.0" />
+  <title>2007 · 650 块二手电脑与桌面“小满” - XP Screenlife Studio</title>
+  <link rel="stylesheet" href="./xp.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <div id="stage">
+      <div id="camera-rig">
+        <div id="desktop">
+          <img id="wallpaper-img" src="../assets/images/bg_summer_xp.png" alt="wallpaper" />
+          <div id="crt-scanlines"></div>
+
+          <div id="desktop-icons"></div>
+          <div id="windows-layer"></div>
+
+          <div id="ime-bar" class="hidden">
+            <div class="ime-header">
+              <span class="ime-logo">拼</span>
+              <span id="ime-pinyin"></span>
+              <span class="ime-caret"></span>
+            </div>
+            <div id="ime-cands" class="ime-cands"></div>
+          </div>
+
+          <div id="context-menu" class="hidden">
+            <div class="ctx-item ctx-bold" data-action="restore">还原(<u>E</u>)</div>
+            <div class="ctx-sep"></div>
+            <div class="ctx-item" data-action="cut">剪切(<u>T</u>)</div>
+            <div class="ctx-sep"></div>
+            <div class="ctx-item" data-action="delete">删除(<u>D</u>)</div>
+            <div class="ctx-sep"></div>
+            <div class="ctx-item" data-action="props">属性(<u>R</u>)</div>
+          </div>
+
+          <div id="error-layer"></div>
+
+          <div id="mascot-layer">
+            <div id="mascot-bubble" class="hidden">
+              <div class="bubble-hdr">
+                <span class="bubble-icon">!</span>
+                <span class="bubble-title">桌面助手 · 小满</span>
+                <span class="bubble-close">×</span>
+              </div>
+              <div id="mascot-bubble-text" class="bubble-body"></div>
+              <div class="bubble-tail"></div>
+            </div>
+            <div id="mascot-zzz">
+              <span class="zzz z1">Z</span>
+              <span class="zzz z2">z</span>
+              <span class="zzz z3">z</span>
+            </div>
+            <div id="mascot-sprite-wrap">
+              <img id="mascot-img" src="../assets/images/mascot_sleep.png" alt="小满" />
+              <div id="mascot-eyes" class="hidden">
+                <div id="pupil-left" class="mascot-pupil"><span class="pupil-glint"></span></div>
+                <div id="pupil-right" class="mascot-pupil"><span class="pupil-glint"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="taskbar">
+          <div id="start-btn">
+            <span class="start-flag">❖</span>
+            <span class="start-label">开始</span>
+          </div>
+          <div id="quick-launch">
+            <span class="ql-btn" title="显示桌面">▣</span>
+            <span class="ql-btn" title="Macrosoft IE">e</span>
+          </div>
+          <div id="taskbar-tabs"></div>
+          <div id="system-tray">
+            <div id="tray-rec-banner" class="hidden">
+              <span class="rec-dot"></span>
+              <span id="tray-rec-text">正在录音 (Wave Out Mix)...</span>
+            </div>
+            <span id="tray-rec-icon" class="tray-ico rec-ico hidden" title="录音设备">🎤</span>
+            <span class="tray-ico" title="小满桌面助手">🐱</span>
+            <span class="tray-ico" title="本地连接 已连接 (100.0 Mbps)">🖧</span>
+            <span class="tray-ico" title="音量">🔊</span>
+            <span id="tray-clock">23:18</span>
+          </div>
+        </div>
+
+        <div id="bsod-layer" class="hidden">
+          <div id="bsod-core">
+            <div class="bsod-en">
+              A problem has been detected and Windows has been shut<br />
+              down to protect user slot 05.
+            </div>
+            <div class="bsod-code">USER_SLOT_FULL</div>
+            <div class="bsod-cn-block">
+              <div>当前机主信息校验通过：<span class="bsod-hi">林舒</span>（北江大学 2007 级）</div>
+              <div>实名档案 / 录取通知书 / Wave Out Mix 声纹：已锁定</div>
+              <div>系统已接管电源键，在磁盘写入完成前请勿拔下电源插头。</div>
+            </div>
+            <div class="bsod-tech">
+              Technical information:<br />
+              *** STOP: 0x00000005 (0x20070818, 0x00002330, 0x00000005, 0x0005F209)
+            </div>
+            <div class="bsod-progress-line">
+              正在将 05 号用户写入保留分区 Z:\users\05_林舒 ... <span id="bsod-pct">14</span>%
+            </div>
+
+            <div id="bsod-mascot" class="hidden">
+              <div class="bsod-bubble">
+                <div class="bubble-hdr">
+                  <span class="bubble-icon">!</span>
+                  <span class="bubble-title">桌面助手 · 小满</span>
+                </div>
+                <div id="bsod-bubble-text" class="bubble-body">别拔插头哦，林舒。</div>
+              </div>
+              <div class="bsod-cat-box">
+                <img id="bsod-mascot-img" src="../assets/images/mascot_stare.png" alt="小满" />
+                <div class="bsod-cat-eyes">
+                  <div class="mascot-pupil"><span class="pupil-glint"></span></div>
+                  <div class="mascot-pupil"><span class="pupil-glint"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <svg id="hijack-svg" width="960" height="720" viewBox="0 0 960 720">
+          <line id="hijack-line" x1="0" y1="0" x2="0" y2="0" class="hidden" />
+          <circle id="hijack-ring" cx="0" cy="0" r="14" class="hidden" />
+        </svg>
+
+        <div id="cursor-layer">
+          <div id="click-ripple" class="hidden"></div>
+          <svg id="cursor-svg" width="22" height="28" viewBox="0 0 22 28">
+            <polygon
+              points="1,1 1,21 6,16 10,25 13,24 9,15 16,15"
+              fill="#FFFFFF"
+              stroke="#000000"
+              stroke-width="1.4"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <div id="blackout-layer" class="hidden"></div>
+    </div>
+
+    <div id="preview-bar">
+      <button id="btn-play" type="button">播放 / 暂停</button>
+      <input id="time-slider" type="range" min="0" max="245" step="0.033" value="0" />
+      <span id="time-label">00:00.0 / 04:05.0</span>
+    </div>
+  </div>
+
+  <script src="./apps.js"></script>
+  <script src="./engine.js"></script>
+</body>
+</html>

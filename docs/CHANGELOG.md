@@ -1,5 +1,39 @@
 # 开发记录
 
+## [2026-12-10 10:57] 交付原创《2007 · 650 块二手电脑与桌面“小满”》第 01 集全流程工程与成片
+
+- **需求/问题描述**：
+  > 读取 `千禧年/261210/plan/` 下系列圣经、第 01 集剧本、执行计划、进度、验收与环境文档，清理前一版旧项目残留，不外包给 GPT，按切片 1 至切片 5 依次完成《2007 · 650 块二手电脑与桌面“小满”》第 01 集《650 块的联想旧主机》的时间轴生成、素材制作、XP 桌面模拟器构建、音轨合成与 MP4 成片导出。
+
+- **实际实现的功能与改动**：
+  - **旧项目清理与记录初始化**：删除旧版 `千禧年261209/`、`千禧年/plan/` 与旧项目跟踪目录，更新 `.gitignore` 与 `memory/` 持久记录。
+  - **切片 1（六幕演播时间轴）**：依据 `ep01_script.md` 编排 `原创_2007二手电脑怪谈/story/ep01_timeline.json`（顶层 JSON 数组，192 条事件，覆盖 `0.0s–245.0s` / `7350` 帧全部六幕），并实现结构、单调性、关键剧情节点与 PNG 资源完整性校验脚本 `scripts/validate_timeline.py`。
+  - **切片 2（2007 专属视觉素材）**：调用内置 `image-generator` 生成 `bg_summer_xp.png`（1152×864）、`owner02_webcam.png`（1152×864，含暗处窗玻璃小满巨大反光）与 `admission_letter.png`（864×1152）；通过 `scripts/stamp_admission_letter.mjs` 在通知书纸面精确排印“北江大学 · 林舒”正文与公章，并通过 `scripts/generate_mascot_assets.mjs` 生成 32×32 逻辑像素 4 倍无损放大的真透明 RGBA 立绘 `mascot_sleep.png` 与 `mascot_stare.png`（128×128）。
+  - **切片 3（`960×720` XP 桌面模拟器与五大恐怖机制）**：编写零外部框架依赖的 `studio/index.html`、`xp.css`、`apps.js`、`engine.js`，实现 `window.__seekTo(tSec)` 确定性虚拟时钟、边界钳制 2D 镜头、桌宠“小满”（打呼噜冒 `Zzz`、`Zzz` 骤停、双目圆睁且独立 DOM 瞳孔实时锁定虚拟鼠标坐标 + 明黄 XP 气泡）、OO2008 与横排五候选拼音输入法、IE6 2007 实名制校内网与录取通知书查看器、回收站 `2007-08-18 23:31` 未来文件与右键“还原”、千千聆听与托盘 `Wave Out Mix` 隐蔽录音横幅、Word 2003 `Ctrl+A` 一键蓝底现形白字反规则、鼠标拖拽劫持弹回、记事本模仿口癖自动打字、4 连 XP 严重错误弹窗及自定义中文 BSOD（`99%` 硬切黑屏）。
+  - **切片 4（离线高动态声景合成）**：使用纯 Python 标准库实现 `scripts/build_audio.py`，合成冷开场 CRT 消磁嗡鸣与高频蜂鸣硬切、日常薄膜键鼠与 OO 滴滴音、`Zzz` 骤停底噪下沉、低频暗黑嗡鸣、小满气泡提示音、纸张还原声、千千聆听复古旋律转电流声、`Ctrl+A` 冲击音、鼠标劫持电弧声、机械匀速打字声、4 连 XP 临界错误“咚”声、`5.2kHz` 穿透耳鸣与 `241.0s`（`99%`）零尾音硬切 4 秒绝对静默，输出 `assets/audio/ep01_audio.wav`。
+  - **切片 5（Chrome CDP 管道渲染与验收）**：实现 `scripts/render_video.mjs`，以 `30 fps` 逐帧截取 `960×720` 画面经 `image2pipe` 直传 `ffmpeg` 合成 `output/ep01_final.mp4`（`22.41 MB`），并均匀抽取 12 帧生成 `output/ep01_qa_sheet.jpg`。
+  - **测试/验证**：
+    - `python3 原创_2007二手电脑怪谈/scripts/validate_timeline.py`：退出码 `0`（192 条事件、`245.0s`、5 张 PNG 校验全部通过）。
+    - `node 原创_2007二手电脑怪谈/scripts/smoke_test_studio.mjs`：退出码 `0`（9 张关键时间点截图、0 `console.error`、0 未捕获异常、0 破图；经首轮排查修正与二次视觉复检 9/9 全部 PASS）。
+    - `assets/audio/ep01_audio.wav`：`ffprobe` 验证 `pcm_s16le`、`44100 Hz`、双声道、`245.000s`；`volumedetect` 验证全片 `mean_volume = -25.8 dB`、`max_volume = -1.2 dB`、末尾 4 秒 `-91.0 dB`。
+    - `output/ep01_final.mp4`：`ffprobe` 验证 `h264`、`yuv420p`、`960×720`（4:3）、`30 fps` + `aac`、`44100 Hz`、双声道、音画时长均为 `245.000s`（时长差 `0.000s`）；`volumedetect` 验证 `mean_volume = -25.8 dB`、`max_volume = -1.1 dB`、末尾 4 秒 `-91.0 dB`；`output/ep01_qa_sheet.jpg` 12 帧视觉核验 12/12 全部 PASS。
+
+- **涉及文件**：
+  - `.gitignore`
+  - `memory/agents.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`memory/gotchas.md`
+  - `千禧年/261210/plan/progress.md`、`千禧年/261210/plan/plan.md`、`story_bible.md`、`ep01_script.md`、`verify.md`、`agents.md`
+  - `docs/CHANGELOG.md`
+  - `原创_2007二手电脑怪谈/story/ep01_timeline.json`
+  - `原创_2007二手电脑怪谈/assets/images/bg_summer_xp.png`、`admission_letter.png`、`owner02_webcam.png`、`mascot_sleep.png`、`mascot_stare.png`
+  - `原创_2007二手电脑怪谈/assets/audio/ep01_audio.wav`
+  - `原创_2007二手电脑怪谈/studio/index.html`、`xp.css`、`apps.js`、`engine.js`
+  - `原创_2007二手电脑怪谈/scripts/validate_timeline.py`、`generate_mascot_assets.mjs`、`stamp_admission_letter.mjs`、`smoke_test_studio.mjs`、`build_audio.py`、`render_video.mjs`
+  - `原创_2007二手电脑怪谈/output/ep01_final.mp4`、`output/ep01_qa_sheet.jpg`
+
+- **Git 提交**：待提交
+
+---
+
 ## [2026-12-10 00:52] 交付原创《2008 · 02:47 停播表》第 01 集全流程工程与成片
 
 - **需求/问题描述**：
