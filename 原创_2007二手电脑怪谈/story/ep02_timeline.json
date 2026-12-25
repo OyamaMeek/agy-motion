@@ -1,0 +1,861 @@
+[
+  {
+    "t": 0.0,
+    "type": "meta",
+    "episode": "ep02",
+    "title": "2007 · 650 块二手电脑与桌面“小满” - 第02集《Word 里的第二个光标》",
+    "width": 960,
+    "height": 720,
+    "fps": 30,
+    "duration": 245.0,
+    "assets": [
+      "assets/images/bg_summer_xp.png",
+      "assets/images/mascot_sleep.png",
+      "assets/images/mascot_stare.png",
+      "assets/images/mascot_crawl.png",
+      "assets/images/ep02_shot_2331.png",
+      "assets/images/ep02_shot_2151_future.png"
+    ]
+  },
+  { "t": 0.0, "type": "desktop_profile", "profile": "ep02", "recycleFull": false },
+  { "t": 0.0, "type": "wallpaper_set", "src": "assets/images/bg_summer_xp.png" },
+  { "t": 0.0, "type": "clock_set", "time": "21:47" },
+  { "t": 0.0, "type": "tray_mute", "muted": true, "bannerVisible": false },
+  { "t": 0.0, "type": "mascot_state", "state": "stare", "scale": 1.0, "src": "assets/images/mascot_stare.png", "lookMode": "word" },
+  {
+    "t": 0.0,
+    "type": "win_open",
+    "id": "word_editor",
+    "app": "word_editor",
+    "title": "求助记录_0819.doc - Macrosoft Word",
+    "x": 108,
+    "y": 24,
+    "w": 520,
+    "h": 564
+  },
+  {
+    "t": 0.0,
+    "type": "word_doc_init",
+    "paragraphs": [
+      "2007年8月19日 二手电脑异常记录（求助）",
+      "我一个人住在大学城租的单间里，屋里没插摄像头。",
+      ""
+    ],
+    "caret1": { "visible": true, "p": 1, "col": 23 },
+    "caret2": { "visible": true, "p": 1, "col": 4 }
+  },
+  { "t": 0.0, "type": "cursor_move", "x": 525, "y": 318, "dur": 0.0, "ease": "instant" },
+  { "t": 0.0, "type": "camera", "zoom": 1.86, "cx": 362, "cy": 198, "dur": 0.0, "ease": "instant" },
+  { "t": 0.0, "type": "audio_cue", "cue": "cold_open_cursor_buzz", "dur": 3.98, "gainDb": -5.8 },
+  {
+    "t": 0.25,
+    "type": "word_ghost_edit",
+    "p": 1,
+    "col": 4,
+    "delCount": 3,
+    "insertText": "两个人",
+    "delDur": 0.72,
+    "pauseDur": 0.14,
+    "insDur": 0.64,
+    "flashDur": 2.4
+  },
+  {
+    "t": 1.95,
+    "type": "word_ghost_append",
+    "p": 2,
+    "text": "门后有点热，把风扇往这边转一点。",
+    "dur": 1.55,
+    "flashDur": 1.6
+  },
+
+  { "t": 4.0, "type": "win_close", "id": "word_editor" },
+  { "t": 4.0, "type": "clock_set", "time": "21:42" },
+  { "t": 4.0, "type": "camera", "zoom": 1.0, "cx": 480, "cy": 360, "dur": 0.0, "ease": "instant" },
+  { "t": 4.0, "type": "mascot_state", "state": "sleep", "scale": 1.0, "offsetX": 0, "offsetY": 0, "glitch": 0, "src": "assets/images/mascot_sleep.png" },
+  { "t": 4.0, "type": "cursor_move", "x": 495, "y": 395, "dur": 0.0, "ease": "instant" },
+  { "t": 4.0, "type": "recovery_dialog", "visible": true, "hoverBtn": "", "pressedBtn": "" },
+  { "t": 4.08, "type": "audio_cue", "cue": "xp_balloon_pop", "gainDb": -13.0 },
+
+  { "t": 5.8, "type": "cursor_move", "x": 636, "y": 368, "dur": 0.85, "ease": "inOutQuad" },
+  { "t": 6.65, "type": "recovery_dialog", "visible": true, "hoverBtn": "dont_send", "pressedBtn": "" },
+  { "t": 7.1, "type": "cursor_click", "button": "left", "double": false, "target": "recovery_dont_send" },
+  { "t": 7.1, "type": "recovery_dialog", "visible": true, "hoverBtn": "dont_send", "pressedBtn": "dont_send" },
+  { "t": 7.28, "type": "recovery_dialog", "visible": false },
+
+  { "t": 7.6, "type": "cursor_move", "x": 890, "y": 704, "dur": 0.95, "ease": "inOutQuad" },
+  { "t": 8.65, "type": "cursor_click", "button": "left", "double": false, "target": "tray_volume" },
+  { "t": 8.7, "type": "tray_mute", "muted": true, "bannerVisible": true, "label": "音量：已静音（麦克风输入已关闭）" },
+  { "t": 8.8, "type": "camera", "zoom": 1.65, "cx": 835, "cy": 625, "dur": 0.9, "ease": "inOutQuad" },
+  { "t": 11.4, "type": "tray_mute", "muted": true, "bannerVisible": false },
+  { "t": 11.5, "type": "camera", "zoom": 1.0, "cx": 480, "cy": 360, "dur": 0.85, "ease": "inOutQuad" },
+
+  { "t": 12.5, "type": "cursor_move", "x": 141, "y": 496, "dur": 1.15, "ease": "inOutQuad" },
+  { "t": 13.7, "type": "desktop_icon_select", "id": "shot_2331_jpg" },
+  { "t": 13.85, "type": "cursor_click", "button": "left", "double": true, "target": "shot_2331_jpg" },
+  {
+    "t": 14.05,
+    "type": "win_open",
+    "id": "img_2331",
+    "app": "image_viewer",
+    "title": "05_2331_桌面.jpg - Windows 图片和传真查看器",
+    "src": "assets/images/ep02_shot_2331.png",
+    "caption": "05_2331_桌面.jpg (960×720 自动截屏 · 2007-08-18 23:31:02 · 已保存至桌面)",
+    "x": 142,
+    "y": 46,
+    "w": 676,
+    "h": 548
+  },
+  { "t": 14.1, "type": "audio_cue", "cue": "room_tone_drop", "dur": 2.4, "gainDb": -32.0 },
+  { "t": 15.2, "type": "camera", "zoom": 1.25, "cx": 480, "cy": 320, "dur": 1.2, "ease": "inOutQuad" },
+  { "t": 17.8, "type": "cursor_move", "x": 665, "y": 445, "dur": 1.3, "ease": "inOutQuad" },
+  { "t": 23.0, "type": "camera", "zoom": 1.0, "cx": 480, "cy": 360, "dur": 0.9, "ease": "inOutQuad" },
+  { "t": 24.0, "type": "cursor_move", "x": 802, "y": 59, "dur": 0.75, "ease": "inOutQuad" },
+  { "t": 24.9, "type": "cursor_click", "button": "left", "double": false, "target": "img_2331_close" },
+  { "t": 25.05, "type": "win_close", "id": "img_2331" },
+
+  { "t": 25.6, "type": "clock_set", "time": "21:43" },
+  { "t": 25.8, "type": "cursor_move", "x": 53, "y": 232, "dur": 0.8, "ease": "inOutQuad" },
+  { "t": 26.65, "type": "desktop_icon_select", "id": "oo2008" },
+  { "t": 26.75, "type": "cursor_click", "button": "left", "double": true, "target": "oo2008" },
+  {
+    "t": 26.95,
+    "type": "win_open",
+    "id": "oo_laochen",
+    "app": "oo_chat",
+    "title": "与 赛博B209老陈电脑 聊天中 - OO2008",
+    "peerName": "赛博B209老陈电脑",
+    "peerId": "518209650",
+    "peerSig": "签名：专业组装二手电脑 质保七天 现金交易",
+    "peerAvatar": "🖥️",
+    "peerFig": "🧑‍🔧",
+    "peerShow": "赛博二楼 B209",
+    "x": 196,
+    "y": 74,
+    "w": 560,
+    "h": 512
+  },
+  { "t": 27.6, "type": "cursor_move", "x": 452, "y": 524, "dur": 0.55, "ease": "inOutQuad" },
+  { "t": 28.2, "type": "cursor_click", "button": "left", "double": false, "target": "oo_laochen_input" },
+
+  {
+    "t": 28.5,
+    "type": "ime_type",
+    "target": "oo_laochen",
+    "x": 224,
+    "y": 490,
+    "steps": [
+      {
+        "dt": 0.0,
+        "pinyin": "lao ban zuo wan",
+        "cands": ["1.老板昨晚", "2.老板做完", "3.老板坐完", "4.老伴", "5.老板"],
+        "active": 1,
+        "committed": ""
+      },
+      {
+        "dt": 1.2,
+        "pinyin": "",
+        "cands": [],
+        "active": 1,
+        "committed": "老板 昨晚23:30"
+      },
+      {
+        "dt": 1.5,
+        "pinyin": "dian nao lan ping hai jiao wo zhen ming",
+        "cands": ["1.电脑蓝屏还叫我真名", "2.电脑蓝瓶还叫我真名", "3.电脑蓝屏还叫", "4.电脑蓝屏", "5.电脑"],
+        "active": 1,
+        "committed": "老板 昨晚23:30"
+      },
+      {
+        "dt": 3.8,
+        "pinyin": "",
+        "cands": [],
+        "active": 1,
+        "committed": "老板 昨晚23:30电脑蓝屏还叫我真名"
+      }
+    ]
+  },
+  { "t": 32.7, "type": "oo_msg", "winId": "oo_laochen", "sender": "柠檬味汽水", "role": "self", "time": "21:43:10", "text": "老板 昨晚23:30电脑蓝屏还叫我真名" },
+  { "t": 32.7, "type": "ime_type", "target": "oo_laochen", "steps": [{ "dt": 0.0, "pinyin": "", "cands": [], "active": 1, "committed": "" }] },
+  { "t": 33.25, "type": "oo_msg", "winId": "oo_laochen", "sender": "系统提示", "role": "sys_error", "time": "21:43:11", "text": "消息发送失败：对方已将您从好友列表中删除，或已拒绝接收您的消息。" },
+  { "t": 33.25, "type": "audio_cue", "cue": "oo_fail", "gainDb": -11.5 },
+
+  {
+    "t": 34.4,
+    "type": "ime_type",
+    "target": "oo_laochen",
+    "x": 224,
+    "y": 490,
+    "steps": [
+      {
+        "dt": 0.0,
+        "pinyin": "zhuo mian duo chu 23:31 jie tu",
+        "cands": ["1.桌面多出23:31截图", "2.桌面多处23:31截图", "3.桌面多出", "4.桌面", "5.桌"],
+        "active": 1,
+        "committed": ""
+      },
+      {
+        "dt": 1.9,
+        "pinyin": "ni mai de dao di shi shen me ji zi",
+        "cands": ["1.你卖的到底是什么机子", "2.你买的到底是什么机子", "3.你卖的到底是", "4.你卖的", "5.你"],
+        "active": 2,
+        "committed": "桌面多出23:31截图 "
+      },
+      {
+        "dt": 2.9,
+        "pinyin": "ni mai de dao di shi shen me ji zi",
+        "cands": ["1.你卖的到底是什么机子", "2.你买的到底是什么机子", "3.你卖的到底是", "4.你卖的", "5.你"],
+        "active": 1,
+        "committed": "桌面多出23:31截图 "
+      },
+      {
+        "dt": 4.2,
+        "pinyin": "",
+        "cands": [],
+        "active": 1,
+        "committed": "桌面多出23:31截图 你卖的到底是什么机子"
+      }
+    ]
+  },
+  { "t": 39.0, "type": "oo_msg", "winId": "oo_laochen", "sender": "柠檬味汽水", "role": "self", "time": "21:43:18", "text": "桌面多出23:31截图 你卖的到底是什么机子" },
+  { "t": 39.0, "type": "ime_type", "target": "oo_laochen", "steps": [{ "dt": 0.0, "pinyin": "", "cands": [], "active": 1, "committed": "" }] },
+  { "t": 39.5, "type": "oo_msg", "winId": "oo_laochen", "sender": "系统提示", "role": "sys_error", "time": "21:43:18", "text": "消息发送失败：对方已将您列入黑名单，无法发送消息。" },
+  { "t": 39.5, "type": "audio_cue", "cue": "oo_fail", "gainDb": -11.0 },
+
+  { "t": 41.2, "type": "cursor_move", "x": 740, "y": 87, "dur": 0.6, "ease": "inOutQuad" },
+  { "t": 41.9, "type": "cursor_click", "button": "left", "double": false, "target": "oo_laochen_close" },
+  { "t": 42.05, "type": "win_close", "id": "oo_laochen" },
+
+  { "t": 42.5, "type": "clock_set", "time": "21:44" },
+  {
+    "t": 42.6,
+    "type": "win_open",
+    "id": "oo_xiaowanzi",
+    "app": "oo_chat",
+    "title": "与 小丸子 (离线) 聊天中 - OO2008",
+    "peerName": "小丸子",
+    "peerId": "372910482",
+    "peerSig": "签名：买车票去学校啦 晚上不上网有事发短信",
+    "peerAvatar": "🍒",
+    "peerOffline": true,
+    "peerFig": "👧🧳",
+    "peerShow": "当前离线",
+    "x": 204,
+    "y": 80,
+    "w": 552,
+    "h": 506
+  },
+  { "t": 43.4, "type": "cursor_move", "x": 455, "y": 524, "dur": 0.5, "ease": "inOutQuad" },
+  { "t": 44.0, "type": "cursor_click", "button": "left", "double": false, "target": "oo_xiaowanzi_input" },
+  {
+    "t": 44.3,
+    "type": "ime_type",
+    "target": "oo_xiaowanzi",
+    "x": 232,
+    "y": 494,
+    "steps": [
+      {
+        "dt": 0.0,
+        "pinyin": "wan zi zai ma",
+        "cands": ["1.丸子在吗", "2.万字在吗", "3.晚自在吗", "4.丸子", "5.玩"],
+        "active": 1,
+        "committed": ""
+      },
+      {
+        "dt": 1.3,
+        "pinyin": "wo dian nao zhen de chu shi le",
+        "cands": ["1.我电脑真的出事了", "2.我电脑真的出世了", "3.我电脑真的出事", "4.我电脑", "5.我"],
+        "active": 1,
+        "committed": "丸子在吗 "
+      },
+      {
+        "dt": 3.5,
+        "pinyin": "",
+        "cands": [],
+        "active": 1,
+        "committed": "丸子在吗 我电脑真的出事了"
+      }
+    ]
+  },
+  { "t": 48.2, "type": "oo_msg", "winId": "oo_xiaowanzi", "sender": "柠檬味汽水", "role": "self", "time": "21:44:05", "text": "丸子在吗 我电脑真的出事了" },
+  { "t": 48.2, "type": "ime_type", "target": "oo_xiaowanzi", "steps": [{ "dt": 0.0, "pinyin": "", "cands": [], "active": 1, "committed": "" }] },
+  { "t": 51.4, "type": "cursor_move", "x": 706, "y": 93, "dur": 0.75, "ease": "inOutQuad" },
+  { "t": 52.3, "type": "cursor_click", "button": "left", "double": false, "target": "oo_xiaowanzi_min" },
+  { "t": 52.45, "type": "win_minimize", "id": "oo_xiaowanzi" },
+
+  { "t": 54.0, "type": "clock_set", "time": "21:45" },
+  { "t": 54.4, "type": "desktop_add_icon", "id": "help_doc", "col": 1, "row": 6, "label": "求助记录_0819.doc", "kind": "word" },
+  { "t": 54.5, "type": "cursor_move", "x": 141, "y": 584, "dur": 0.75, "ease": "inOutQuad" },
+  { "t": 55.3, "type": "desktop_icon_select", "id": "help_doc" },
+  { "t": 55.4, "type": "cursor_click", "button": "left", "double": true, "target": "help_doc" },
+  {
+    "t": 55.6,
+    "type": "win_open",
+    "id": "word_editor",
+    "app": "word_editor",
+    "title": "求助记录_0819.doc - Macrosoft Word",
+    "x": 108,
+    "y": 24,
+    "w": 520,
+    "h": 564
+  },
+  {
+    "t": 55.6,
+    "type": "word_doc_init",
+    "paragraphs": [""],
+    "caret1": { "visible": true, "p": 0, "col": 0 },
+    "caret2": { "visible": false, "p": 0, "col": 0 }
+  },
+  { "t": 56.2, "type": "camera", "zoom": 1.48, "cx": 368, "cy": 262, "dur": 1.0, "ease": "inOutQuad" },
+  { "t": 56.4, "type": "cursor_move", "x": 285, "y": 172, "dur": 0.6, "ease": "inOutQuad" },
+  { "t": 57.1, "type": "cursor_click", "button": "left", "double": false, "target": "word_page_p0" },
+
+  {
+    "t": 57.4,
+    "type": "ime_type",
+    "target": "word_editor",
+    "x": 178,
+    "y": 178,
+    "steps": [
+      {
+        "dt": 0.0,
+        "pinyin": "er shou dian nao yi chang ji lu",
+        "cands": ["1.二手电脑异常记录", "2.二手电脑一场记录", "3.二手电脑异常", "4.二手电脑", "5.二手"],
+        "active": 1,
+        "committed": ""
+      },
+      {
+        "dt": 2.3,
+        "pinyin": "qiu zhu",
+        "cands": ["1.求助", "2.球主", "3.秋住", "4.求主", "5.求"],
+        "active": 1,
+        "committed": ""
+      },
+      {
+        "dt": 3.8,
+        "pinyin": "",
+        "cands": [],
+        "active": 1,
+        "committed": ""
+      }
+    ]
+  },
+  { "t": 57.4, "type": "word_human_type", "p": 0, "text": "2007年8月19日 二手电脑异常记录（求助）", "dur": 4.1 },
+
+  {
+    "t": 62.2,
+    "type": "ime_type",
+    "target": "word_editor",
+    "x": 195,
+    "y": 236,
+    "steps": [
+      {
+        "dt": 0.0,
+        "pinyin": "zuo wan zai sai bo B209",
+        "cands": ["1.昨晚在赛博B209", "2.做完在赛博B209", "3.昨晚在赛博", "4.昨晚在", "5.昨晚"],
+        "active": 1,
+        "committed": ""
+      },
+      {
+        "dt": 2.4,
+        "pinyin": "lan ping dao 99 wo qiang ba le cha tou",
+        "cands": ["1.蓝屏到99%我强拔了插头", "2.蓝瓶到99%我强拔了插头", "3.蓝屏到99%", "4.蓝屏", "5.蓝"],
+        "active": 1,
+        "committed": ""
+      },
+      {
+        "dt": 5.2,
+        "pinyin": "",
+        "cands": [],
+        "active": 1,
+        "committed": ""
+      }
+    ]
+  },
+  { "t": 62.2, "type": "word_human_type", "p": 1, "text": "昨晚在赛博B209花650买了台二手主机，23:30蓝屏到99%我强拔了插头。", "dur": 5.6 },
+
+  {
+    "t": 68.5,
+    "type": "ime_type",
+    "target": "word_editor",
+    "x": 205,
+    "y": 292,
+    "steps": [
+      {
+        "dt": 0.0,
+        "pinyin": "lao chen OO yi ba wo la hei",
+        "cands": ["1.老陈OO已把我拉黑", "2.老陈OO一把我拉黑", "3.老陈OO已把", "4.老陈", "5.老"],
+        "active": 1,
+        "committed": ""
+      },
+      {
+        "dt": 2.9,
+        "pinyin": "yin xiang jing yin ye mei peng hui shou zhan",
+        "cands": ["1.音箱静音也没碰回收站", "2.音响静音也没碰回收站", "3.音箱静音", "4.音箱", "5.音"],
+        "active": 1,
+        "committed": ""
+      },
+      {
+        "dt": 5.8,
+        "pinyin": "",
+        "cands": [],
+        "active": 1,
+        "committed": ""
+      }
+    ]
+  },
+  { "t": 68.5, "type": "word_human_type", "p": 2, "text": "今早开机桌面多出23:31截图，老陈OO已把我拉黑；我已把音箱静音也没碰回收站。", "dur": 6.2 },
+
+  { "t": 75.3, "type": "clock_set", "time": "21:46" },
+  {
+    "t": 75.5,
+    "type": "ime_type",
+    "target": "word_editor",
+    "x": 190,
+    "y": 348,
+    "steps": [
+      {
+        "dt": 0.0,
+        "pinyin": "wo yi ge ren zhu zai da xue cheng",
+        "cands": ["1.我一个人住在大学城", "2.我一个人主在大学城", "3.我一个人住", "4.我一个人", "5.我"],
+        "active": 1,
+        "committed": ""
+      },
+      {
+        "dt": 2.8,
+        "pinyin": "wu li mei cha she xiang tou",
+        "cands": ["1.屋里没插摄像头", "2.屋里没查摄像头", "3.屋里没插", "4.屋里", "5.屋"],
+        "active": 1,
+        "committed": ""
+      },
+      {
+        "dt": 5.0,
+        "pinyin": "zen me zhi dao wo jiao lin shu",
+        "cands": ["1.怎么知道我叫林舒", "2.怎么直到我叫林舒", "3.怎么知道我叫", "4.怎么知道", "5.怎么"],
+        "active": 1,
+        "committed": ""
+      },
+      {
+        "dt": 7.1,
+        "pinyin": "",
+        "cands": [],
+        "active": 1,
+        "committed": ""
+      }
+    ]
+  },
+  { "t": 75.5, "type": "word_human_type", "p": 3, "text": "我一个人住在大学城租的单间里，屋里没插摄像头，不知道它怎么知道我叫林舒。", "dur": 7.4 },
+
+  { "t": 83.6, "type": "word_caret1_move", "p": 4, "col": 0, "visible": true },
+  { "t": 83.7, "type": "cursor_move", "x": 548, "y": 438, "dur": 0.55, "ease": "inOutQuad" },
+  { "t": 84.2, "type": "camera", "zoom": 1.84, "cx": 368, "cy": 310, "dur": 1.1, "ease": "inOutQuad" },
+
+  { "t": 86.2, "type": "word_ghost_cursor", "visible": true, "p": 3, "col": 4 },
+  { "t": 86.2, "type": "audio_cue", "cue": "ghost_appear_sting", "gainDb": -11.5 },
+  { "t": 86.3, "type": "audio_cue", "cue": "sub_bass_drone", "dur": 68.0, "gainDb": -26.5 },
+
+  {
+    "t": 87.5,
+    "type": "word_ghost_edit",
+    "p": 3,
+    "col": 4,
+    "delCount": 3,
+    "insertText": "两个人",
+    "delDur": 1.15,
+    "pauseDur": 0.35,
+    "insDur": 1.15,
+    "flashDur": 2.2
+  },
+
+  { "t": 91.8, "type": "cursor_move", "x": 198, "y": 312, "dur": 0.65, "ease": "outCubic" },
+  { "t": 92.5, "type": "cursor_click", "button": "left", "double": false, "target": "word_p3_fix" },
+  { "t": 92.55, "type": "word_caret1_move", "p": 3, "col": 4, "visible": true },
+  { "t": 92.55, "type": "word_ghost_cursor", "visible": false, "p": 3, "col": 4 },
+  {
+    "t": 93.0,
+    "type": "ime_type",
+    "target": "word_editor",
+    "x": 182,
+    "y": 346,
+    "steps": [
+      {
+        "dt": 1.0,
+        "pinyin": "yi ge ren",
+        "cands": ["1.一个人", "2.一个仁", "3.一个任", "4.一个", "5.一"],
+        "active": 1,
+        "committed": ""
+      },
+      {
+        "dt": 2.7,
+        "pinyin": "",
+        "cands": [],
+        "active": 1,
+        "committed": ""
+      }
+    ]
+  },
+  {
+    "t": 93.0,
+    "type": "word_human_replace",
+    "p": 3,
+    "col": 4,
+    "delCount": 3,
+    "insertText": "一个人",
+    "delDur": 0.72,
+    "pauseDur": 0.38,
+    "insDur": 1.55
+  },
+  { "t": 96.4, "type": "word_caret1_move", "p": 3, "col": 37, "visible": true },
+
+  { "t": 97.6, "type": "clock_set", "time": "21:47" },
+  { "t": 97.7, "type": "word_ghost_cursor", "visible": true, "p": 3, "col": 4 },
+  {
+    "t": 97.9,
+    "type": "word_ghost_edit",
+    "p": 3,
+    "col": 4,
+    "delCount": 3,
+    "insertText": "两个人",
+    "delDur": 0.52,
+    "pauseDur": 0.12,
+    "insDur": 0.52,
+    "flashDur": 2.4
+  },
+
+  {
+    "t": 100.1,
+    "type": "word_ghost_append",
+    "p": 4,
+    "text": "别再改了，你数错了。",
+    "dur": 1.85,
+    "flashDur": 1.8
+  },
+  {
+    "t": 102.9,
+    "type": "word_ghost_append",
+    "p": 5,
+    "text": "昨晚 99% 就差最后 1%，我已经进房间一半了。",
+    "dur": 3.5,
+    "flashDur": 1.8
+  },
+  {
+    "t": 107.2,
+    "type": "word_ghost_append",
+    "p": 6,
+    "text": "门后有点热，把风扇往这边转一点。",
+    "dur": 2.5,
+    "flashDur": 1.8
+  },
+
+  { "t": 111.5, "type": "clock_set", "time": "21:48" },
+  { "t": 111.5, "type": "mascot_state", "state": "stare", "scale": 1.0, "src": "assets/images/mascot_stare.png", "lookMode": "word" },
+  { "t": 111.8, "type": "camera", "zoom": 1.0, "cx": 480, "cy": 360, "dur": 1.25, "ease": "inOutQuad" },
+  { "t": 114.2, "type": "mascot_state", "state": "stare", "scale": 1.0, "src": "assets/images/mascot_stare.png", "lookMode": "cursor" },
+  { "t": 114.4, "type": "cursor_move", "x": 388, "y": 420, "dur": 0.55, "ease": "outCubic" },
+  { "t": 115.2, "type": "cursor_move", "x": 212, "y": 442, "dur": 0.65, "ease": "inOutQuad" },
+  { "t": 116.1, "type": "cursor_click", "button": "left", "double": false, "target": "word_p7_reply" },
+  { "t": 116.15, "type": "word_caret1_move", "p": 7, "col": 0, "visible": true },
+
+  {
+    "t": 116.8,
+    "type": "ime_type",
+    "target": "word_editor",
+    "x": 182,
+    "y": 456,
+    "steps": [
+      {
+        "dt": 0.0,
+        "pinyin": "ni shi shiu",
+        "cands": ["1.你是", "2.尼师", "3.你试", "4.泥石", "5.拟"],
+        "active": 1,
+        "committed": ""
+      },
+      {
+        "dt": 1.4,
+        "pinyin": "ni shi shui",
+        "cands": ["1.你是谁", "2.你是水", "3.你是睡", "4.你是", "5.你"],
+        "active": 1,
+        "committed": ""
+      },
+      {
+        "dt": 3.0,
+        "pinyin": "ni dao di zai na",
+        "cands": ["1.你到底在哪", "2.你到底在拿", "3.你到底在那", "4.你到底", "5.你"],
+        "active": 1,
+        "committed": ""
+      },
+      {
+        "dt": 5.3,
+        "pinyin": "",
+        "cands": [],
+        "active": 1,
+        "committed": ""
+      }
+    ]
+  },
+  { "t": 116.8, "type": "word_human_type", "p": 7, "text": "你是谁？你到底在哪？", "dur": 5.4 },
+
+  {
+    "t": 123.2,
+    "type": "word_ghost_append",
+    "p": 8,
+    "text": "我就在右下角呀。不对，现在不只在右下角了。",
+    "dur": 3.2,
+    "flashDur": 1.8
+  },
+  {
+    "t": 127.4,
+    "type": "word_ghost_append",
+    "p": 9,
+    "text": "你刚才有没有听到回收站响了一声？",
+    "dur": 2.4,
+    "flashDur": 2.0
+  },
+
+  { "t": 129.9, "type": "recycle_icon_state", "full": true, "flashDur": 2.6 },
+  { "t": 129.9, "type": "audio_cue", "cue": "recycle_drop", "gainDb": -9.0 },
+  { "t": 130.0, "type": "audio_cue", "cue": "sub_bass_drone", "dur": 62.0, "gainDb": -17.5 },
+
+  { "t": 132.0, "type": "mascot_state", "state": "stare", "scale": 1.25, "dur": 0.45, "ease": "outCubic", "src": "assets/images/mascot_stare.png", "lookMode": "cursor" },
+  { "t": 132.4, "type": "mascot_bubble", "visible": true, "text": "别写求助帖啦，先看看回收站里两分钟后的图吧。", "urgent": true },
+  { "t": 132.4, "type": "audio_cue", "cue": "mascot_alert", "gainDb": -8.2 },
+
+  { "t": 135.2, "type": "camera", "zoom": 1.55, "cx": 825, "cy": 580, "dur": 1.0, "ease": "inOutQuad" },
+  { "t": 141.0, "type": "camera", "zoom": 1.0, "cx": 480, "cy": 360, "dur": 0.9, "ease": "inOutQuad" },
+
+  { "t": 142.4, "type": "cursor_move", "x": 614, "y": 37, "dur": 0.65, "ease": "outCubic" },
+  { "t": 143.2, "type": "cursor_click", "button": "left", "double": false, "target": "word_close_btn" },
+  { "t": 143.35, "type": "word_save_dialog", "visible": true, "filename": "求助记录_0819.doc", "hoverBtn": "", "pressedBtn": "" },
+  { "t": 143.35, "type": "audio_cue", "cue": "xp_balloon_pop", "gainDb": -11.5 },
+
+  { "t": 145.0, "type": "cursor_move", "x": 526, "y": 346, "dur": 0.75, "ease": "inOutQuad" },
+  { "t": 145.8, "type": "word_save_dialog", "visible": true, "filename": "求助记录_0819.doc", "hoverBtn": "no", "pressedBtn": "" },
+  { "t": 147.6, "type": "word_save_dialog", "visible": true, "filename": "求助记录_0819.doc", "hoverBtn": "no", "pressedBtn": "yes" },
+  { "t": 147.6, "type": "audio_cue", "cue": "hijack_click", "gainDb": -8.5 },
+  { "t": 148.9, "type": "word_save_dialog", "visible": false },
+  { "t": 148.9, "type": "win_rename", "id": "word_editor", "title": "求助记录_0819_两个人.doc - Macrosoft Word" },
+  { "t": 148.9, "type": "desktop_rename_icon", "id": "help_doc", "label": "求助记录_0819_两个人.doc" },
+  { "t": 150.6, "type": "mascot_bubble", "visible": false },
+
+  { "t": 153.5, "type": "clock_set", "time": "21:49" },
+  { "t": 154.0, "type": "cursor_move", "x": 53, "y": 147, "dur": 1.35, "ease": "inOutQuad" },
+  { "t": 155.5, "type": "desktop_icon_select", "id": "recycle_bin" },
+  { "t": 156.0, "type": "cursor_click", "button": "left", "double": true, "target": "recycle_bin" },
+  {
+    "t": 156.2,
+    "type": "recycle_set_files",
+    "files": [
+      {
+        "id": "file_05_2151",
+        "name": "05_2151_此刻桌面.jpg",
+        "origin": "C:\\Z_CACHE\\live_capture\\",
+        "deletedAt": "2007-08-19 21:51",
+        "size": "486 KB",
+        "future": true
+      },
+      {
+        "id": "file_04",
+        "name": "04_2007_孙磊.jpg",
+        "origin": "C:\\Documents and Settings\\User04\\桌面",
+        "deletedAt": "2007-04-11 23:29",
+        "size": "171 KB",
+        "future": false
+      },
+      {
+        "id": "file_03",
+        "name": "03_2006_刘梅.jpg",
+        "origin": "C:\\Documents and Settings\\User03\\桌面",
+        "deletedAt": "2006-09-02 23:30",
+        "size": "154 KB",
+        "future": false
+      },
+      {
+        "id": "file_01",
+        "name": "01_2004_陈浩_照片.jpg",
+        "origin": "C:\\Documents and Settings\\User01\\桌面",
+        "deletedAt": "2004-11-09 23:29",
+        "size": "148 KB",
+        "future": false
+      }
+    ]
+  },
+  {
+    "t": 156.2,
+    "type": "win_open",
+    "id": "recycle_bin",
+    "app": "recycle_bin",
+    "title": "回收站",
+    "x": 236,
+    "y": 78,
+    "w": 704,
+    "h": 416
+  },
+
+  { "t": 158.0, "type": "cursor_move", "x": 588, "y": 199, "dur": 1.15, "ease": "inOutQuad" },
+  { "t": 159.4, "type": "camera", "zoom": 1.82, "cx": 675, "cy": 202, "dur": 1.1, "ease": "inOutQuad" },
+  { "t": 165.0, "type": "camera", "zoom": 1.9, "cx": 885, "cy": 670, "dur": 1.1, "ease": "inOutQuad" },
+  { "t": 169.0, "type": "camera", "zoom": 1.0, "cx": 480, "cy": 360, "dur": 0.95, "ease": "inOutQuad" },
+
+  { "t": 170.8, "type": "cursor_click", "button": "left", "double": false, "target": "recycle_row_2151" },
+  { "t": 170.85, "type": "recycle_select", "fileId": "file_05_2151" },
+
+  {
+    "t": 172.6,
+    "type": "win_open",
+    "id": "img_future_2151",
+    "app": "image_viewer",
+    "title": "05_2151_此刻桌面.jpg - Windows 图片和传真查看器",
+    "src": "assets/images/ep02_shot_2151_future.png",
+    "caption": "05_2151_此刻桌面.jpg (960×720 未来截屏 · 2007-08-19 21:51:00)",
+    "x": 96,
+    "y": 30,
+    "w": 768,
+    "h": 604
+  },
+  { "t": 172.6, "type": "audio_cue", "cue": "ctrl_a_shock", "gainDb": -7.2 },
+  { "t": 172.8, "type": "audio_cue", "cue": "sub_bass_drone", "dur": 68.0, "gainDb": -13.8 },
+  { "t": 173.4, "type": "cursor_move", "x": 818, "y": 588, "dur": 0.7, "ease": "outCubic" },
+
+  { "t": 175.0, "type": "camera", "zoom": 1.14, "cx": 480, "cy": 332, "dur": 2.4, "ease": "inOutQuad" },
+  { "t": 184.5, "type": "camera", "zoom": 1.86, "cx": 642, "cy": 436, "dur": 2.2, "ease": "inOutQuad" },
+  { "t": 195.8, "type": "camera", "zoom": 1.0, "cx": 480, "cy": 360, "dur": 1.0, "ease": "inOutQuad" },
+
+  { "t": 197.4, "type": "cursor_move", "x": 848, "y": 43, "dur": 0.85, "ease": "outCubic" },
+  { "t": 198.4, "type": "cursor_click", "button": "left", "double": false, "target": "img_future_close" },
+  { "t": 198.55, "type": "win_close", "id": "img_future_2151" },
+
+  { "t": 200.2, "type": "camera", "zoom": 1.85, "cx": 865, "cy": 642, "dur": 1.0, "ease": "inOutQuad" },
+  { "t": 204.2, "type": "clock_set", "time": "21:50" },
+  { "t": 204.2, "type": "audio_cue", "cue": "clock_tick_thud", "gainDb": -9.5 },
+  { "t": 204.3, "type": "mascot_state", "state": "stare", "scale": 1.48, "offsetY": -2, "glitch": 0.18, "dur": 0.7, "ease": "outCubic", "src": "assets/images/mascot_stare.png", "lookMode": "cursor" },
+  { "t": 208.2, "type": "camera", "zoom": 1.0, "cx": 480, "cy": 360, "dur": 0.9, "ease": "inOutQuad" },
+
+  { "t": 209.6, "type": "cursor_hijack", "tryX": 38, "tryY": 702, "snapX": 480, "snapY": 360, "tryDur": 0.5, "snapDur": 0.15 },
+  { "t": 211.8, "type": "cursor_hijack", "tryX": 40, "tryY": 700, "snapX": 492, "snapY": 352, "tryDur": 0.45, "snapDur": 0.15 },
+
+  { "t": 214.0, "type": "clock_set", "time": "21:51" },
+  { "t": 214.0, "type": "audio_cue", "cue": "clock_tick_thud", "gainDb": -7.5 },
+  { "t": 214.05, "type": "audio_cue", "cue": "mascot_crawl_rumble", "dur": 22.0, "gainDb": -9.2 },
+  {
+    "t": 214.1,
+    "type": "mascot_state",
+    "state": "stare",
+    "src": "assets/images/mascot_crawl.png",
+    "scale": 2.35,
+    "offsetX": 0,
+    "offsetY": -5,
+    "glitch": 0.65,
+    "lookMode": "cursor",
+    "pupilScale": 1.0,
+    "dur": 2.9,
+    "ease": "outCubic"
+  },
+  {
+    "t": 217.5,
+    "type": "mascot_state",
+    "state": "stare",
+    "src": "assets/images/mascot_crawl.png",
+    "scale": 3.6,
+    "offsetX": 0,
+    "offsetY": -8,
+    "glitch": 0.8,
+    "lookMode": "cursor",
+    "pupilScale": 1.05,
+    "dur": 3.4,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 221.3,
+    "type": "mascot_state",
+    "state": "stare",
+    "src": "assets/images/mascot_crawl.png",
+    "scale": 4.65,
+    "offsetX": 0,
+    "offsetY": -10,
+    "glitch": 0.32,
+    "lookMode": "cursor",
+    "pupilScale": 1.08,
+    "dur": 3.3,
+    "ease": "outCubic"
+  },
+  {
+    "t": 225.0,
+    "type": "mascot_state",
+    "state": "stare",
+    "src": "assets/images/mascot_crawl.png",
+    "scale": 4.65,
+    "offsetX": 0,
+    "offsetY": -10,
+    "glitch": 0.06,
+    "lookMode": "cursor",
+    "pupilScale": 1.08
+  },
+
+  {
+    "t": 226.0,
+    "type": "error_popup",
+    "id": "err_ep02_1",
+    "x": 34,
+    "y": 158,
+    "title": "Z:\\users\\05_林舒\\桌面同步",
+    "text": "实时桌面镜像与 05 号槽位同步完成 (21:51)"
+  },
+  { "t": 226.0, "type": "audio_cue", "cue": "xp_critical_stop", "gainDb": -6.2 },
+
+  {
+    "t": 227.2,
+    "type": "error_popup",
+    "id": "err_ep02_2",
+    "x": 74,
+    "y": 266,
+    "title": "环境人数校验异常",
+    "text": "当前房间实测人数：2（与日记正文一致）"
+  },
+  { "t": 227.2, "type": "audio_cue", "cue": "xp_critical_stop", "gainDb": -5.0 },
+
+  {
+    "t": 228.3,
+    "type": "error_popup",
+    "id": "err_ep02_3",
+    "x": 114,
+    "y": 374,
+    "title": "USB 外设总线接管",
+    "text": "正在检索隐藏摄像头相册列表 (01–05)..."
+  },
+  { "t": 228.3, "type": "audio_cue", "cue": "xp_critical_stop", "gainDb": -4.0 },
+
+  {
+    "t": 229.8,
+    "type": "mascot_state",
+    "state": "stare",
+    "src": "assets/images/mascot_crawl.png",
+    "scale": 4.65,
+    "offsetX": 0,
+    "offsetY": -10,
+    "glitch": 0.0,
+    "lookMode": "viewer",
+    "pupilScale": 1.18
+  },
+  { "t": 229.8, "type": "mascot_bubble", "visible": true, "text": "到 21:51 啦。", "urgent": true, "giant": true },
+  { "t": 229.8, "type": "audio_cue", "cue": "mascot_alert", "gainDb": -6.2 },
+
+  { "t": 232.6, "type": "mascot_bubble", "visible": true, "text": "到 21:51 啦。\n你回头看看，是不是两个人？", "urgent": true, "giant": true },
+  { "t": 232.6, "type": "audio_cue", "cue": "mascot_alert", "gainDb": -4.8 },
+
+  {
+    "t": 235.8,
+    "type": "mascot_state",
+    "state": "stare",
+    "src": "assets/images/mascot_crawl.png",
+    "scale": 4.65,
+    "offsetX": 0,
+    "offsetY": -10,
+    "glitch": 0.42,
+    "lookMode": "viewer",
+    "pupilScale": 1.28
+  },
+  { "t": 235.8, "type": "camera", "zoom": 2.35, "cx": 740, "cy": 452, "dur": 4.8, "ease": "inOutQuad" },
+  { "t": 236.0, "type": "audio_cue", "cue": "bsod_ear_ring", "dur": 5.0, "gainDb": -1.2 },
+
+  { "t": 241.0, "type": "blackout", "visible": true },
+  { "t": 245.0, "type": "end" }
+]

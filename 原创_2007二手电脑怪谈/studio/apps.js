@@ -1,5 +1,5 @@
 (() => {
-  const DESKTOP_ICONS = [
+  const DESKTOP_ICONS_EP01 = [
     { id: "my_computer", col: 0, row: 0, label: "我的电脑", svg: iconComputer() },
     { id: "recycle_bin", col: 0, row: 1, label: "回收站", svg: iconRecycleFull() },
     { id: "oo2008", col: 0, row: 2, label: "OO2008", svg: iconOO() },
@@ -13,6 +13,41 @@
     { id: "admission_jpg", col: 1, row: 2, label: "大学录取通知书.jpg", svg: iconImageFile() },
     { id: "diary_doc", col: 1, row: 3, label: "日记_2005.doc", svg: iconWordDoc() },
     { id: "restored_owner02", col: 1, row: 4, label: "02_2005_周砚_自检.jpg", svg: iconImageFile(), restoredOnly: true },
+  ];
+
+  const DESKTOP_ICONS_EP02 = [
+    { id: "my_computer", col: 0, row: 0, label: "我的电脑", svg: iconComputer() },
+    { id: "recycle_bin", col: 0, row: 1, label: "回收站", dynamicRecycle: true },
+    { id: "oo2008", col: 0, row: 2, label: "OO2008", svg: iconOO() },
+    { id: "ie6", col: 0, row: 3, label: "Macrosoft IE", svg: iconIE() },
+    { id: "ttplayer", col: 0, row: 4, label: "千千聆听", svg: iconTTPlayer() },
+    { id: "kart", col: 0, row: 5, label: "跑跑卡丁车", svg: iconKart() },
+    { id: "audition", col: 0, row: 6, label: "劲舞团", svg: iconAudition() },
+
+    { id: "xiaonei_url", col: 1, row: 0, label: "校内网.url", svg: iconIE() },
+    { id: "rules_txt", col: 1, row: 1, label: "卖机叮嘱.txt", svg: iconNotepad() },
+    { id: "admission_jpg", col: 1, row: 2, label: "大学录取通知书.jpg", svg: iconImageFile() },
+    { id: "diary_doc", col: 1, row: 3, label: "日记_2005.doc", svg: iconWordDoc() },
+    { id: "restored_owner02", col: 1, row: 4, label: "02_2005_周砚_自检.jpg", svg: iconImageFile() },
+    { id: "shot_2331_jpg", col: 1, row: 5, label: "05_2331_桌面.jpg", svg: iconImageFile() },
+  ];
+
+  const DESKTOP_ICONS_EP03 = [
+    { id: "my_computer", col: 0, row: 0, label: "我的电脑", svg: iconComputer() },
+    { id: "recycle_bin", col: 0, row: 1, label: "回收站", dynamicRecycle: true },
+    { id: "oo2008", col: 0, row: 2, label: "OO2008", svg: iconOO() },
+    { id: "ie6", col: 0, row: 3, label: "Macrosoft IE", svg: iconIE() },
+    { id: "ttplayer", col: 0, row: 4, label: "千千聆听", svg: iconTTPlayer() },
+    { id: "kart", col: 0, row: 5, label: "跑跑卡丁车", svg: iconKart() },
+    { id: "audition", col: 0, row: 6, label: "劲舞团", svg: iconAudition() },
+
+    { id: "xiaonei_url", col: 1, row: 0, label: "校内网.url", svg: iconIE() },
+    { id: "rules_txt", col: 1, row: 1, label: "卖机叮嘱.txt", svg: iconNotepad() },
+    { id: "admission_jpg", col: 1, row: 2, label: "大学录取通知书.jpg", svg: iconImageFile() },
+    { id: "diary_doc", col: 1, row: 3, label: "日记_2005.doc", svg: iconWordDoc() },
+    { id: "restored_owner02", col: 1, row: 4, label: "02_2005_周砚_自检.jpg", svg: iconImageFile() },
+    { id: "shot_2331_jpg", col: 1, row: 5, label: "05_2331_桌面.jpg", svg: iconImageFile() },
+    { id: "help_doc_two", col: 1, row: 6, label: "求助记录_0819_两个人.doc", svg: iconWordDoc() },
   ];
 
   const RECYCLE_FILES = [
@@ -72,6 +107,16 @@
       <rect x="7" y="7" width="18" height="11" fill="#2A73D9"/>
       <rect x="12" y="21" width="8" height="4" fill="#A6ADBA"/>
       <rect x="7" y="25" width="18" height="3" rx="1" fill="#D5D8E0" stroke="#5A6373" stroke-width="1"/>
+    </svg>`;
+  }
+
+  function iconRecycleEmpty() {
+    return `<svg width="32" height="32" viewBox="0 0 32 32">
+      <polygon points="7,9 25,9 22,28 10,28" fill="rgba(218,238,255,0.72)" stroke="#2E63A6" stroke-width="1.6"/>
+      <line x1="12" y1="12" x2="13" y2="25" stroke="#5B8AC7" stroke-width="1.2"/>
+      <line x1="16" y1="12" x2="16" y2="25" stroke="#5B8AC7" stroke-width="1.2"/>
+      <line x1="20" y1="12" x2="19" y2="25" stroke="#5B8AC7" stroke-width="1.2"/>
+      <path d="M13 18 L19 18 L17 22 Z" fill="#279B48"/>
     </svg>`;
   }
 
@@ -170,16 +215,76 @@
       .replace(/>/g, "&gt;");
   }
 
-  function renderDesktopIcons(container, selectedId, hasRestoredOwner02) {
+  function iconByKind(kind) {
+    switch (kind) {
+      case "word":
+        return iconWordDoc();
+      case "image":
+        return iconImageFile();
+      case "notepad":
+        return iconNotepad();
+      default:
+        return iconWordDoc();
+    }
+  }
+
+  function iconFolder(danger) {
+    const fill = danger ? "#FFCE5C" : "#F8D56B";
+    const stroke = danger ? "#A8201A" : "#B8841D";
+    return `<svg width="38" height="34" viewBox="0 0 38 34">
+      <path d="M3 8 C3 6 4.5 5 6.5 5 H15 L18 9 H33 C34.5 9 35.5 10 35.5 11.5 V28.5 C35.5 30 34.5 31 33 31 H5.5 C4 31 3 30 3 28.5 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.6"/>
+      <path d="M3 13 H35.5" stroke="${stroke}" stroke-width="1.1" opacity="0.6"/>
+    </svg>`;
+  }
+
+  function iconDrive(isCd) {
+    if (isCd) {
+      return `<svg width="36" height="32" viewBox="0 0 36 32">
+        <rect x="4" y="13" width="28" height="14" rx="2" fill="#E3E8F0" stroke="#4D5F78" stroke-width="1.5"/>
+        <circle cx="18" cy="12" r="9" fill="#C7E4FF" stroke="#3670B8" stroke-width="1.4"/>
+        <circle cx="18" cy="12" r="2.8" fill="#FFFFFF" stroke="#3670B8" stroke-width="1.2"/>
+      </svg>`;
+    }
+    return `<svg width="36" height="32" viewBox="0 0 36 32">
+      <rect x="4" y="9" width="28" height="17" rx="2.5" fill="#DFE6EF" stroke="#465872" stroke-width="1.6"/>
+      <rect x="7" y="12" width="22" height="7" fill="#F8FAFC" stroke="#8A9BB3" stroke-width="1"/>
+      <circle cx="26" cy="22" r="1.8" fill="#2CB546"/>
+    </svg>`;
+  }
+
+  function renderDesktopIcons(container, selectedId, hasRestoredOwner02, opts) {
+    const o = opts || {};
+    const profile = o.profile || "ep01";
+    const baseList =
+      profile === "ep03"
+        ? DESKTOP_ICONS_EP03
+        : profile === "ep02"
+          ? DESKTOP_ICONS_EP02
+          : DESKTOP_ICONS_EP01;
+    const extras = Array.isArray(o.extraIcons) ? o.extraIcons : [];
+    const recycleFull = o.recycleFull !== undefined ? o.recycleFull : true;
+    const recycleFlash = Boolean(o.recycleFlash);
+
     let html = "";
-    for (const ic of DESKTOP_ICONS) {
+    for (const ic of baseList) {
       if (ic.restoredOnly && !hasRestoredOwner02) continue;
       const left = 10 + ic.col * 88;
       const top = 16 + ic.row * 88;
       const sel = ic.id === selectedId ? " selected" : "";
-      html += `<div class="desk-icon${sel}" style="left:${left}px;top:${top}px;">
-        <div class="ico-art">${ic.svg}</div>
+      const flash = ic.id === "recycle_bin" && recycleFlash ? " recycle-flash" : "";
+      const art = ic.dynamicRecycle ? (recycleFull ? iconRecycleFull() : iconRecycleEmpty()) : ic.svg;
+      html += `<div class="desk-icon${sel}${flash}" style="left:${left}px;top:${top}px;">
+        <div class="ico-art">${art}</div>
         <div class="ico-label">${escapeHtml(ic.label)}</div>
+      </div>`;
+    }
+    for (const ex of extras) {
+      const left = 10 + ex.col * 88;
+      const top = 16 + ex.row * 88;
+      const sel = ex.id === selectedId ? " selected" : "";
+      html += `<div class="desk-icon${sel}" style="left:${left}px;top:${top}px;">
+        <div class="ico-art">${iconByKind(ex.kind)}</div>
+        <div class="ico-label">${escapeHtml(ex.label)}</div>
       </div>`;
     }
     container.innerHTML = html;
@@ -226,23 +331,42 @@
       </div>`;
   }
 
-  function renderOOChatBody(appData) {
-    const msgsHtml = appData.ooMessages
-      .map(
-        (m) => `<div class="oo-msg-item ${m.role}">
+  function renderOOChatBody(winState, appData) {
+    const msgs =
+      (appData.ooMessagesByWin && appData.ooMessagesByWin[winState.id]) ||
+      (winState.id === "oo_chat" ? appData.ooMessages : []) ||
+      [];
+    const peerName = winState.peerName || "小丸子";
+    const peerId = winState.peerId || "372910482";
+    const peerSig = winState.peerSig || "签名：暑假快结束了呜呜呜，不想军训！！";
+    const peerAvatar = winState.peerAvatar || "🍒";
+    const peerOffline = Boolean(winState.peerOffline);
+    const peerShow = winState.peerShow || "OO秀 · 夏日甜心";
+    const peerFig = winState.peerFig || "👧✨";
+
+    const msgsHtml = msgs
+      .map((m) => {
+        if (m.role === "sys_error") {
+          return `<div class="oo-msg-item sys_error">
+            <span class="oo-sys-ico">!</span>
+            <span>${escapeHtml(m.text)}</span>
+          </div>`;
+        }
+        return `<div class="oo-msg-item ${m.role}">
           <div class="oo-msg-hdr">${escapeHtml(m.sender)} ${escapeHtml(m.time)}</div>
           <div class="oo-msg-txt">${escapeHtml(m.text)}</div>
-        </div>`
-      )
+        </div>`;
+      })
       .join("");
-    const draft = escapeHtml(appData.imeCommitted || "");
+    const showDraft = !appData.imeTarget || appData.imeTarget === winState.id;
+    const draft = showDraft ? escapeHtml(appData.imeCommitted || "") : "";
     return `
       <div class="oo-root">
         <div class="oo-banner">
-          <div class="oo-avatar">🍒</div>
+          <div class="oo-avatar${peerOffline ? " offline" : ""}">${peerAvatar}</div>
           <div class="oo-peer-meta">
-            <div class="oo-peer-name">小丸子 (372910482)</div>
-            <div class="oo-peer-sig">签名：暑假快结束了呜呜呜，不想军训！！</div>
+            <div class="oo-peer-name">${escapeHtml(peerName)} (${escapeHtml(peerId)})${peerOffline ? `<span class="oo-offline-tag">离线</span>` : ""}</div>
+            <div class="oo-peer-sig">${escapeHtml(peerSig)}</div>
           </div>
         </div>
         <div class="oo-main">
@@ -262,9 +386,9 @@
           </div>
           <div class="oo-show-col">
             <div class="oo-show-card">
-              <div class="oo-show-figure">👧✨</div>
-              <div><b>小丸子</b></div>
-              <div>OO秀 · 夏日甜心</div>
+              <div class="oo-show-figure">${peerFig}</div>
+              <div><b>${escapeHtml(peerName)}</b></div>
+              <div>${escapeHtml(peerShow)}</div>
             </div>
             <div class="oo-show-card">
               <div class="oo-show-figure">🍋🥤</div>
@@ -344,14 +468,30 @@
       </div>`;
   }
 
-  function renderImageViewerBody(winState) {
+  function renderImageViewerBody(winState, appData) {
     const src = "../" + String(winState.src || "");
     const caption = escapeHtml(winState.caption || winState.title || "");
+    const revealMap = (appData && appData.imgReveal) || {};
+    const rev = revealMap[winState.id];
+    let scanHtml = "";
+    if (rev && rev.active && rev.progress < 0.999) {
+      const pct = Math.max(0, Math.min(100, rev.progress * 100));
+      const coverTop = pct.toFixed(2);
+      scanHtml = `
+        <div class="img-scan-mask" style="top:${coverTop}%;"></div>
+        <div class="img-scan-line" style="top:${coverTop}%;"></div>
+        <div class="img-scan-tag">正在从 Z_VIRTUAL_CAM 读取弱光帧... ${Math.round(pct)}%</div>`;
+    }
+    const camMetaHtml = winState.camMeta
+      ? `<div class="imgview-meta-strip">${escapeHtml(winState.camMeta)}</div>`
+      : "";
     return `
       <div class="imgview-root">
         <div class="imgview-canvas">
           <img src="${src}" alt="${caption}" />
+          ${scanHtml}
         </div>
+        ${camMetaHtml}
         <div class="imgview-bar">
           <span>${caption}</span>
           <div class="imgview-tools"><span>◀</span><span>▶</span><span>🔍+</span><span>🔍-</span><span>🖨</span></div>
@@ -361,7 +501,9 @@
 
   function renderRecycleBinBody(appData, cursor) {
     const hoverEmpty = cursor.x >= 72 && cursor.x <= 228 && cursor.y >= 160 && cursor.y <= 186;
-    const rowsHtml = RECYCLE_FILES.filter((f) => !appData.restoredIds.has(f.id))
+    const files = Array.isArray(appData.recycleFiles) && appData.recycleFiles.length > 0 ? appData.recycleFiles : RECYCLE_FILES;
+    const visibleFiles = files.filter((f) => !appData.restoredIds.has(f.id));
+    const rowsHtml = visibleFiles
       .map((f) => {
         const cls = [
           "rb-row",
@@ -401,7 +543,7 @@
             <div class="rb-task-list" style="color:#1E325C;">
               <div><b>回收站</b></div>
               <div>系统隔离区</div>
-              <div>共 ${4 - appData.restoredIds.size} 个对象</div>
+              <div>共 ${visibleFiles.length} 个对象</div>
             </div>
           </div>
         </div>
@@ -485,24 +627,394 @@
       </div>`;
   }
 
+  function renderParaWithCarets(text, pIdx, doc, c1On, c2On) {
+    const str = String(text || "");
+    const c1 = doc.caret1 && doc.caret1.visible && doc.caret1.p === pIdx ? Math.max(0, Math.min(str.length, doc.caret1.col)) : -1;
+    const c2 = doc.caret2 && doc.caret2.visible && doc.caret2.p === pIdx ? Math.max(0, Math.min(str.length, doc.caret2.col)) : -1;
+    const flash = (doc.flashRanges || []).find((r) => r.p === pIdx && r.end > r.start);
+
+    const cuts = new Set([0, str.length]);
+    if (c1 >= 0) cuts.add(c1);
+    if (c2 >= 0) cuts.add(c2);
+    if (flash) {
+      cuts.add(Math.max(0, Math.min(str.length, flash.start)));
+      cuts.add(Math.max(0, Math.min(str.length, flash.end)));
+    }
+    const pts = Array.from(cuts).sort((a, b) => a - b);
+
+    const c1Html = `<span class="word-caret1${c1On ? "" : " blink-off"}"></span>`;
+    const c2Html = `<span class="word-caret2${c2On ? "" : " blink-off"}"></span>`;
+
+    let out = "";
+    for (let i = 0; i < pts.length; i++) {
+      const pos = pts[i];
+      if (c1 === pos) out += c1Html;
+      if (c2 === pos) out += c2Html;
+      if (i + 1 < pts.length) {
+        const nextPos = pts[i + 1];
+        const seg = escapeHtml(str.slice(pos, nextPos));
+        if (flash && pos >= flash.start && nextPos <= flash.end) {
+          out += `<span class="ghost-edit-flash">${seg}</span>`;
+        } else {
+          out += seg;
+        }
+      }
+    }
+    if (!out) out = "&nbsp;";
+    return out;
+  }
+
+  function renderWordEditorBody(winState, appData, tSec) {
+    const doc = appData.wordDoc || { paragraphs: [""], caret1: { visible: true, p: 0, col: 0 }, caret2: { visible: false, p: 0, col: 0 }, flashRanges: [] };
+    const c1On = doc.humanActive || Math.floor(tSec * 2.0) % 2 === 0;
+    const c2On = doc.ghostActive || Math.floor((tSec + 0.25) * 2.4) % 2 === 0;
+
+    const parasHtml = doc.paragraphs
+      .map((line, idx) => {
+        const cls = idx === 0 ? "word-para word-para-title" : "word-para";
+        return `<div class="${cls}">${renderParaWithCarets(line, idx, doc, c1On, c2On)}</div>`;
+      })
+      .join("");
+
+    const totalChars = doc.paragraphs.reduce((acc, s) => acc + s.length, 0);
+    const activeLine = (doc.caret1 && doc.caret1.visible ? doc.caret1.p : 0) + 1;
+    const activeCol = (doc.caret1 && doc.caret1.visible ? doc.caret1.col : 0) + 1;
+
+    return `
+      <div class="xp-menubar"><span>文件(F)</span><span>编辑(E)</span><span>视图(V)</span><span>插入(I)</span><span>格式(O)</span><span>工具(T)</span><span>表格(A)</span><span>窗口(W)</span><span>帮助(H)</span></div>
+      <div class="word-fmt-bar">
+        <span class="word-combo">正文</span>
+        <span class="word-combo">宋体</span>
+        <span class="word-combo">五号</span>
+        <span class="word-tool-btn">B</span>
+        <span class="word-tool-btn" style="font-style:italic;">I</span>
+        <span class="word-tool-btn" style="text-decoration:underline;">U</span>
+        <span style="margin-left:auto;color:#555555;">100%</span>
+      </div>
+      <div class="word-ruler">
+        <div class="word-ruler-inner">
+          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span>
+        </div>
+      </div>
+      <div class="word-stage">
+        <div class="word-editor-page">${parasHtml}</div>
+        <div class="xp-vscroll">
+          <div class="xp-scroll-btn">▲</div>
+          <div class="xp-scroll-track">
+            <div class="xp-scroll-thumb" style="top:4px;height:68px;"></div>
+          </div>
+          <div class="xp-scroll-btn">▼</div>
+        </div>
+      </div>
+      <div class="word-statusbar">
+        <span>第 1 页   1 节   1/1     第 ${activeLine} 行   第 ${activeCol} 列</span>
+        <span>字数：${totalChars}   中文(中国)</span>
+      </div>`;
+  }
+
+  function renderNotepadNoteBody(winState) {
+    const raw = Array.isArray(winState.noteLines) ? winState.noteLines.join("\n") : String(winState.noteText || "");
+    const html = escapeHtml(raw).replace(/\n/g, "<br/>");
+    return `
+      <div class="xp-menubar">
+        <span>文件(F)</span><span>编辑(E)</span><span>格式(O)</span><span>查看(V)</span><span>帮助(H)</span>
+      </div>
+      <div class="notepad-wrap">
+        <div class="notepad-content notepad-note-body">${html}</div>
+        <div class="xp-vscroll">
+          <div class="xp-scroll-btn">▲</div>
+          <div class="xp-scroll-track">
+            <div class="xp-scroll-thumb" style="top:2px;height:120px;"></div>
+          </div>
+          <div class="xp-scroll-btn">▼</div>
+        </div>
+      </div>`;
+  }
+
+  function renderMyComputerBody() {
+    return `
+      <div class="xp-menubar"><span>文件(F)</span><span>编辑(E)</span><span>查看(V)</span><span>收藏(A)</span><span>工具(T)</span><span>帮助(H)</span></div>
+      <div class="ie-toolbar">
+        <div class="ie-nav-btns"><span>⬅ 后退</span><span>➡ 前进</span><span>⬆ 向上</span><span>🔍 搜索</span><span>📁 文件夹</span></div>
+        <div class="ie-addr-row">
+          <span>地址(D)</span>
+          <div class="ie-addr-input">💻 我的电脑</div>
+          <span class="ie-go-btn">转到</span>
+        </div>
+      </div>
+      <div class="rb-body">
+        <div class="rb-tasks">
+          <div class="rb-task-box">
+            <div class="rb-task-hdr">系统任务</div>
+            <div class="rb-task-list">
+              <div class="rb-task-link">ℹ 查看系统信息</div>
+              <div class="rb-task-link">⚙ 添加或删除程序</div>
+              <div class="rb-task-link">🛠 更改一个设置</div>
+            </div>
+          </div>
+          <div class="rb-task-box">
+            <div class="rb-task-hdr">详细信息</div>
+            <div class="rb-task-list" style="color:#1E325C;">
+              <div><b>我的电脑</b></div>
+              <div>系统文件夹</div>
+              <div>物理磁盘：80 GB IDE</div>
+              <div style="color:#8B1D1D;">可见卷：C: / D: / E:</div>
+            </div>
+          </div>
+        </div>
+        <div class="mc-content">
+          <div class="mc-section-hdr">硬盘驱动器</div>
+          <div class="mc-grid">
+            <div class="mc-item">
+              <div class="mc-ico">${iconDrive(false)}</div>
+              <div class="mc-meta">
+                <div class="mc-name">本地磁盘 (C:)</div>
+                <div class="mc-sub">可用 6.42 GB / 共 19.5 GB</div>
+              </div>
+            </div>
+            <div class="mc-item">
+              <div class="mc-ico">${iconDrive(false)}</div>
+              <div class="mc-meta">
+                <div class="mc-name">本地磁盘 (D:)</div>
+                <div class="mc-sub">可用 28.1 GB / 共 54.9 GB</div>
+              </div>
+            </div>
+          </div>
+          <div class="mc-section-hdr">有可移动存储的设备</div>
+          <div class="mc-grid">
+            <div class="mc-item">
+              <div class="mc-ico">${iconDrive(true)}</div>
+              <div class="mc-meta">
+                <div class="mc-name">CD 驱动器 (E:)</div>
+                <div class="mc-sub">未插入光盘</div>
+              </div>
+            </div>
+          </div>
+          <div class="mc-hidden-hint">提示：常规视图中未列出隐藏保留卷（Z:），需通过命令行访问。</div>
+        </div>
+      </div>`;
+  }
+
+  function renderCmdPromptBody(appData, tSec) {
+    const lines = (appData.cmd && appData.cmd.lines) || [];
+    const curCmd = (appData.cmd && appData.cmd.activeInput) || "";
+    const showPrompt = appData.cmd && appData.cmd.showPrompt !== false;
+    const blink = Math.floor(tSec * 2.4) % 2 === 0;
+    const bodyLines = lines
+      .map((ln) => {
+        if (typeof ln === "object" && ln !== null) {
+          const cls = ln.highlight ? "cmd-line cmd-hi" : ln.dim ? "cmd-line cmd-dim" : "cmd-line";
+          return `<div class="${cls}">${escapeHtml(ln.text)}</div>`;
+        }
+        return `<div class="cmd-line">${escapeHtml(ln)}</div>`;
+      })
+      .join("");
+    const activeHtml = showPrompt
+      ? `<div class="cmd-line">C:\\Documents and Settings\\Administrator&gt;${escapeHtml(curCmd)}<span class="cmd-caret${blink ? "" : " off"}">_</span></div>`
+      : "";
+    return `
+      <div class="cmd-root">
+        <div class="cmd-line">Microsoft Windows XP [版本 5.1.2600]</div>
+        <div class="cmd-line">(C) 版权所有 1985-2001 Microsoft Corp.</div>
+        <div class="cmd-line">&nbsp;</div>
+        ${bodyLines}
+        ${activeHtml}
+      </div>`;
+  }
+
+  function renderFolderExplorerBody(appData, tSec) {
+    const ex = appData.explorer || {
+      path: "Z:\\users",
+      viewMode: "folders",
+      sideTitle: "隐藏保留分区 (Z:)",
+      sideLines: ["系统只读保留卷", "共 5 个用户槽位"],
+      statusLeft: "5 个对象",
+      statusRight: "Z:\\users",
+      items: [],
+      selectedId: null,
+      highlightId: null,
+      flashUntil: -1,
+    };
+    const isFlashing = tSec <= (ex.flashUntil || -1) && Math.floor(tSec * 12) % 2 === 0;
+    const sideLinesHtml = (ex.sideLines || [])
+      .map((s) => `<div class="${s.startsWith("!") ? "exp-side-warn" : ""}">${escapeHtml(s.replace(/^!/, ""))}</div>`)
+      .join("");
+
+    let rightHtml = "";
+    if (ex.viewMode === "folders") {
+      const cards = (ex.items || [])
+        .map((it) => {
+          const cls = [
+            "exp-folder-card",
+            it.id === ex.selectedId ? "selected" : "",
+            it.id === ex.highlightId || it.danger ? "danger-card" : "",
+          ]
+            .filter(Boolean)
+            .join(" ");
+          return `<div class="${cls}">
+            <div class="exp-folder-ico">${iconFolder(Boolean(it.danger || it.id === ex.highlightId))}</div>
+            <div class="exp-folder-name">${escapeHtml(it.name)}</div>
+            <div class="exp-folder-meta">${escapeHtml(it.meta || "")}</div>
+          </div>`;
+        })
+        .join("");
+      rightHtml = `<div class="exp-folders-grid">${cards}</div>`;
+    } else if (ex.viewMode === "thumbs") {
+      const cards = (ex.items || [])
+        .map((it) => {
+          const cls = [
+            "exp-thumb-card",
+            it.id === ex.selectedId ? "selected" : "",
+            it.danger || it.id === ex.highlightId ? "danger-card" : "",
+          ]
+            .filter(Boolean)
+            .join(" ");
+          const media =
+            it.kind === "txt"
+              ? `<div class="exp-thumb-txt">${iconNotepad()}<span>TXT 文档</span></div>`
+              : `<img src="../${escapeHtml(it.src)}" alt="${escapeHtml(it.name)}" />`;
+          return `<div class="${cls}">
+            <div class="exp-thumb-frame">${media}</div>
+            <div class="exp-thumb-name">${escapeHtml(it.name)}</div>
+            <div class="exp-thumb-sub">${escapeHtml(it.meta || "")}</div>
+          </div>`;
+        })
+        .join("");
+      rightHtml = `<div class="exp-thumbs-grid${ex.items && ex.items.length === 4 ? " grid-4" : ""}">${cards}</div>`;
+    } else {
+      // empty_or_live
+      if (!ex.items || ex.items.length === 0) {
+        rightHtml = `
+          <div class="exp-empty-box">
+            <div class="exp-empty-title">此文件夹为空（0 个对象）</div>
+            <div class="exp-empty-sub">目录：${escapeHtml(ex.path)} ｜ 槽位状态：等待首次图像采集</div>
+          </div>`;
+      } else {
+        const cards = ex.items
+          .map((it) => {
+            const cls = [
+              "exp-live-item",
+              it.id === ex.selectedId ? "selected" : "",
+              isFlashing ? "live-flash" : "",
+            ]
+              .filter(Boolean)
+              .join(" ");
+            return `<div class="${cls}">
+              <div class="exp-live-thumb"><img src="../${escapeHtml(it.src)}" alt="${escapeHtml(it.name)}" /></div>
+              <div class="exp-live-info">
+                <div class="exp-live-name">${escapeHtml(it.name)}</div>
+                <div class="exp-live-meta">${escapeHtml(it.meta || "")}</div>
+                <div class="exp-live-badge">${escapeHtml(it.badge || "NEW · 实时写入")}</div>
+              </div>
+            </div>`;
+          })
+          .join("");
+        rightHtml = `<div class="exp-live-wrap">${cards}</div>`;
+      }
+    }
+
+    return `
+      <div class="xp-menubar"><span>文件(F)</span><span>编辑(E)</span><span>查看(V)</span><span>收藏(A)</span><span>工具(T)</span><span>帮助(H)</span></div>
+      <div class="ie-toolbar">
+        <div class="ie-nav-btns"><span>⬅ 后退</span><span>➡ 前进</span><span>⬆ 向上</span><span>🖼 缩略图</span></div>
+        <div class="ie-addr-row">
+          <span>地址(D)</span>
+          <div class="ie-addr-input">📁 ${escapeHtml(ex.path)}</div>
+          <span class="ie-go-btn">转到</span>
+        </div>
+      </div>
+      <div class="rb-body">
+        <div class="rb-tasks">
+          <div class="rb-task-box">
+            <div class="rb-task-hdr">${escapeHtml(ex.sideTitle || "文件夹任务")}</div>
+            <div class="rb-task-list" style="color:#1E325C;">${sideLinesHtml}</div>
+          </div>
+          <div class="rb-task-box">
+            <div class="rb-task-hdr">隐藏卷属性</div>
+            <div class="rb-task-list" style="color:#1E325C;">
+              <div>卷标：<b>Z_RESERVE</b></div>
+              <div>文件系统：RAW / 锁定</div>
+              <div>权限：SYSTEM 独占</div>
+            </div>
+          </div>
+        </div>
+        <div class="exp-right-pane">
+          ${rightHtml}
+        </div>
+      </div>
+      <div class="word-statusbar">
+        <span>${escapeHtml(ex.statusLeft || "")}</span>
+        <span>${escapeHtml(ex.statusRight || "")}</span>
+      </div>`;
+  }
+
+  function renderDeviceManagerBody(appData, tSec) {
+    const dm = appData.devMgr || { ghostCam: false, scanFlashUntil: -1, selectedGhost: false };
+    const flash = tSec <= (dm.scanFlashUntil || -1) && Math.floor(tSec * 14) % 2 === 0;
+    const ghostHtml = dm.ghostCam
+      ? `<div class="dm-node dm-cat dm-ghost-cat${flash ? " dm-flash" : ""}">⊟ 📷 图像处理设备</div>
+         <div class="dm-node dm-leaf dm-ghost-leaf${dm.selectedGhost ? " selected" : ""}${flash ? " dm-flash" : ""}">
+           <span class="dm-warn-badge">!</span> USB 30万像素摄像头 (Z_VIRTUAL_CAM · 端口：显示器内部)
+         </div>`
+      : "";
+    const bannerHtml = dm.ghostCam
+      ? `<div class="dm-footer-banner danger">⚠ 检测到 1 台异常图像采集设备（机箱物理 USB 摄像头接口：空）</div>`
+      : `<div class="dm-footer-banner safe">✓ 图像处理设备：无（当前物理 USB 摄像头数量：0）</div>`;
+    return `
+      <div class="xp-menubar"><span>操作(A)</span><span>查看(V)</span><span>帮助(H)</span></div>
+      <div class="dm-toolbar">
+        <span>⬅</span><span>➡</span><span>📄 属性</span><span>🔍 扫描检测硬件改动</span>
+      </div>
+      <div class="dm-tree">
+        <div class="dm-node dm-root">💻 LENOVO-2007 (本地计算机)</div>
+        <div class="dm-node dm-cat">⊟ 🖥 计算机</div>
+        <div class="dm-node dm-leaf">ACPI Uniprocessor PC</div>
+        <div class="dm-node dm-cat">⊟ 💾 磁盘驱动器</div>
+        <div class="dm-node dm-leaf">ST380011A (80GB IDE)</div>
+        <div class="dm-node dm-cat">⊟ 🎞 显示卡</div>
+        <div class="dm-node dm-leaf">NVIDIA GeForce FX 5200 (128MB)</div>
+        ${ghostHtml}
+        <div class="dm-node dm-cat">⊟ 🔊 声音、视频和游戏控制器</div>
+        <div class="dm-node dm-leaf">Realtek AC'97 Audio（已静音）</div>
+        <div class="dm-node dm-cat">⊟ 🔌 通用串行总线控制器</div>
+        <div class="dm-node dm-leaf">USB Root Hub（已用 2 / 空闲 4）</div>
+        <div class="dm-node dm-leaf">标准 PS/2 键盘 · USB 光电鼠标</div>
+        <div class="dm-node dm-cat">⊟ 🌐 网络适配器</div>
+        <div class="dm-node dm-leaf">Realtek RTL8139（网络电缆已拔出）</div>
+      </div>
+      ${bannerHtml}`;
+  }
+
   function renderWindowBody(winState, appData, cursor, tSec) {
     switch (winState.app) {
       case "notepad_rules":
         return renderNotepadRulesBody(winState);
       case "notepad_hijack":
         return renderNotepadHijackBody(winState);
+      case "notepad_note":
+        return renderNotepadNoteBody(winState);
       case "oo_chat":
-        return renderOOChatBody(appData);
+        return renderOOChatBody(winState, appData);
       case "ie_xiaonei":
         return renderIEXiaoneiBody(appData);
       case "image_viewer":
-        return renderImageViewerBody(winState);
+        return renderImageViewerBody(winState, appData);
       case "recycle_bin":
         return renderRecycleBinBody(appData, cursor);
       case "ttplayer":
         return renderTTPlayerBody(appData, tSec);
       case "word_diary":
         return renderWordDiaryBody(appData);
+      case "word_editor":
+        return renderWordEditorBody(winState, appData, tSec);
+      case "my_computer":
+        return renderMyComputerBody();
+      case "cmd_prompt":
+        return renderCmdPromptBody(appData, tSec);
+      case "folder_explorer":
+        return renderFolderExplorerBody(appData, tSec);
+      case "device_manager":
+        return renderDeviceManagerBody(appData, tSec);
       default:
         return `<div style="padding:12px;">${escapeHtml(winState.title)}</div>`;
     }
@@ -512,6 +1024,7 @@
     switch (app) {
       case "notepad_rules":
       case "notepad_hijack":
+      case "notepad_note":
         return "📝";
       case "oo_chat":
         return "🐧";
@@ -524,7 +1037,16 @@
       case "ttplayer":
         return "🎵";
       case "word_diary":
+      case "word_editor":
         return "📘";
+      case "my_computer":
+        return "💻";
+      case "cmd_prompt":
+        return "⌨";
+      case "folder_explorer":
+        return "📁";
+      case "device_manager":
+        return "⚙";
       default:
         return "🗔";
     }

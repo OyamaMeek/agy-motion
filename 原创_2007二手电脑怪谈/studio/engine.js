@@ -27,7 +27,13 @@
     trayRecBanner: document.getElementById("tray-rec-banner"),
     trayRecText: document.getElementById("tray-rec-text"),
     trayRecIcon: document.getElementById("tray-rec-icon"),
+    trayMuteBanner: document.getElementById("tray-mute-banner"),
+    trayMuteText: document.getElementById("tray-mute-text"),
+    trayVolIcon: document.getElementById("tray-vol-icon"),
     trayClock: document.getElementById("tray-clock"),
+    recoveryDialog: document.getElementById("recovery-dialog"),
+    wordSaveDialog: document.getElementById("word-save-dialog"),
+    wordSaveMsg: document.getElementById("word-save-msg"),
     bsodLayer: document.getElementById("bsod-layer"),
     bsodPct: document.getElementById("bsod-pct"),
     bsodMascot: document.getElementById("bsod-mascot"),
@@ -71,6 +77,10 @@
     const t = Math.max(0, Math.min(meta.duration, Number(tSec) || 0));
 
     const state = {
+      desktopProfile: "ep01",
+      extraIcons: [],
+      recycleFull: true,
+      recycleFlashUntil: -1,
       wallpaper: "assets/images/bg_summer_xp.png",
       clock: "23:18",
       cam: { zoom: 1.0, cx: 480, cy: 360 },
@@ -80,10 +90,13 @@
       windows: [],
       activeWinId: null,
       ooMessages: [],
-      ime: { visible: false, pinyin: "", cands: [], active: 1 },
+      ooMessagesByWin: {},
+      ime: { visible: false, pinyin: "", cands: [], active: 1, x: 232, y: 498 },
       imeCommitted: "",
+      imeTarget: "",
       ieAddress: "about:blank",
       ieLoaded: false,
+      recycleFiles: null,
       recycleSelectedId: null,
       restoredIds: new Set(),
       contextMenu: { visible: false, x: 0, y: 0, hover: "" },
@@ -91,14 +104,31 @@
       ttpTrack: "01. 仲夏夜微风 (纯音乐).mp3",
       ttpStartT: 0,
       trayRec: { visible: false, label: "正在录音 (Wave Out Mix)..." },
+      trayMute: { muted: false, bannerVisible: false, label: "音量：已静音（麦克风已关闭）" },
+      recoveryDialog: { visible: false, hoverBtn: "", pressedBtn: "" },
+      wordSaveDialog: { visible: false, filename: "求助记录_0819.doc", hoverBtn: "", pressedBtn: "" },
       wordAllSelected: false,
+      wordDoc: {
+        paragraphs: [""],
+        caret1: { visible: true, p: 0, col: 0 },
+        caret2: { visible: false, p: 0, col: 0 },
+        flashRanges: [],
+        humanActive: false,
+        ghostActive: false,
+      },
       mascot: {
         state: "sleep",
         scale: 1.0,
+        offsetX: 0,
+        offsetY: 0,
+        lookMode: "cursor",
+        pupilScale: 1.0,
+        glitch: 0,
         src: "assets/images/mascot_sleep.png",
         bubbleVisible: false,
         bubbleText: "",
         bubbleUrgent: false,
+        bubbleGiant: false,
       },
       errors: [],
       bsod: { visible: false, mode: "cold_open", progress: 14, showMascot: false, mascotSrc: "assets/images/mascot_stare.png", bubble: "" },
@@ -108,11 +138,15 @@
     let camFrom = { zoom: 1.0, cx: 480, cy: 360 };
     let camAnim = null;
 
+    let mascotFrom = { scale: 1.0, offsetX: 0, offsetY: 0 };
+    let mascotAnim = null;
+
     let curPos = { x: 480, y: 360 };
     let curAnim = null;
     let lastClickT = -10;
 
     const winMap = new Map();
+    const extraIconMap = new Map();
     let zCounter = 1;
 
     let activeImeEvent = null;
@@ -178,6 +212,28 @@
       }
 
       switch (ev.type) {
+        case "desktop_profile":
+          state.desktopProfile = ev.profile || "ep01";
+          if (ev.recycleFull !== undefined) state.recycleFull = Boolean(ev.recycleFull);
+          break;
+        case "recycle_icon_state":
+          state.recycleFull = Boolean(ev.full);
+          if (ev.flashDur) state.recycleFlashUntil = ev.t + Number(ev.flashDur);
+          break;
+        case "desktop_add_icon":
+          extraIconMap.set(ev.id, {
+            id: ev.id,
+            col: ev.col,
+            row: ev.row,
+            label: ev.label,
+            kind: ev.kind || "word",
+          });
+          break;
+        case "desktop_rename_icon": {
+          const ex = extraIconMap.get(ev.id);
+          if (ex) ex.label = ev.label;
+          break;
+        }
         case "wallpaper_set":
           state.wallpaper = ev.src;
           break;
@@ -197,19 +253,61 @@
         case "blackout":
           state.blackout = Boolean(ev.visible);
           break;
-        case "mascot_state":
+        case "mascot_state": {
+          if (mascotAnim) {
+            mascotFrom = evalMascot(mascotAnim, ev.t);
+          }
           state.mascot.state = ev.state;
-          if (ev.scale !== undefined) state.mascot.scale = ev.scale;
           if (ev.src) state.mascot.src = ev.src;
+          if (ev.lookMode) state.mascot.lookMode = ev.lookMode;
+          if (ev.pupilScale !== undefined) state.mascot.pupilScale = Number(ev.pupilScale);
+          if (ev.glitch !== undefined) state.mascot.glitch = Number(ev.glitch);
+          const targetScale = ev.scale !== undefined ? Number(ev.scale) : mascotFrom.scale;
+          const targetOx = ev.offsetX !== undefined ? Number(ev.offsetX) : mascotFrom.offsetX;
+          const targetOy = ev.offsetY !== undefined ? Number(ev.offsetY) : mascotFrom.offsetY;
+          if (!ev.dur || ev.dur <= 0 || ev.ease === "instant") {
+            mascotFrom = { scale: targetScale, offsetX: targetOx, offsetY: targetOy };
+            mascotAnim = null;
+          } else {
+            mascotAnim = {
+              t0: ev.t,
+              dur: Number(ev.dur),
+              ease: ev.ease || "inOutQuad",
+              from: { ...mascotFrom },
+              to: { scale: targetScale, offsetX: targetOx, offsetY: targetOy },
+            };
+          }
           break;
+        }
         case "mascot_bubble":
           state.mascot.bubbleVisible = Boolean(ev.visible);
           if (ev.text !== undefined) state.mascot.bubbleText = ev.text;
           state.mascot.bubbleUrgent = Boolean(ev.urgent);
+          state.mascot.bubbleGiant = Boolean(ev.giant);
           break;
         case "tray_record":
           state.trayRec.visible = Boolean(ev.visible);
           if (ev.label) state.trayRec.label = ev.label;
+          break;
+        case "tray_mute":
+          state.trayMute.muted = Boolean(ev.muted);
+          state.trayMute.bannerVisible = Boolean(ev.bannerVisible);
+          if (ev.label) state.trayMute.label = ev.label;
+          break;
+        case "recovery_dialog":
+          state.recoveryDialog = {
+            visible: Boolean(ev.visible),
+            hoverBtn: ev.hoverBtn || "",
+            pressedBtn: ev.pressedBtn || "",
+          };
+          break;
+        case "word_save_dialog":
+          state.wordSaveDialog = {
+            visible: Boolean(ev.visible),
+            filename: ev.filename || state.wordSaveDialog.filename,
+            hoverBtn: ev.hoverBtn || "",
+            pressedBtn: ev.pressedBtn || "",
+          };
           break;
         case "cursor_click":
           lastClickT = ev.t;
@@ -228,6 +326,13 @@
             h: ev.h,
             src: ev.src || "",
             caption: ev.caption || "",
+            peerName: ev.peerName,
+            peerId: ev.peerId,
+            peerSig: ev.peerSig,
+            peerAvatar: ev.peerAvatar,
+            peerOffline: Boolean(ev.peerOffline),
+            peerShow: ev.peerShow,
+            peerFig: ev.peerFig,
             minimized: false,
             z: ++zCounter,
             scrollTop: 0,
@@ -238,6 +343,11 @@
           winMap.set(ev.id, wObj);
           state.activeWinId = ev.id;
           state.selectedIconId = null;
+          break;
+        }
+        case "win_rename": {
+          const w = winMap.get(ev.id);
+          if (w && ev.title) w.title = ev.title;
           break;
         }
         case "win_focus": {
@@ -303,14 +413,166 @@
         case "ime_type":
           activeImeEvent = ev;
           break;
-        case "oo_msg":
-          state.ooMessages.push({
+        case "oo_msg": {
+          const msgObj = {
             sender: ev.sender,
             role: ev.role,
             time: ev.time,
             text: ev.text,
-          });
+          };
+          const wid = ev.winId || "oo_chat";
+          if (!state.ooMessagesByWin[wid]) state.ooMessagesByWin[wid] = [];
+          state.ooMessagesByWin[wid].push(msgObj);
+          if (wid === "oo_chat") state.ooMessages.push(msgObj);
           break;
+        }
+        case "recycle_set_files":
+          state.recycleFiles = Array.isArray(ev.files) ? ev.files.slice() : [];
+          break;
+        case "word_doc_init":
+          state.wordDoc.paragraphs = Array.isArray(ev.paragraphs) ? ev.paragraphs.slice() : [""];
+          state.wordDoc.caret1 = ev.caret1 ? { ...ev.caret1 } : { visible: true, p: 0, col: 0 };
+          state.wordDoc.caret2 = ev.caret2 ? { ...ev.caret2 } : { visible: false, p: 0, col: 0 };
+          state.wordDoc.flashRanges = [];
+          break;
+        case "word_human_type": {
+          const pIdx = Number(ev.p || 0);
+          const txt = String(ev.text || "");
+          const dur = Math.max(0.01, Number(ev.dur || 1.0));
+          while (state.wordDoc.paragraphs.length <= pIdx) state.wordDoc.paragraphs.push("");
+          const dt = t - ev.t;
+          let count = txt.length;
+          if (dt < dur) {
+            count = Math.max(0, Math.min(txt.length, Math.floor((dt / dur) * txt.length)));
+            state.wordDoc.humanActive = true;
+          }
+          state.wordDoc.paragraphs[pIdx] += txt.slice(0, count);
+          state.wordDoc.caret1 = { visible: true, p: pIdx, col: state.wordDoc.paragraphs[pIdx].length };
+          break;
+        }
+        case "word_caret1_move": {
+          const pIdx = Number(ev.p || 0);
+          while (state.wordDoc.paragraphs.length <= pIdx) state.wordDoc.paragraphs.push("");
+          state.wordDoc.caret1 = {
+            visible: ev.visible !== undefined ? Boolean(ev.visible) : true,
+            p: pIdx,
+            col: Math.max(0, Math.min(state.wordDoc.paragraphs[pIdx].length, Number(ev.col || 0))),
+          };
+          break;
+        }
+        case "word_human_replace": {
+          const pIdx = Number(ev.p || 0);
+          while (state.wordDoc.paragraphs.length <= pIdx) state.wordDoc.paragraphs.push("");
+          const curStr = state.wordDoc.paragraphs[pIdx];
+          const col = Math.max(0, Math.min(curStr.length, Number(ev.col || 0)));
+          const delCount = Math.max(0, Math.min(col, Number(ev.delCount || 0)));
+          const insTxt = String(ev.insertText || "");
+          const delDur = Math.max(0.01, Number(ev.delDur || 0.6));
+          const pauseDur = Math.max(0.0, Number(ev.pauseDur || 0.25));
+          const insDur = Math.max(0.01, Number(ev.insDur || 0.8));
+          const totalDur = delDur + pauseDur + insDur;
+          const dt = t - ev.t;
+
+          const head = curStr.slice(0, col);
+          const tail = curStr.slice(col);
+          let keptHead = head;
+          let added = "";
+          if (dt >= totalDur) {
+            keptHead = head.slice(0, col - delCount);
+            added = insTxt;
+          } else if (dt < delDur) {
+            const k = Math.min(delCount, Math.floor((dt / delDur) * delCount) + 1);
+            keptHead = head.slice(0, col - k);
+            state.wordDoc.humanActive = true;
+          } else if (dt < delDur + pauseDur) {
+            keptHead = head.slice(0, col - delCount);
+          } else {
+            keptHead = head.slice(0, col - delCount);
+            const m = Math.min(insTxt.length, Math.floor(((dt - delDur - pauseDur) / insDur) * insTxt.length) + 1);
+            added = insTxt.slice(0, m);
+            state.wordDoc.humanActive = true;
+          }
+          state.wordDoc.paragraphs[pIdx] = keptHead + added + tail;
+          state.wordDoc.caret1 = { visible: true, p: pIdx, col: keptHead.length + added.length };
+          break;
+        }
+        case "word_ghost_cursor": {
+          const pIdx = Number(ev.p || 0);
+          while (state.wordDoc.paragraphs.length <= pIdx) state.wordDoc.paragraphs.push("");
+          state.wordDoc.caret2 = {
+            visible: Boolean(ev.visible),
+            p: pIdx,
+            col: Math.max(0, Math.min(state.wordDoc.paragraphs[pIdx].length, Number(ev.col || 0))),
+          };
+          break;
+        }
+        case "word_ghost_edit": {
+          const pIdx = Number(ev.p || 0);
+          while (state.wordDoc.paragraphs.length <= pIdx) state.wordDoc.paragraphs.push("");
+          const curStr = state.wordDoc.paragraphs[pIdx];
+          const col = Math.max(0, Math.min(curStr.length, Number(ev.col || 0)));
+          const delCount = Math.max(0, Math.min(col, Number(ev.delCount || 0)));
+          const insTxt = String(ev.insertText || "");
+          const delDur = Math.max(0.01, Number(ev.delDur || 0.7));
+          const pauseDur = Math.max(0.0, Number(ev.pauseDur || 0.2));
+          const insDur = Math.max(0.01, Number(ev.insDur || 0.8));
+          const flashDur = Number(ev.flashDur || 1.4);
+          const totalDur = delDur + pauseDur + insDur;
+          const dt = t - ev.t;
+
+          const head = curStr.slice(0, col);
+          const tail = curStr.slice(col);
+          let keptHead = head;
+          let added = "";
+          if (dt >= totalDur) {
+            keptHead = head.slice(0, col - delCount);
+            added = insTxt;
+          } else if (dt < delDur) {
+            const k = Math.min(delCount, Math.floor((dt / delDur) * delCount) + 1);
+            keptHead = head.slice(0, col - k);
+            state.wordDoc.ghostActive = true;
+          } else if (dt < delDur + pauseDur) {
+            keptHead = head.slice(0, col - delCount);
+            state.wordDoc.ghostActive = true;
+          } else {
+            keptHead = head.slice(0, col - delCount);
+            const m = Math.min(insTxt.length, Math.floor(((dt - delDur - pauseDur) / insDur) * insTxt.length) + 1);
+            added = insTxt.slice(0, m);
+            state.wordDoc.ghostActive = true;
+          }
+
+          const newStr = keptHead + added + tail;
+          const delta = newStr.length - curStr.length;
+          state.wordDoc.paragraphs[pIdx] = newStr;
+          state.wordDoc.caret2 = { visible: true, p: pIdx, col: keptHead.length + added.length };
+          if (state.wordDoc.caret1.p === pIdx && state.wordDoc.caret1.col >= col) {
+            state.wordDoc.caret1.col = Math.max(0, state.wordDoc.caret1.col + delta);
+          }
+          if (added.length > 0 && dt <= totalDur + flashDur) {
+            state.wordDoc.flashRanges.push({ p: pIdx, start: keptHead.length, end: keptHead.length + added.length });
+          }
+          break;
+        }
+        case "word_ghost_append": {
+          const pIdx = Number(ev.p || 0);
+          const txt = String(ev.text || "");
+          const dur = Math.max(0.01, Number(ev.dur || 1.2));
+          const flashDur = Number(ev.flashDur || 1.1);
+          while (state.wordDoc.paragraphs.length <= pIdx) state.wordDoc.paragraphs.push("");
+          const dt = t - ev.t;
+          const startCol = state.wordDoc.paragraphs[pIdx].length;
+          let count = txt.length;
+          if (dt < dur) {
+            count = Math.max(0, Math.min(txt.length, Math.floor((dt / dur) * txt.length) + 1));
+            state.wordDoc.ghostActive = true;
+          }
+          state.wordDoc.paragraphs[pIdx] += txt.slice(0, count);
+          state.wordDoc.caret2 = { visible: true, p: pIdx, col: state.wordDoc.paragraphs[pIdx].length };
+          if (count > 0 && dt <= dur + flashDur) {
+            state.wordDoc.flashRanges.push({ p: pIdx, start: startCol, end: startCol + count });
+          }
+          break;
+        }
         case "ie_address_type": {
           const full = ev.text || "";
           const dur = Math.max(0.05, ev.dur || 1.5);
@@ -364,8 +626,13 @@
       }
     }
 
-    // Finalize camera at t
+    // Finalize camera & mascot animations at t
     state.cam = camAnim ? evalCam(camAnim, t) : camFrom;
+    const mPose = mascotAnim ? evalMascot(mascotAnim, t) : mascotFrom;
+    state.mascot.scale = mPose.scale;
+    state.mascot.offsetX = mPose.offsetX;
+    state.mascot.offsetY = mPose.offsetY;
+    state.extraIcons = Array.from(extraIconMap.values());
 
     // Finalize cursor & hijack effect at t
     if (curAnim) {
@@ -396,6 +663,9 @@
       }
       const step = steps[chosenIdx];
       state.imeCommitted = step.committed || "";
+      state.imeTarget = activeImeEvent.target || "";
+      const imeX = activeImeEvent.x !== undefined ? Number(activeImeEvent.x) : 232;
+      const imeY = activeImeEvent.y !== undefined ? Number(activeImeEvent.y) : 498;
       if (step.pinyin && step.pinyin.length > 0) {
         const stepStart = activeImeEvent.t + step.dt;
         const nextDt = chosenIdx + 1 < steps.length ? steps[chosenIdx + 1].dt : step.dt + 1.1;
@@ -408,9 +678,11 @@
           pinyin: step.pinyin.slice(0, nChars),
           cands: step.cands || [],
           active: step.active || 1,
+          x: imeX,
+          y: imeY,
         };
       } else {
-        state.ime = { visible: false, pinyin: "", cands: [], active: 1 };
+        state.ime = { visible: false, pinyin: "", cands: [], active: 1, x: imeX, y: imeY };
       }
     }
 
@@ -437,6 +709,15 @@
       zoom: anim.from.zoom + (anim.to.zoom - anim.from.zoom) * p,
       cx: anim.from.cx + (anim.to.cx - anim.from.cx) * p,
       cy: anim.from.cy + (anim.to.cy - anim.from.cy) * p,
+    };
+  }
+
+  function evalMascot(anim, t) {
+    const p = easeValue((t - anim.t0) / anim.dur, anim.ease);
+    return {
+      scale: anim.from.scale + (anim.to.scale - anim.from.scale) * p,
+      offsetX: anim.from.offsetX + (anim.to.offsetX - anim.from.offsetX) * p,
+      offsetY: anim.from.offsetY + (anim.to.offsetY - anim.from.offsetY) * p,
     };
   }
 
@@ -516,10 +797,17 @@
 
     // 3. Desktop Icons (update only on key change)
     const hasRestoredOwner02 = state.restoredIds.has("file_02");
-    const iconsKey = `${state.selectedIconId || ""}|${hasRestoredOwner02}`;
+    const recycleFlash = tSec <= state.recycleFlashUntil && Math.floor(tSec * 10) % 2 === 0;
+    const extraSig = state.extraIcons.map((e) => `${e.id}:${e.label}`).join(",");
+    const iconsKey = `${state.desktopProfile}|${state.selectedIconId || ""}|${hasRestoredOwner02}|${state.recycleFull}|${recycleFlash}|${extraSig}`;
     if (iconsKey !== lastIconsHtml) {
       lastIconsHtml = iconsKey;
-      window.StudioApps.renderDesktopIcons(dom.desktopIcons, state.selectedIconId, hasRestoredOwner02);
+      window.StudioApps.renderDesktopIcons(dom.desktopIcons, state.selectedIconId, hasRestoredOwner02, {
+        profile: state.desktopProfile,
+        extraIcons: state.extraIcons,
+        recycleFull: state.recycleFull,
+        recycleFlash,
+      });
     }
 
     // 4. Windows Layer (preserve existing DOM nodes & <img> elements across frames)
@@ -590,6 +878,8 @@
     // 6. 2007 Pinyin IME Floating Candidate Bar
     if (state.ime.visible) {
       dom.imeBar.classList.remove("hidden");
+      dom.imeBar.style.left = `${state.ime.x}px`;
+      dom.imeBar.style.top = `${state.ime.y}px`;
       dom.imePinyin.textContent = state.ime.pinyin;
       dom.imeCands.innerHTML = state.ime.cands
         .map((c, idx) => `<span class="ime-cand${idx + 1 === state.ime.active ? " active" : ""}">${window.StudioApps.escapeHtml(c)}</span>`)
@@ -611,13 +901,37 @@
       dom.contextMenu.classList.add("hidden");
     }
 
-    // 8. System Tray Hidden Recording Indicator
+    // 8. System Tray Hidden Recording & Mute Indicator + XP Modal Dialogs
     dom.trayRecIcon.classList.toggle("hidden", !state.trayRec.visible);
     dom.trayRecBanner.classList.toggle("hidden", !state.trayRec.visible);
     if (state.trayRec.visible) {
       dom.trayRecText.textContent = state.trayRec.label;
       const pulse = 0.55 + 0.45 * Math.sin(tSec * 8.0);
       dom.trayRecBanner.querySelector(".rec-dot").style.opacity = pulse.toFixed(2);
+    }
+
+    dom.trayVolIcon.textContent = state.trayMute.muted ? "🔇" : "🔊";
+    dom.trayVolIcon.classList.toggle("muted-ico", state.trayMute.muted);
+    dom.trayMuteBanner.classList.toggle("hidden", !state.trayMute.bannerVisible);
+    if (state.trayMute.bannerVisible) {
+      dom.trayMuteText.textContent = state.trayMute.label;
+    }
+
+    dom.recoveryDialog.classList.toggle("hidden", !state.recoveryDialog.visible);
+    if (state.recoveryDialog.visible) {
+      dom.recoveryDialog.querySelectorAll(".xp-dlg-btn").forEach((b) => {
+        b.classList.toggle("hover-target", b.dataset.btn === state.recoveryDialog.hoverBtn);
+        b.classList.toggle("auto-pressed", b.dataset.btn === state.recoveryDialog.pressedBtn);
+      });
+    }
+
+    dom.wordSaveDialog.classList.toggle("hidden", !state.wordSaveDialog.visible);
+    if (state.wordSaveDialog.visible) {
+      dom.wordSaveMsg.textContent = `是否保存对“${state.wordSaveDialog.filename}”的更改？`;
+      dom.wordSaveDialog.querySelectorAll(".xp-dlg-btn").forEach((b) => {
+        b.classList.toggle("hover-target", b.dataset.btn === state.wordSaveDialog.hoverBtn);
+        b.classList.toggle("auto-pressed", b.dataset.btn === state.wordSaveDialog.pressedBtn);
+      });
     }
 
     // 9. Error Popups
@@ -641,18 +955,28 @@
       dom.errorLayer.innerHTML = errsHtml;
     }
 
-    // 10. Desktop Mascot "Xiao Man" (Sleep Zzz / Awake-Still / Real-time Pupil Tracking + Balloon)
+    // 10. Desktop Mascot "Xiao Man" (Sleep Zzz / Awake-Still / Real-time Pupil Tracking / Half-Screen Crawl + Balloon)
     const m = state.mascot;
-    dom.mascotLayer.style.transform = `scale(${m.scale.toFixed(3)})`;
+    const jitterX = m.glitch > 0 ? Math.sin(tSec * 73.0) * 4.5 * m.glitch : 0;
+    const jitterY = m.glitch > 0 ? Math.cos(tSec * 59.0) * 3.0 * m.glitch : 0;
+    dom.mascotLayer.style.right = `${(22 - m.offsetX + jitterX).toFixed(1)}px`;
+    dom.mascotLayer.style.bottom = `${(30 + m.offsetY + jitterY).toFixed(1)}px`;
+    dom.mascotLayer.style.transform = "none";
+
     const wantMascotSrc = "../" + m.src;
     if (dom.mascotImg.getAttribute("src") !== wantMascotSrc) {
       dom.mascotImg.setAttribute("src", wantMascotSrc);
     }
 
+    const isCrawlSprite = m.src.includes("mascot_crawl");
+    const baseLeftX = isCrawlSprite ? 32.29 : 29.7;
+    const baseRightX = isCrawlSprite ? 69.79 : 67.2;
+    const baseEyeY = isCrawlSprite ? 39.0 : 39.1;
+
     if (m.state === "sleep") {
       const breath = 1 + 0.025 * Math.sin(tSec * 2.5);
-      dom.mascotWrap.style.transform = `scaleY(${breath.toFixed(4)})`;
-      dom.mascotWrap.style.transformOrigin = "bottom center";
+      dom.mascotWrap.style.transform = `scale(${m.scale.toFixed(3)}, ${(m.scale * breath).toFixed(4)})`;
+      dom.mascotWrap.style.transformOrigin = "bottom right";
       dom.mascotZzz.classList.remove("hidden");
       dom.mascotEyes.classList.add("hidden");
 
@@ -668,34 +992,48 @@
         zn.style.opacity = op.toFixed(2);
       });
     } else if (m.state === "awake_still") {
-      dom.mascotWrap.style.transform = "scaleY(1)";
+      dom.mascotWrap.style.transform = `scale(${m.scale.toFixed(3)})`;
+      dom.mascotWrap.style.transformOrigin = "bottom right";
       dom.mascotZzz.classList.add("hidden");
       dom.mascotEyes.classList.add("hidden");
     } else {
-      // "stare": eyes snapped wide open, pitch-black pupils locked onto virtual cursor
-      dom.mascotWrap.style.transform = "scaleY(1)";
+      // "stare" / "crawl": eyes snapped wide open, pupils track cursor or lock dead-center onto viewer
+      dom.mascotWrap.style.transform = `scale(${m.scale.toFixed(3)})`;
+      dom.mascotWrap.style.transformOrigin = "bottom right";
       dom.mascotZzz.classList.add("hidden");
       dom.mascotEyes.classList.remove("hidden");
 
-      const faceX = 960 - 22 - 43 * m.scale;
-      const faceY = 690 - 50 * m.scale;
-      const dx = state.cursor.x - faceX;
-      const dy = state.cursor.y - faceY;
-      const dist = Math.hypot(dx, dy) || 1;
-      const k = Math.min(1, dist / 140);
-      const offX = (dx / dist) * k * 4.2;
-      const offY = (dy / dist) * k * 2.6;
+      let offX = 0;
+      let offY = 0;
+      if (m.lookMode !== "viewer") {
+        const targetX = m.lookMode === "word" ? 310 : state.cursor.x;
+        const targetY = m.lookMode === "word" ? 275 : state.cursor.y;
+        const faceX = 960 - (22 - m.offsetX) - 43 * m.scale;
+        const faceY = 720 - (30 + m.offsetY) - 50 * m.scale;
+        const dx = targetX - faceX;
+        const dy = targetY - faceY;
+        const dist = Math.hypot(dx, dy) || 1;
+        const k = Math.min(1, dist / 140);
+        offX = (dx / dist) * k * 4.2;
+        offY = (dy / dist) * k * 2.6;
+      }
 
-      dom.pupilLeft.style.left = `${(29.7 + offX).toFixed(2)}%`;
-      dom.pupilLeft.style.top = `${(39.1 + offY).toFixed(2)}%`;
-      dom.pupilRight.style.left = `${(67.2 + offX).toFixed(2)}%`;
-      dom.pupilRight.style.top = `${(39.1 + offY).toFixed(2)}%`;
+      const ps = m.pupilScale || 1.0;
+      dom.pupilLeft.style.left = `${(baseLeftX + offX).toFixed(2)}%`;
+      dom.pupilLeft.style.top = `${(baseEyeY + offY).toFixed(2)}%`;
+      dom.pupilLeft.style.transform = `translate(-50%, -50%) scale(${ps.toFixed(2)})`;
+      dom.pupilRight.style.left = `${(baseRightX + offX).toFixed(2)}%`;
+      dom.pupilRight.style.top = `${(baseEyeY + offY).toFixed(2)}%`;
+      dom.pupilRight.style.transform = `translate(-50%, -50%) scale(${ps.toFixed(2)})`;
     }
 
     if (m.bubbleVisible) {
       dom.mascotBubble.classList.remove("hidden");
       dom.mascotBubble.classList.toggle("urgent", m.bubbleUrgent);
-      dom.mascotBubbleText.textContent = m.bubbleText;
+      dom.mascotBubble.classList.toggle("giant", m.bubbleGiant);
+      const bubbleBottom = Math.min(485, Math.round(86 * m.scale + 10));
+      dom.mascotBubble.style.bottom = `${bubbleBottom}px`;
+      dom.mascotBubbleText.innerHTML = window.StudioApps.escapeHtml(m.bubbleText).replace(/\n/g, "<br/>");
     } else {
       dom.mascotBubble.classList.add("hidden");
     }
@@ -703,6 +1041,7 @@
     // 11. Custom Chinese Windows XP BSOD
     if (state.bsod.visible) {
       dom.bsodLayer.classList.remove("hidden");
+      dom.bsodLayer.classList.toggle("ep02-capture", state.bsod.mode === "ep02_2331");
       dom.bsodPct.textContent = String(state.bsod.progress);
       if (state.bsod.showMascot) {
         dom.bsodMascot.classList.remove("hidden");
@@ -716,6 +1055,7 @@
       }
     } else {
       dom.bsodLayer.classList.add("hidden");
+      dom.bsodLayer.classList.remove("ep02-capture");
     }
 
     // 12. Hijack Snap Vector & Virtual Cursor
@@ -830,9 +1170,10 @@
   });
 
   window.__isReady = (async () => {
-    const resp = await fetch("../story/ep01_timeline.json");
+    const timelineUrl = params.get("timeline") || "../story/ep01_timeline.json";
+    const resp = await fetch(timelineUrl);
     if (!resp.ok) {
-      throw new Error(`加载时间轴失败: HTTP ${resp.status}`);
+      throw new Error(`加载时间轴失败: HTTP ${resp.status} (${timelineUrl})`);
     }
     timeline = await resp.json();
     const first = timeline[0] || {};

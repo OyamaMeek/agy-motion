@@ -23,19 +23,36 @@ const MIME = {
 
 function parseArgs(argv) {
   const opts = {
-    audio: defaultAudio,
-    output: defaultOutput,
+    episode: "ep01",
+    timeline: "",
+    audio: "",
+    output: "",
     fps: 0,
     maxFrames: 0,
     quality: 92,
   };
   for (let i = 2; i < argv.length; i++) {
     const k = argv[i];
-    if (k === "--audio" && argv[i + 1]) opts.audio = path.resolve(argv[++i]);
+    if (k === "--episode" && argv[i + 1]) opts.episode = argv[++i];
+    else if (k === "--timeline" && argv[i + 1]) opts.timeline = argv[++i];
+    else if (k === "--audio" && argv[i + 1]) opts.audio = path.resolve(argv[++i]);
     else if (k === "--output" && argv[i + 1]) opts.output = path.resolve(argv[++i]);
     else if (k === "--fps" && argv[i + 1]) opts.fps = Number(argv[++i]);
     else if (k === "--max-frames" && argv[i + 1]) opts.maxFrames = Number(argv[++i]);
     else if (k === "--quality" && argv[i + 1]) opts.quality = Number(argv[++i]);
+  }
+  if (!opts.timeline) {
+    opts.timeline = opts.episode === "ep02" ? "../story/ep02_timeline.json" : "../story/ep01_timeline.json";
+  }
+  if (!opts.audio) {
+    opts.audio = opts.episode === "ep02"
+      ? path.join(projectRoot, "assets", "audio", "ep02_audio.wav")
+      : defaultAudio;
+  }
+  if (!opts.output) {
+    opts.output = opts.episode === "ep02"
+      ? path.join(projectRoot, "output", "ep02_final.mp4")
+      : defaultOutput;
   }
   return opts;
 }
@@ -169,7 +186,7 @@ async function main() {
     );
     await cdp.send(
       "Page.navigate",
-      { url: `http://127.0.0.1:${port}/studio/index.html?render=1` },
+      { url: `http://127.0.0.1:${port}/studio/index.html?render=1&timeline=${encodeURIComponent(opts.timeline)}` },
       sessionId
     );
     await loadPromise;

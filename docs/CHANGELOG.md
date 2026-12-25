@@ -1,5 +1,35 @@
 # 开发记录
 
+## [2026-12-25 21:08] 交付原创《2007 · 650 块二手电脑与桌面“小满”》第 02 集全流程工程与成片
+
+- **需求/问题描述**：
+  > 延续《2007 · 650 块二手电脑与桌面“小满”》系列大纲与第 01 集生产工程，本地自主完成第 02 集《Word 里的第二个光标》的剧本编写、桌面模拟器向后兼容扩展、时间轴编排、素材生成、高动态音轨合成、MP4 管道渲染与全量验收。
+
+- **实际实现的功能与改动**：
+  - **剧本与时间轴**：编写 `千禧年/261210/plan/ep02_script.md` 六幕分镜剧本与 `原创_2007二手电脑怪谈/story/ep02_timeline.json`（顶层 JSON 数组，195 条事件，覆盖 `0.0s–245.0s` / `7350` 帧全部六幕），并扩展 `scripts/validate_timeline.py` 同时支持第 01/02 集结构、单调性、核心剧情里程碑与 PNG 资源完整性校验。
+  - **XP 桌面模拟器扩展**：向后兼容扩展 `studio/index.html`、`xp.css`、`apps.js`、`engine.js`，新增 `?timeline=` 剧集切换、Word 2003 双光标实时编辑（林舒黑色主光标与暗红幽灵第二光标同屏并行删改“一个人”→“两个人”并实时隔屏对话）、Word 保存弹窗自动按下“是(Y)”并改名、XP 异常断电恢复窗、托盘静音提示、OO2008 多联系人拉黑失败/离线灰头像、动态回收站满纸闪烁及 `21:51` 两分钟后未来截图，以及像素桌宠“小满”双爪扒住任务栏向上攀爬并平滑放大至 `4.65×` 占满右半屏（含瞳孔由追踪鼠标切为正视观众）。
+  - **专属视觉素材**：编写 `scripts/generate_ep02_assets.mjs`，程序化生成对称 48×48 逻辑像素 6 倍无损放大的真透明 RGBA 攀爬立绘 `mascot_crawl.png`（288×288），并通过本机无头 Chrome 直接从真实 XP 舞台渲染 100% 像素一致的画内截图 `ep02_shot_2331.png`（960×720）与 `ep02_shot_2151_future.png`（960×720）。
+  - **离线高动态声景与管道渲染**：扩展纯 Python 标准库脚本 `scripts/build_audio.py`（新增冷开场双光标电流嗡鸣、空腔金属音色第二键盘退格与敲击、OO 发送失败提示音、回收站纸团落桶声、分钟跳动低频重击及小满攀爬撕裂低频嗡鸣），合成 `assets/audio/ep02_audio.wav`；扩展 `scripts/render_video.mjs` 与 `scripts/smoke_test_studio.mjs` 支持 `--episode ep02`，导出 `output/ep02_final.mp4`（`25.75 MB`）与 4×3 验收拼图 `output/ep02_qa_sheet.jpg`。
+  - **测试/验证**：
+    - `python3 原创_2007二手电脑怪谈/scripts/validate_timeline.py`（Ep 01 回归）与 `--timeline story/ep02_timeline.json`（Ep 02）：退出码均为 `0`（192 条 / 195 条事件、6 张 PNG 全部通过）。
+    - `node 原创_2007二手电脑怪谈/scripts/smoke_test_studio.mjs --episode ep02` 与 `--episode ep01`：退出码均为 `0`（9 帧截屏、0 `console.error`、0 未捕获异常、0 破图）；首轮只读视觉审查发现 5 项根因（`mascot_crawl.png` 底部灰条/耳尖对称、瞳孔半像素中心、`AUTO_CAPTURE` 红框宽度、任务栏标签一致性与 3 处特写镜头裁切），全部修复重生成后二次复检 12/12 全部 PASS。
+    - `assets/audio/ep02_audio.wav`：`ffprobe` 验证 `pcm_s16le`、`44100 Hz`、双声道、`245.000s`；`volumedetect` 验证全片 `mean_volume = -24.6 dB`、`max_volume = -1.2 dB`、结尾 4 秒 `-91.0 dB`。
+    - `output/ep02_final.mp4`：`ffprobe` 验证 `h264`、`yuv420p`、`960×720`（4:3）、`30 fps` + `aac`、`44100 Hz`、双声道、音画时长均为 `245.000s`（时长差 `0.000s`）；`volumedetect` 验证全片 `mean_volume = -24.6 dB`、`max_volume = -1.2 dB`、尾段 `241.0s+` 平均 `-69.8 dB`（`241.1s+` 纯静默 `-91.0 dB`）；`output/ep02_qa_sheet.jpg` 12 帧最终成片复核 12/12 全部 PASS。
+
+- **涉及文件**：
+  - `千禧年/261210/plan/ep02_script.md`、`千禧年/261210/plan/progress.md`
+  - `docs/CHANGELOG.md`
+  - `原创_2007二手电脑怪谈/story/ep02_timeline.json`
+  - `原创_2007二手电脑怪谈/assets/images/mascot_crawl.png`、`ep02_shot_2331.png`、`ep02_shot_2151_future.png`
+  - `原创_2007二手电脑怪谈/assets/audio/ep02_audio.wav`
+  - `原创_2007二手电脑怪谈/studio/index.html`、`xp.css`、`apps.js`、`engine.js`
+  - `原创_2007二手电脑怪谈/scripts/generate_ep02_assets.mjs`、`validate_timeline.py`、`smoke_test_studio.mjs`、`build_audio.py`、`render_video.mjs`
+  - `原创_2007二手电脑怪谈/output/ep02_final.mp4`、`output/ep02_qa_sheet.jpg`
+
+- **Git 提交**：待提交
+
+---
+
 ## [2026-12-10 10:57] 交付原创《2007 · 650 块二手电脑与桌面“小满”》第 01 集全流程工程与成片
 
 - **需求/问题描述**：

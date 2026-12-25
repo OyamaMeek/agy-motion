@@ -199,6 +199,152 @@ def make_hijack_snap(rng):
     return buf
 
 
+def make_ghost_key(rng, is_backspace=False):
+    # Cold hollow-metallic keystroke distinct from human membrane keyboard
+    dur = 0.095 if is_backspace else 0.072
+    n = int(SAMPLE_RATE * dur)
+    buf = array.array("f", [0.0] * n)
+    f_ring = 980.0 if is_backspace else 1240.0
+    f_body = 260.0 if is_backspace else 360.0
+    lp = 0.0
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        w = rng.uniform(-1.0, 1.0)
+        lp = lp * 0.58 + w * 0.42
+        hp = w - lp
+        click = math.exp(-t * 440.0) * hp * 0.65
+        hollow = math.exp(-t * 48.0) * (0.42 * math.sin(TWO_PI * f_ring * t) + 0.22 * math.sin(TWO_PI * f_ring * 1.49 * t))
+        body = math.exp(-t * 110.0) * math.sin(TWO_PI * f_body * t) * 0.38
+        buf[i] = (click + hollow + body) * (0.44 if is_backspace else 0.34)
+    return buf
+
+
+def make_xp_balloon_pop():
+    dur = 0.22
+    n = int(SAMPLE_RATE * dur)
+    buf = array.array("f", [0.0] * n)
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        atk = min(1.0, t / 0.004)
+        env = atk * math.exp(-t * 24.0)
+        sig = 0.55 * math.sin(TWO_PI * 880.0 * t) + 0.35 * math.sin(TWO_PI * 1320.0 * t)
+        buf[i] = sig * env * 0.44
+    return buf
+
+
+def make_oo_fail():
+    # Dull two-note downward XP exclamation/blocked tone
+    dur = 0.36
+    n = int(SAMPLE_RATE * dur)
+    buf = array.array("f", [0.0] * n)
+    for idx_n, (st, freq) in enumerate(((0.0, 440.0), (0.11, 311.0))):
+        s0 = int(st * SAMPLE_RATE)
+        slen = int(0.22 * SAMPLE_RATE)
+        for k in range(slen):
+            if s0 + k >= n:
+                break
+            t = k / SAMPLE_RATE
+            env = min(1.0, t / 0.004) * math.exp(-t * 16.0)
+            sig = 0.65 * math.sin(TWO_PI * freq * t) + 0.25 * math.sin(TWO_PI * freq * 2.0 * t)
+            buf[s0 + k] += sig * env * 0.48
+    return buf
+
+
+def make_ghost_appear_sting(rng):
+    dur = 1.15
+    n = int(SAMPLE_RATE * dur)
+    buf = array.array("f", [0.0] * n)
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        atk = min(1.0, t / 0.04)
+        env = atk * math.exp(-t * 2.8)
+        sig = (
+            0.46 * math.sin(TWO_PI * 64.0 * t)
+            + 0.28 * math.sin(TWO_PI * 388.0 * t)
+            + 0.22 * math.sin(TWO_PI * 407.0 * t)
+            + rng.uniform(-1.0, 1.0) * 0.05 * math.exp(-t * 6.0)
+        )
+        buf[i] = sig * env * 0.62
+    return buf
+
+
+def make_recycle_drop(rng):
+    # Crisp XP crumpled paper + bin clunk
+    dur = 0.42
+    n = int(SAMPLE_RATE * dur)
+    buf = array.array("f", [0.0] * n)
+    lp = 0.0
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        w = rng.uniform(-1.0, 1.0)
+        lp = lp * 0.45 + w * 0.55
+        hp = w - lp
+        cr1 = math.exp(-((t - 0.04) ** 2) / 0.0009)
+        cr2 = math.exp(-((t - 0.13) ** 2) / 0.0016)
+        clunk = math.exp(-max(0.0, t - 0.16) * 28.0) * (1.0 if t >= 0.16 else 0.0) * math.sin(TWO_PI * 215.0 * t)
+        buf[i] = (hp * (0.78 * cr1 + 0.62 * cr2) + clunk * 0.58) * 0.58
+    return buf
+
+
+def make_clock_tick_thud():
+    dur = 0.55
+    n = int(SAMPLE_RATE * dur)
+    buf = array.array("f", [0.0] * n)
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        atk = min(1.0, t / 0.004)
+        tick = math.exp(-t * 140.0) * math.sin(TWO_PI * 1950.0 * t) * 0.45
+        thud = math.exp(-t * 6.5) * math.sin(TWO_PI * (74.0 - 24.0 * min(1.0, t / 0.35)) * t) * 0.72
+        buf[i] = (tick + thud) * atk * 0.68
+    return buf
+
+
+def add_cold_open_cursor_buzz(left, right, dur_sec, gain_amp, rng):
+    end_sample = min(len(left), int(round(min(3.98, dur_sec) * SAMPLE_RATE)))
+    for i in range(end_sample):
+        t = i / SAMPLE_RATE
+        atk = min(1.0, t / 0.015)
+        rise = 0.65 + 0.35 * (t / max(0.01, dur_sec))
+        hum = (
+            0.44 * math.sin(TWO_PI * 58.0 * t)
+            + 0.28 * math.sin(TWO_PI * 116.0 * t)
+            + 0.16 * math.sin(TWO_PI * 232.0 * t)
+        )
+        whine_l = 0.22 * math.sin(TWO_PI * (2980.0 + 380.0 * t) * t)
+        whine_r = 0.22 * math.sin(TWO_PI * (2991.0 + 380.0 * t) * t)
+        static = rng.uniform(-1.0, 1.0) * 0.07
+        left[i] += (hum + whine_l + static) * atk * rise * gain_amp
+        right[i] += (hum + whine_r - static) * atk * rise * gain_amp
+
+
+def add_mascot_crawl_rumble(left, right, start_sec, dur_sec, gain_amp, hard_cut_sample, rng):
+    s0 = int(round(start_sec * SAMPLE_RATE))
+    s1 = min(hard_cut_sample, int(round((start_sec + dur_sec) * SAMPLE_RATE)))
+    if s0 >= s1:
+        return
+    span = max(1, s1 - s0)
+    lp_l = lp_r = 0.0
+    for idx in range(s0, s1):
+        t = (idx - s0) / SAMPLE_RATE
+        prog = (idx - s0) / span
+        atk = min(1.0, t / 0.35)
+        swell = 0.45 + 0.55 * prog
+        w1 = rng.uniform(-1.0, 1.0)
+        w2 = rng.uniform(-1.0, 1.0)
+        lp_l = 0.96 * lp_l + 0.04 * w1
+        lp_r = 0.96 * lp_r + 0.04 * w2
+        # Rising tectonic crawl + CRT glitch pulse
+        scrape = (
+            0.52 * math.sin(TWO_PI * (44.0 + 18.0 * prog) * t)
+            + 0.30 * math.sin(TWO_PI * (91.0 + 35.0 * prog) * t)
+            + lp_l * 0.85
+        )
+        glitch = (1.0 if math.sin(TWO_PI * 6.5 * t) > 0.72 else 0.0) * (w1 - lp_l) * 0.22
+        flyback = 0.14 * prog * math.sin(TWO_PI * (1620.0 + 980.0 * prog) * t)
+        left[idx] += (scrape + glitch + flyback) * atk * swell * gain_amp * 0.58
+        right[idx] += (scrape * 0.95 - glitch + flyback * 1.05 + lp_r * 0.25) * atk * swell * gain_amp * 0.58
+
+
 def add_cold_open_buzz(left, right, dur_sec, gain_amp, rng):
     # 0:00 -> 0:04.0 harsh CRT degauss hum + high-freq electronic beep, zero-tail hard cut at 4.0s
     end_sample = min(len(left), int(round(min(4.0, dur_sec) * SAMPLE_RATE)))
@@ -403,6 +549,13 @@ def main():
     paper_k = make_paper_restore(rng)
     ctrl_a_k = make_ctrl_a_shock(rng)
     robo_key_k = make_key_click(rng, heavy=False, mechanical_uniform=True)
+    ghost_key_k = make_ghost_key(rng, is_backspace=False)
+    ghost_bs_k = make_ghost_key(rng, is_backspace=True)
+    balloon_pop_k = make_xp_balloon_pop()
+    oo_fail_k = make_oo_fail()
+    ghost_sting_k = make_ghost_appear_sting(rng)
+    recycle_drop_k = make_recycle_drop(rng)
+    clock_thud_k = make_clock_tick_thud()
 
     drop_sec = 85.2
     for ev in events:
@@ -508,6 +661,59 @@ def main():
                     pan=0.0, hard_cut_sample=hard_cut_sample,
                 )
 
+        elif etype == "word_human_type":
+            dur = float(ev.get("dur", 2.0))
+            mix_mono(
+                left, right, make_key_click(rng, heavy=True),
+                t + dur + 0.04, gain=db_to_amp(-11.0),
+                pan=0.1, hard_cut_sample=hard_cut_sample,
+            )
+
+        elif etype == "word_human_replace":
+            del_cnt = int(ev.get("delCount", 3))
+            del_dur = float(ev.get("delDur", 0.7))
+            for bi in range(del_cnt):
+                kt = t + (bi / max(1, del_cnt)) * del_dur + rng.uniform(-0.01, 0.01)
+                mix_mono(
+                    left, right, make_key_click(rng, heavy=True),
+                    kt, gain=db_to_amp(-11.2),
+                    pan=0.14, hard_cut_sample=hard_cut_sample,
+                )
+
+        elif etype == "word_ghost_edit":
+            del_cnt = int(ev.get("delCount", 3))
+            ins_txt = ev.get("insertText") or ""
+            del_dur = float(ev.get("delDur", 0.7))
+            pause_dur = float(ev.get("pauseDur", 0.2))
+            ins_dur = float(ev.get("insDur", 0.7))
+            for bi in range(del_cnt):
+                kt = t + (bi / max(1, del_cnt)) * del_dur
+                mix_mono(
+                    left, right, ghost_bs_k,
+                    kt, gain=db_to_amp(-9.2),
+                    pan=-0.30, hard_cut_sample=hard_cut_sample,
+                )
+            ins_start = t + del_dur + pause_dur
+            for ci in range(len(ins_txt)):
+                kt = ins_start + (ci / max(1, len(ins_txt))) * ins_dur
+                mix_mono(
+                    left, right, ghost_key_k,
+                    kt, gain=db_to_amp(-9.6),
+                    pan=-0.26, hard_cut_sample=hard_cut_sample,
+                )
+
+        elif etype == "word_ghost_append":
+            txt = ev.get("text") or ""
+            dur = float(ev.get("dur", 1.5))
+            n_ch = max(1, len(txt))
+            for ci in range(n_ch):
+                kt = t + (ci / n_ch) * dur
+                mix_mono(
+                    left, right, ghost_key_k,
+                    kt, gain=db_to_amp(-9.8),
+                    pan=-0.25 + 0.08 * math.sin(ci * 0.7), hard_cut_sample=hard_cut_sample,
+                )
+
         elif etype == "audio_cue":
             cue = ev.get("cue")
             gain_db = float(ev.get("gainDb", -12.0))
@@ -515,8 +721,24 @@ def main():
 
             if cue == "cold_open_buzz":
                 add_cold_open_buzz(left, right, float(ev.get("dur", 3.98)), gain_amp, rng)
+            elif cue == "cold_open_cursor_buzz":
+                add_cold_open_cursor_buzz(left, right, float(ev.get("dur", 3.98)), gain_amp, rng)
             elif cue == "oo_didi":
                 mix_mono(left, right, oo_didi_k, t, gain=gain_amp, pan=0.15, hard_cut_sample=hard_cut_sample)
+            elif cue == "oo_fail":
+                mix_mono(left, right, oo_fail_k, t, gain=gain_amp, pan=0.05, hard_cut_sample=hard_cut_sample)
+            elif cue == "xp_balloon_pop":
+                mix_mono(left, right, balloon_pop_k, t, gain=gain_amp, pan=0.0, hard_cut_sample=hard_cut_sample)
+            elif cue == "ghost_appear_sting":
+                mix_mono(left, right, ghost_sting_k, t, gain=gain_amp, pan=-0.18, hard_cut_sample=hard_cut_sample)
+            elif cue == "recycle_drop":
+                mix_mono(left, right, recycle_drop_k, t, gain=gain_amp, pan=-0.35, hard_cut_sample=hard_cut_sample)
+            elif cue == "hijack_click":
+                mix_mono(left, right, make_hijack_snap(rng), t, gain=gain_amp, pan=-0.1, hard_cut_sample=hard_cut_sample)
+            elif cue == "clock_tick_thud":
+                mix_mono(left, right, clock_thud_k, t, gain=gain_amp, pan=0.22, hard_cut_sample=hard_cut_sample)
+            elif cue == "mascot_crawl_rumble":
+                add_mascot_crawl_rumble(left, right, t, float(ev.get("dur", 20.0)), gain_amp, hard_cut_sample, rng)
             elif cue == "sub_bass_drone":
                 add_sub_bass_drone(left, right, t, float(ev.get("dur", 30.0)), gain_amp, hard_cut_sample, rng)
             elif cue == "mascot_alert":

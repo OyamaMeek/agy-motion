@@ -36,31 +36,44 @@
             <div class="ctx-item" data-action="props">属性(<u>R</u>)</div>
           </div>
 
-          <div id="error-layer"></div>
-
-          <div id="mascot-layer">
-            <div id="mascot-bubble" class="hidden">
-              <div class="bubble-hdr">
-                <span class="bubble-icon">!</span>
-                <span class="bubble-title">桌面助手 · 小满</span>
-                <span class="bubble-close">×</span>
-              </div>
-              <div id="mascot-bubble-text" class="bubble-body"></div>
-              <div class="bubble-tail"></div>
+          <div id="recovery-dialog" class="xp-modal hidden">
+            <div class="xp-titlebar">
+              <div class="xp-title-left"><span class="xp-title-text">Microsoft Windows</span></div>
+              <div class="xp-win-btns"><span class="xp-ctl xp-close">×</span></div>
             </div>
-            <div id="mascot-zzz">
-              <span class="zzz z1">Z</span>
-              <span class="zzz z2">z</span>
-              <span class="zzz z3">z</span>
-            </div>
-            <div id="mascot-sprite-wrap">
-              <img id="mascot-img" src="../assets/images/mascot_sleep.png" alt="小满" />
-              <div id="mascot-eyes" class="hidden">
-                <div id="pupil-left" class="mascot-pupil"><span class="pupil-glint"></span></div>
-                <div id="pupil-right" class="mascot-pupil"><span class="pupil-glint"></span></div>
+            <div class="xp-modal-body">
+              <div class="xp-warn-ico">!</div>
+              <div class="xp-modal-copy">
+                <div class="xp-modal-lead">系统已从一个严重错误中恢复。</div>
+                <div class="xp-modal-sub">已创建关于此错误的日志（2007-08-18 23:30:04 异常断电，STOP: 0x00000005）。</div>
+                <div class="xp-modal-sub">请将此问题报告给 Microsoft。</div>
               </div>
+            </div>
+            <div class="xp-modal-foot">
+              <span class="xp-dlg-btn" data-btn="send">发送错误报告(<u>S</u>)</span>
+              <span class="xp-dlg-btn" data-btn="dont_send">不发送(<u>D</u>)</span>
             </div>
           </div>
+
+          <div id="word-save-dialog" class="xp-modal hidden">
+            <div class="xp-titlebar">
+              <div class="xp-title-left"><span class="xp-title-text">Macrosoft Office Word</span></div>
+              <div class="xp-win-btns"><span class="xp-ctl xp-close">×</span></div>
+            </div>
+            <div class="xp-modal-body">
+              <div class="xp-warn-ico">!</div>
+              <div class="xp-modal-copy">
+                <div id="word-save-msg" class="xp-modal-lead">是否保存对“求助记录_0819.doc”的更改？</div>
+              </div>
+            </div>
+            <div class="xp-modal-foot">
+              <span class="xp-dlg-btn" data-btn="yes">是(<u>Y</u>)</span>
+              <span class="xp-dlg-btn" data-btn="no">否(<u>N</u>)</span>
+              <span class="xp-dlg-btn" data-btn="cancel">取消</span>
+            </div>
+          </div>
+
+          <div id="error-layer"></div>
         </div>
 
         <div id="taskbar">
@@ -78,11 +91,52 @@
               <span class="rec-dot"></span>
               <span id="tray-rec-text">正在录音 (Wave Out Mix)...</span>
             </div>
+            <div id="tray-mute-banner" class="hidden">
+              <span class="mute-dot">🔇</span>
+              <span id="tray-mute-text">音量：已静音（麦克风已关闭）</span>
+            </div>
+            <div id="tray-net-banner" class="hidden">
+              <span class="net-err-dot">×</span>
+              <span id="tray-net-text">本地连接：网络电缆被拔出</span>
+            </div>
+            <div id="tray-hw-balloon" class="hidden">
+              <div class="hw-balloon-hdr">
+                <span class="hw-balloon-ico">i</span>
+                <span id="tray-hw-title">发现新硬件</span>
+                <span class="hw-balloon-close">×</span>
+              </div>
+              <div id="tray-hw-text" class="hw-balloon-body"></div>
+              <div class="hw-balloon-tail"></div>
+            </div>
             <span id="tray-rec-icon" class="tray-ico rec-ico hidden" title="录音设备">🎤</span>
             <span class="tray-ico" title="小满桌面助手">🐱</span>
-            <span class="tray-ico" title="本地连接 已连接 (100.0 Mbps)">🖧</span>
-            <span class="tray-ico" title="音量">🔊</span>
+            <span id="tray-net-icon" class="tray-ico" title="本地连接 已连接 (100.0 Mbps)">🖧<span id="tray-net-x" class="net-x-badge hidden">×</span></span>
+            <span id="tray-vol-icon" class="tray-ico" title="音量">🔊</span>
             <span id="tray-clock">23:18</span>
+          </div>
+        </div>
+
+        <div id="mascot-layer">
+          <div id="mascot-bubble" class="hidden">
+            <div class="bubble-hdr">
+              <span class="bubble-icon">!</span>
+              <span class="bubble-title">桌面助手 · 小满</span>
+              <span class="bubble-close">×</span>
+            </div>
+            <div id="mascot-bubble-text" class="bubble-body"></div>
+            <div class="bubble-tail"></div>
+          </div>
+          <div id="mascot-zzz">
+            <span class="zzz z1">Z</span>
+            <span class="zzz z2">z</span>
+            <span class="zzz z3">z</span>
+          </div>
+          <div id="mascot-sprite-wrap">
+            <img id="mascot-img" src="../assets/images/mascot_sleep.png" alt="小满" />
+            <div id="mascot-eyes" class="hidden">
+              <div id="pupil-left" class="mascot-pupil"><span class="pupil-glint"></span></div>
+              <div id="pupil-right" class="mascot-pupil"><span class="pupil-glint"></span></div>
+            </div>
           </div>
         </div>
 
@@ -122,6 +176,17 @@
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+
+        <div id="shutter-flash-layer" class="hidden">
+          <div id="shutter-flash-white"></div>
+          <div id="shutter-vf">
+            <span class="vf-corner vf-tl"></span>
+            <span class="vf-corner vf-tr"></span>
+            <span class="vf-corner vf-bl"></span>
+            <span class="vf-corner vf-br"></span>
+            <div id="shutter-vf-label">● REC · 320×240 · Z_VIRTUAL_CAM</div>
           </div>
         </div>
 

@@ -4,9 +4,16 @@
 
 ## 当前状态
 
-- 阶段：切片 1 至切片 5 已全部执行完毕并通过结构、视觉、响度与 MP4 流规格全量验收，成片 `原创_2007二手电脑怪谈/output/ep01_final.mp4` 与 12 帧验收拼图 `ep01_qa_sheet.jpg` 已交付。
+- 阶段：第 01 集《650 块的联想旧主机》与第 02 集《Word 里的第二个光标》均已执行完毕并通过结构、视觉、响度与 MP4 流规格全量验收，成片 `ep01_final.mp4`、`ep02_final.mp4` 及对应 12 帧验收拼图已全部交付。
 
-## 纵向切片执行清单
+## 第 02 集《Word 里的第二个光标》执行清单
+
+- [x] **剧本与时间轴**：编写 [ep02_script.md](ep02_script.md) 与 `原创_2007二手电脑怪谈/story/ep02_timeline.json`（195 条单调事件、`245.0s` / `7350` 帧），扩展 `scripts/validate_timeline.py` 校验通过（退出码 `0`）
+- [x] **视觉素材与模拟器扩展**：向后兼容扩展 `studio/` 支持 `?timeline=` 切集、Word 2003 双光标实时改字与强行保存弹窗、OO2008 多联系人拉黑/离线、异常断电恢复窗、托盘静音、动态回收站与小满攀爬放大占满半屏；通过 `scripts/generate_ep02_assets.mjs` 生成 `mascot_crawl.png`（288×288 RGBA）、`ep02_shot_2331.png`（960×720）与 `ep02_shot_2151_future.png`（960×720），经无头 Chrome 冒烟测试（0 报错、0 破图）及两轮视觉复检 12/12 全部 PASS
+- [x] **离线声景合成**：扩展 `scripts/build_audio.py` 合成 `assets/audio/ep02_audio.wav`（`pcm_s16le`、`44100 Hz` 双声道、`245.000s`，全片 `mean_volume = -24.6 dB`、`max_volume = -1.2 dB`、结尾 4 秒 `-91.0 dB`）
+- [x] **管道渲染与成片验收**：扩展 `scripts/render_video.mjs` 导出 `output/ep02_final.mp4`（`25.75 MB`，`h264`/`yuv420p`/`960×720`/`30 fps` + `aac`/`44100 Hz`/双声道，音画时长均为 `245.000s`，全片 `mean_volume = -24.6 dB`、`max_volume = -1.2 dB`、尾段 `-69.8 dB` / `241.1s+` 为 `-91.0 dB`），抽取 12 帧拼图 `output/ep02_qa_sheet.jpg` 复核 12/12 全部 PASS
+
+## 第 01 集纵向切片执行清单
 
 - [x] **切片 1：将第 01 集六幕分镜转为精确 JSON 时间轴**
   - 按 [ep01_script.md](ep01_script.md) 编写 `原创_2007二手电脑怪谈/story/ep01_timeline.json`（顶层 JSON 数组，192 条事件，总时长 `245.0s` / `7350` 帧）

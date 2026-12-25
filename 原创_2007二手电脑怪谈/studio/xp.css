@@ -1146,10 +1146,10 @@ body.render-mode #preview-bar {
 #mascot-layer {
   position: absolute;
   right: 22px;
-  bottom: 0px;
+  bottom: 30px;
   width: 86px;
   height: 86px;
-  z-index: 150;
+  z-index: 155;
   transform-origin: bottom right;
   pointer-events: none;
 }
@@ -1158,6 +1158,7 @@ body.render-mode #preview-bar {
   position: relative;
   width: 86px;
   height: 86px;
+  transform-origin: bottom right;
 }
 
 #mascot-img {
@@ -1613,6 +1614,344 @@ body.render-mode #preview-bar {
   gap: 12px;
   padding: 0 12px;
   color: #DCE3F0;
+}
+
+/* Ep 02 Extensions: Recycle Flash, XP Modal Dialogs, Muted Tray, OO Offline/Failure, Word Dual-Cursor, Giant Mascot */
+.desk-icon.recycle-flash {
+  background: rgba(220, 32, 32, 0.34);
+  border: 1px solid #FF5252;
+  box-shadow: 0 0 10px rgba(255, 45, 45, 0.78);
+}
+
+.xp-modal {
+  position: absolute;
+  left: 270px;
+  top: 235px;
+  width: 420px;
+  background: #ECE9D8;
+  border: 3px solid #0055EA;
+  border-top-width: 0;
+  border-radius: 6px 6px 2px 2px;
+  box-shadow: 4px 7px 18px rgba(0, 0, 0, 0.5);
+  z-index: 138;
+}
+
+#word-save-dialog {
+  left: 280px;
+  top: 248px;
+  width: 396px;
+}
+
+.xp-modal-body {
+  padding: 14px 16px 12px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.xp-warn-ico {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #FFE66B 0%, #E8A500 100%);
+  border: 1.5px solid #8A5C00;
+  color: #1A1200;
+  font-weight: 900;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.28);
+}
+
+.xp-modal-copy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.xp-modal-lead {
+  font-size: 13px;
+  font-weight: 700;
+  color: #111111;
+  line-height: 1.45;
+}
+
+.xp-modal-sub {
+  font-size: 11.5px;
+  color: #333333;
+  line-height: 1.45;
+}
+
+.xp-modal-foot {
+  padding: 4px 16px 13px 16px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.xp-dlg-btn {
+  min-width: 78px;
+  padding: 4px 12px;
+  text-align: center;
+  background: linear-gradient(180deg, #FFFFFF 0%, #E5E1D0 100%);
+  border: 1px solid #003C74;
+  border-radius: 3px;
+  font-size: 12px;
+  color: #111111;
+  box-shadow: inset 0 1px 0 #FFFFFF;
+}
+
+.xp-dlg-btn.hover-target {
+  border-color: #E69300;
+  box-shadow: inset 0 0 0 1.5px #FFC857;
+}
+
+.xp-dlg-btn.auto-pressed {
+  background: linear-gradient(180deg, #C7DCF9 0%, #9CC2F5 100%);
+  border: 1.5px solid #003C9E;
+  box-shadow: inset 1px 1px 3px rgba(0, 38, 120, 0.45);
+  font-weight: 700;
+  transform: translateY(1px);
+}
+
+.muted-ico {
+  background: #B91C1C;
+  padding: 1px 3px;
+  border-radius: 3px;
+  box-shadow: 0 0 4px rgba(255, 80, 80, 0.65);
+}
+
+#tray-mute-banner {
+  position: absolute;
+  right: 54px;
+  bottom: 33px;
+  background: #FFFFE1;
+  border: 1px solid #222222;
+  border-radius: 4px;
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #111111;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+.oo-avatar.offline {
+  filter: grayscale(1) brightness(0.82);
+  background: linear-gradient(135deg, #BDBDBD, #7F8794);
+}
+
+.oo-offline-tag {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 0 4px;
+  background: #DCE2EA;
+  border: 1px solid #9AA4B2;
+  border-radius: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #4A5568;
+}
+
+.oo-msg-item.sys_error {
+  background: #FFF6E6;
+  border: 1px solid #E3B065;
+  border-radius: 3px;
+  padding: 4px 7px;
+  color: #9E1C1C;
+  font-size: 11.5px;
+  line-height: 1.45;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.oo-sys-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
+  border-radius: 50%;
+  background: #D93025;
+  color: #FFFFFF;
+  font-weight: 900;
+  font-size: 10px;
+  margin-top: 1px;
+}
+
+/* Word 2003 Live Editor with Second Ghost Cursor */
+.word-fmt-bar {
+  height: 24px;
+  background: #ECE9D8;
+  border-bottom: 1px solid #ACA899;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: #222222;
+}
+
+.word-combo {
+  background: #FFFFFF;
+  border: 1px solid #7F9DB9;
+  padding: 1px 7px;
+  font-size: 11px;
+}
+
+.word-tool-btn {
+  padding: 1px 5px;
+  border: 1px solid transparent;
+  font-weight: 700;
+}
+
+.word-ruler {
+  height: 18px;
+  background: #ECE9D8;
+  border-bottom: 1px solid #ACA899;
+  padding: 0 28px 0 26px;
+  display: flex;
+  align-items: center;
+}
+
+.word-ruler-inner {
+  flex: 1;
+  height: 12px;
+  background: #FFFFFF;
+  border: 1px solid #9A9890;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 8px;
+  font-size: 9px;
+  color: #555555;
+  font-family: "Tahoma", sans-serif;
+}
+
+.word-editor-page {
+  flex: 1;
+  background: #FFFFFF;
+  border: 1px solid #4F5661;
+  box-shadow: 1px 2px 5px rgba(0, 0, 0, 0.28);
+  padding: 18px 20px;
+  overflow: hidden;
+  font-family: "SimSun", "Songti SC", "STSong", serif;
+  color: #111111;
+}
+
+.word-para {
+  min-height: 23px;
+  font-size: 14px;
+  line-height: 1.72;
+  margin-bottom: 6px;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+.word-para.word-para-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #0B1933;
+  border-bottom: 1px solid #D9DFEA;
+  padding-bottom: 4px;
+  margin-bottom: 10px;
+}
+
+.word-caret1 {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 16px;
+  vertical-align: text-bottom;
+}
+
+.word-caret1::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  width: 1.8px;
+  height: 17px;
+  background: #0B0B0B;
+}
+
+.word-caret1.blink-off::after {
+  opacity: 0.08;
+}
+
+.word-caret2 {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 16px;
+  vertical-align: text-bottom;
+}
+
+.word-caret2::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: -2px;
+  width: 8px;
+  height: 2px;
+  background: #C40F17;
+  box-shadow: 0 16px 0 #C40F17;
+}
+
+.word-caret2::after {
+  content: "";
+  position: absolute;
+  left: -1.2px;
+  top: -1px;
+  width: 2.4px;
+  height: 17px;
+  background: #D4111B;
+  box-shadow: 0 0 6px rgba(220, 18, 28, 0.85);
+}
+
+.word-caret2.blink-off::before,
+.word-caret2.blink-off::after {
+  opacity: 0.22;
+}
+
+.ghost-edit-flash {
+  background: rgba(212, 17, 27, 0.18);
+  color: #7A0007;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+#mascot-bubble.giant {
+  min-width: 255px;
+  max-width: 345px;
+  padding: 9px 12px 10px 12px;
+  background: #FFF2A6;
+  border: 2px solid #8A0E00;
+  box-shadow: 3px 5px 14px rgba(0, 0, 0, 0.65);
+}
+
+#mascot-bubble.giant .bubble-title {
+  font-size: 12px;
+  color: #5C0A00;
+}
+
+#mascot-bubble.giant .bubble-body {
+  font-size: 15.5px;
+  line-height: 1.48;
+  color: #140200;
+}
+
+#bsod-layer.ep02-capture {
+  inset: 0 0 30px 0;
+  background: rgba(0, 0, 118, 0.94);
 }
 
 #btn-play {

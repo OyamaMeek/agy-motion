@@ -6,9 +6,22 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(__dirname, "..");
-const outDir = path.join(projectRoot, ".tmp", "smoke");
-const chromeDir = path.join(projectRoot, ".tmp", `chrome-smoke-${process.pid}`);
 const chromeBin = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+
+function parseArgs(argv) {
+  let episode = "ep01";
+  for (let i = 2; i < argv.length; i++) {
+    if (argv[i] === "--episode" && argv[i + 1]) {
+      episode = argv[++i];
+    }
+  }
+  return { episode };
+}
+
+const { episode } = parseArgs(process.argv);
+const outDir = path.join(projectRoot, ".tmp", episode === "ep02" ? "smoke_ep02" : "smoke");
+const chromeDir = path.join(projectRoot, ".tmp", `chrome-smoke-${episode}-${process.pid}`);
+const timelineRel = episode === "ep02" ? "../story/ep02_timeline.json" : "../story/ep01_timeline.json";
 
 fs.mkdirSync(outDir, { recursive: true });
 fs.mkdirSync(chromeDir, { recursive: true });
@@ -23,8 +36,7 @@ const MIME = {
   ".svg": "image/svg+xml",
 };
 
-// Covers all 6 required verify.md timestamps (0:02, 0:35, 1:15, 2:05, 3:05, 3:59) + 3 extra mechanism checks
-const SHOTS = [
+const SHOTS_EP01 = [
   { name: "01_0m02s_cold_open_bsod.png", t: 2.0 },
   { name: "02_0m14s_notepad_rules.png", t: 14.0 },
   { name: "03_0m35s_oo_chat_ime.png", t: 35.0 },
@@ -35,6 +47,20 @@ const SHOTS = [
   { name: "08_3m54s_hijack_errors_linshu.png", t: 235.2 },
   { name: "09_3m59s_finale_bsod.png", t: 239.0 },
 ];
+
+const SHOTS_EP02 = [
+  { name: "01_0m02s_cold_open_dual_cursor.png", t: 2.2 },
+  { name: "02_0m06s_recovery_dialog.png", t: 6.8 },
+  { name: "03_0m19s_shot_2331_viewer.png", t: 19.0 },
+  { name: "04_0m37s_oo_laochen_blocked.png", t: 37.5 },
+  { name: "05_1m30s_word_second_cursor.png", t: 90.0 },
+  { name: "06_2m15s_mascot_awake_recycle.png", t: 134.0 },
+  { name: "07_2m28s_word_auto_save.png", t: 148.0 },
+  { name: "08_3m02s_future_2151_pip.png", t: 182.0 },
+  { name: "09_3m54s_live_2151_crawl.png", t: 234.0 },
+];
+
+const SHOTS = episode === "ep02" ? SHOTS_EP02 : SHOTS_EP01;
 
 function createStaticServer(rootDir) {
   return http.createServer((req, res) => {
@@ -154,7 +180,7 @@ async function main() {
     );
     await cdp.send(
       "Page.navigate",
-      { url: `http://127.0.0.1:${port}/studio/index.html?render=1` },
+      { url: `http://127.0.0.1:${port}/studio/index.html?render=1&timeline=${encodeURIComponent(timelineRel)}` },
       sessionId
     );
     await loadPromise;
