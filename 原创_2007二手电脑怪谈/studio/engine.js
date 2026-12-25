@@ -30,6 +30,7 @@
     trayMuteBanner: document.getElementById("tray-mute-banner"),
     trayMuteText: document.getElementById("tray-mute-text"),
     trayNetX: document.getElementById("tray-net-x"),
+    trayNetDot: document.getElementById("tray-net-dot"),
     trayNetBanner: document.getElementById("tray-net-banner"),
     trayNetText: document.getElementById("tray-net-text"),
     trayHwBalloon: document.getElementById("tray-hw-balloon"),
@@ -105,6 +106,24 @@
       imeTarget: "",
       ieAddress: "about:blank",
       ieLoaded: false,
+      ieMode: "xiaonei",
+      tieba: {
+        view: "board",
+        searchQuery: "",
+        searchActive: false,
+        rows: [],
+        highlightRowId: null,
+        composerOpen: false,
+        draftTitle: "",
+        draftBody: "",
+        phoneNumber: "",
+        phoneChecked: false,
+        threadTitle: "",
+        posts: [],
+        replyFlashUntil: -1,
+      },
+      ooVideo: {},
+      ooTyping: {},
       recycleFiles: null,
       recycleSelectedId: null,
       restoredIds: new Set(),
@@ -114,7 +133,7 @@
       ttpStartT: 0,
       trayRec: { visible: false, label: "正在录音 (Wave Out Mix)..." },
       trayMute: { muted: false, bannerVisible: false, label: "音量：已静音（麦克风已关闭）" },
-      trayNet: { disconnected: false, bannerVisible: false, label: "本地连接：网络电缆被拔出" },
+      trayNet: { disconnected: false, bannerVisible: false, connectedStyle: false, label: "本地连接：网络电缆被拔出" },
       trayHwBalloon: { visible: false, title: "发现新硬件", text: "", urgent: false },
       shutter: { active: false, whiteAlpha: 0, label: "● REC · 320×240 · Z_VIRTUAL_CAM" },
       cmd: { lines: [], activeInput: "", showPrompt: true },
@@ -324,6 +343,7 @@
         case "tray_net":
           state.trayNet.disconnected = Boolean(ev.disconnected);
           state.trayNet.bannerVisible = Boolean(ev.bannerVisible);
+          state.trayNet.connectedStyle = Boolean(ev.connectedStyle);
           if (ev.label) state.trayNet.label = ev.label;
           break;
         case "tray_hw_balloon":
@@ -446,6 +466,7 @@
             peerOffline: Boolean(ev.peerOffline),
             peerShow: ev.peerShow,
             peerFig: ev.peerFig,
+            autoScroll: Boolean(ev.autoScroll),
             minimized: false,
             z: ++zCounter,
             scrollTop: 0,
@@ -532,11 +553,55 @@
             role: ev.role,
             time: ev.time,
             text: ev.text,
+            creepy: Boolean(ev.creepy),
           };
           const wid = ev.winId || "oo_chat";
           if (!state.ooMessagesByWin[wid]) state.ooMessagesByWin[wid] = [];
           state.ooMessagesByWin[wid].push(msgObj);
           if (wid === "oo_chat") state.ooMessages.push(msgObj);
+          break;
+        }
+        case "oo_video_set": {
+          const wid = ev.winId || "oo_azhe";
+          const prev = state.ooVideo[wid] || { visible: false, mode: "live", src: "", altSrc: "", clockBase: "21:14:18", clockStartT: ev.t, freezeClock: "21:15:08", statusText: "", banner: "" };
+          const next = { ...prev };
+          if (ev.visible !== undefined) next.visible = Boolean(ev.visible);
+          if (ev.mode !== undefined) next.mode = ev.mode;
+          if (ev.src !== undefined) next.src = ev.src;
+          if (ev.altSrc !== undefined) next.altSrc = ev.altSrc;
+          if (ev.clockBase !== undefined) {
+            next.clockBase = ev.clockBase;
+            next.clockStartT = ev.clockStartT !== undefined ? Number(ev.clockStartT) : ev.t;
+          }
+          if (ev.freezeClock !== undefined) next.freezeClock = ev.freezeClock;
+          if (ev.statusText !== undefined) next.statusText = ev.statusText;
+          if (ev.banner !== undefined) next.banner = ev.banner;
+          state.ooVideo[wid] = next;
+          break;
+        }
+        case "oo_typing_set": {
+          const wid = ev.winId || "oo_azhe";
+          state.ooTyping[wid] = {
+            visible: Boolean(ev.visible),
+            text: ev.text || "",
+          };
+          break;
+        }
+        case "tieba_set": {
+          state.ieMode = "tieba";
+          if (ev.view !== undefined) state.tieba.view = ev.view;
+          if (ev.searchQuery !== undefined) state.tieba.searchQuery = ev.searchQuery;
+          if (ev.searchActive !== undefined) state.tieba.searchActive = Boolean(ev.searchActive);
+          if (ev.rows !== undefined) state.tieba.rows = ev.rows.slice();
+          if (ev.highlightRowId !== undefined) state.tieba.highlightRowId = ev.highlightRowId;
+          if (ev.composerOpen !== undefined) state.tieba.composerOpen = Boolean(ev.composerOpen);
+          if (ev.draftTitle !== undefined) state.tieba.draftTitle = ev.draftTitle;
+          if (ev.draftBody !== undefined) state.tieba.draftBody = ev.draftBody;
+          if (ev.phoneNumber !== undefined) state.tieba.phoneNumber = ev.phoneNumber;
+          if (ev.phoneChecked !== undefined) state.tieba.phoneChecked = Boolean(ev.phoneChecked);
+          if (ev.threadTitle !== undefined) state.tieba.threadTitle = ev.threadTitle;
+          if (ev.posts !== undefined) state.tieba.posts = ev.posts.slice();
+          if (ev.replyFlashDur) state.tieba.replyFlashUntil = ev.t + Number(ev.replyFlashDur);
           break;
         }
         case "recycle_set_files":
@@ -698,7 +763,8 @@
         case "ie_navigate": {
           state.ieAddress = ev.url;
           state.ieLoaded = Boolean(ev.loaded);
-          const w = winMap.get("ie_xiaonei");
+          if (ev.mode) state.ieMode = ev.mode;
+          const w = winMap.get(ev.winId || "ie_xiaonei");
           if (w && ev.title) w.title = ev.title;
           break;
         }
@@ -1032,6 +1098,10 @@
 
     dom.trayNetX.classList.toggle("hidden", !state.trayNet.disconnected);
     dom.trayNetBanner.classList.toggle("hidden", !state.trayNet.bannerVisible);
+    if (dom.trayNetDot) {
+      dom.trayNetDot.className = state.trayNet.connectedStyle ? "net-ok-dot" : "net-err-dot";
+      dom.trayNetDot.textContent = state.trayNet.connectedStyle ? "✓" : "×";
+    }
     if (state.trayNet.bannerVisible) {
       dom.trayNetText.textContent = state.trayNet.label;
     }

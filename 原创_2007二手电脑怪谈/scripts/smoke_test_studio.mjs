@@ -72,7 +72,19 @@ const SHOTS_EP03 = [
   { name: "09_3m53s_empty_chair_finale.png", t: 233.0 },
 ];
 
-const SHOTS = episode === "ep03" ? SHOTS_EP03 : episode === "ep02" ? SHOTS_EP02 : SHOTS_EP01;
+const SHOTS_EP04 = [
+  { name: "01_0m02s_cold_open_frozen.png", t: 2.2 },
+  { name: "02_0m23s_tieba_b209_search.png", t: 23.0 },
+  { name: "03_0m33s_laochen_phone_dead.png", t: 33.5 },
+  { name: "04_0m50s_tieba_azhe_reply.png", t: 50.0 },
+  { name: "05_1m34s_dual_zdrive_compare.png", t: 94.0 },
+  { name: "06_2m24s_oo_video_live.png", t: 144.0 },
+  { name: "07_2m54s_video_frozen_shock.png", t: 174.0 },
+  { name: "08_3m22s_frozen_still_typing.png", t: 202.0 },
+  { name: "09_3m53s_cool_inside_finale.png", t: 233.0 },
+];
+
+const SHOTS = episode === "ep04" ? SHOTS_EP04 : episode === "ep03" ? SHOTS_EP03 : episode === "ep02" ? SHOTS_EP02 : SHOTS_EP01;
 
 function createStaticServer(rootDir) {
   return http.createServer((req, res) => {

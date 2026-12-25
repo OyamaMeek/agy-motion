@@ -1,0 +1,766 @@
+[
+  {
+    "t": 0.0,
+    "type": "meta",
+    "episode": "ep04",
+    "title": "第 04 集《B209 摊位卖出的第七台机》",
+    "width": 960,
+    "height": 720,
+    "fps": 30,
+    "duration": 245.0,
+    "assets": [
+      "assets/images/bg_summer_xp.png",
+      "assets/images/mascot_sleep.png",
+      "assets/images/mascot_stare.png",
+      "assets/images/azhe_cam_live.png",
+      "assets/images/azhe_cam_freeze.png",
+      "assets/images/ep04_azhe_zdrive_shot.png"
+    ]
+  },
+  { "t": 0.0, "type": "desktop_profile", "profile": "ep04", "recycleFull": true },
+  { "t": 0.0, "type": "wallpaper_set", "src": "assets/images/bg_summer_xp.png" },
+  { "t": 0.0, "type": "clock_set", "time": "21:16" },
+  { "t": 0.0, "type": "tray_mute", "muted": true, "bannerVisible": false },
+  { "t": 0.0, "type": "tray_net", "disconnected": false, "bannerVisible": false },
+  { "t": 0.0, "type": "mascot_state", "state": "stare", "src": "assets/images/mascot_stare.png", "lookMode": "viewer", "scale": 1.0, "offsetX": 0, "offsetY": 0 },
+  {
+    "t": 0.0,
+    "type": "win_open",
+    "id": "oo_cold",
+    "app": "oo_chat",
+    "autoScroll": true,
+    "title": "与 极速漂移07 聊天中 - OO2008",
+    "peerName": "极速漂移07",
+    "peerId": "409281707",
+    "peerSig": "签名：这鬼天热死了 = = 极速漂移永远第一！",
+    "peerAvatar": "🏎️",
+    "peerFig": "🏎️💨",
+    "peerShow": "OO秀 · 秋名山车神",
+    "x": 88,
+    "y": 52,
+    "w": 780,
+    "h": 562
+  },
+  {
+    "t": 0.0,
+    "type": "oo_video_set",
+    "winId": "oo_cold",
+    "visible": true,
+    "mode": "frozen",
+    "src": "assets/images/azhe_cam_freeze.png",
+    "freezeClock": "21:15:08",
+    "statusText": "视频画面已卡死 (0 fps · 无音频输入)"
+  },
+  {
+    "t": 0.0,
+    "type": "oo_msg",
+    "winId": "oo_cold",
+    "role": "self",
+    "sender": "柠檬味汽水",
+    "time": "21:15:28",
+    "text": "你画面卡住了！别看屏幕，快直接拔电源插头！！"
+  },
+  {
+    "t": 0.0,
+    "type": "oo_msg",
+    "winId": "oo_cold",
+    "role": "peer",
+    "sender": "极速漂移07",
+    "time": "21:16:04",
+    "text": "妹子，别喊了 = =",
+    "creepy": true
+  },
+  {
+    "t": 0.0,
+    "type": "oo_msg",
+    "winId": "oo_cold",
+    "role": "peer",
+    "sender": "极速漂移07",
+    "time": "21:16:08",
+    "text": "其实里面挺凉快的，你也进来吧",
+    "creepy": true
+  },
+  { "t": 0.0, "type": "cursor_move", "x": -40, "y": -40, "dur": 0, "ease": "instant" },
+  { "t": 0.0, "type": "camera", "zoom": 1.14, "cx": 478, "cy": 325, "dur": 0, "ease": "instant" },
+  { "t": 0.0, "type": "audio_cue", "cue": "cold_open_video_freeze", "dur": 3.96, "gainDb": -4.5 },
+  { "t": 0.15, "type": "camera", "zoom": 1.22, "cx": 478, "cy": 325, "dur": 3.7, "ease": "inOutQuad" },
+  { "t": 3.72, "type": "oo_video_set", "winId": "oo_cold", "mode": "glitch", "src": "assets/images/azhe_cam_freeze.png", "altSrc": "assets/images/azhe_cam_live.png", "freezeClock": "21:15:08" },
+
+  { "t": 4.0, "type": "win_close", "id": "oo_cold" },
+  { "t": 4.0, "type": "camera", "zoom": 1.0, "cx": 480, "cy": 360, "dur": 0, "ease": "instant" },
+  { "t": 4.0, "type": "clock_set", "time": "21:06" },
+  { "t": 4.0, "type": "mascot_state", "state": "sleep", "src": "assets/images/mascot_sleep.png", "scale": 1.0, "offsetX": 0, "offsetY": 0, "glitch": 0 },
+  { "t": 4.0, "type": "cursor_move", "x": 480, "y": 360, "dur": 0, "ease": "instant" },
+
+  { "t": 5.0, "type": "camera", "zoom": 1.56, "cx": 785, "cy": 635, "dur": 0.75, "ease": "inOutQuad" },
+  {
+    "t": 5.5,
+    "type": "tray_net",
+    "disconnected": false,
+    "connectedStyle": true,
+    "bannerVisible": true,
+    "label": "本地连接：已连接 (100.0 Mbps) · 麦克风已拔除"
+  },
+  { "t": 5.5, "type": "audio_cue", "cue": "xp_balloon_pop", "gainDb": -13.0 },
+  { "t": 8.0, "type": "tray_net", "disconnected": false, "connectedStyle": true, "bannerVisible": false },
+  { "t": 8.1, "type": "camera", "zoom": 1.0, "cx": 480, "cy": 360, "dur": 0.7, "ease": "inOutQuad" },
+
+  { "t": 8.9, "type": "cursor_move", "x": 229, "y": 134, "dur": 0.7, "ease": "inOutQuad" },
+  { "t": 9.6, "type": "desktop_icon_select", "id": "note_zhouyan_txt" },
+  { "t": 9.75, "type": "cursor_click", "double": true },
+  {
+    "t": 10.0,
+    "type": "win_open",
+    "id": "note_zhouyan",
+    "app": "notepad_note",
+    "title": "周砚_自检备注.txt - 记事本",
+    "x": 208,
+    "y": 124,
+    "w": 556,
+    "h": 286,
+    "noteLines": [
+      "1. 这台主机没插摄像头也能自己拍。",
+      "2. 前几张照片里，背后玻璃反光的人影每一任都在往椅子前面挪。",
+      "3. 如果你看见 05 号文件夹已经写上你的名字，千万别等 23:30。",
+      "4. 别一个人扛着。去本地电脑城贴吧搜“赛博二楼 B209”，老陈卖出去的绝对不止这一台机子。"
+    ]
+  },
+  { "t": 10.4, "type": "camera", "zoom": 1.48, "cx": 486, "cy": 292, "dur": 0.75, "ease": "inOutQuad" },
+  { "t": 13.4, "type": "camera", "zoom": 1.0, "cx": 480, "cy": 360, "dur": 0.65, "ease": "inOutQuad" },
+  { "t": 14.1, "type": "cursor_move", "x": 750, "y": 136, "dur": 0.45, "ease": "inOutQuad" },
+  { "t": 14.6, "type": "cursor_click", "double": false },
+  { "t": 14.7, "type": "win_close", "id": "note_zhouyan" },
+
+  { "t": 15.0, "type": "cursor_move", "x": 53, "y": 310, "dur": 0.7, "ease": "inOutQuad" },
+  { "t": 15.7, "type": "desktop_icon_select", "id": "ie6" },
+  { "t": 15.85, "type": "cursor_click", "double": true },
+  {
+    "t": 16.1,
+    "type": "win_open",
+    "id": "ie_tieba",
+    "app": "ie_xiaonei",
+    "title": "Macrosoft Internet Explorer",
+    "x": 76,
+    "y": 24,
+    "w": 808,
+    "h": 616
+  },
+  { "t": 16.5, "type": "ie_address_type", "text": "http://tieba.beijiang.net/f?kw=赛博数码城", "dur": 2.0 },
+  {
+    "t": 18.7,
+    "type": "ie_navigate",
+    "winId": "ie_tieba",
+    "mode": "tieba",
+    "url": "http://tieba.beijiang.net/f?kw=赛博数码城&q=赛博二楼B209",
+    "loaded": true,
+    "title": "赛博数码城吧 - 本地贴吧 - Macrosoft Internet Explorer"
+  },
+  {
+    "t": 18.7,
+    "type": "tieba_set",
+    "view": "board",
+    "searchQuery": "赛博二楼 B209",
+    "searchActive": false,
+    "composerOpen": false,
+    "highlightRowId": null,
+    "rows": [
+      { "id": "r_top", "replies": "214", "tag": "置顶", "title": "赛博数码城二手区防坑指南（买整机务必留正规机打发票）", "author": "硬件老张", "time": "08-15 10:12" },
+      { "id": "r_b209_gone", "replies": "37", "tag": "避雷", "danger": true, "title": "二楼B209老陈昨早连夜退租撤摊，手机 139-0471-2098 已停机销户！", "author": "赛博二楼修主板", "time": "08-20 11:34" },
+      { "id": "r_azhe_post", "replies": "9", "tag": "求助", "title": "前天在B209花650淘的旧联想，右下角橘猫桌宠关不掉！", "author": "极速漂移07", "time": "08-20 22:18" },
+      { "id": "r_batch", "replies": "16", "tag": "吐槽", "title": "B209老陈卖的那批650块主机机箱背面怎么全贴着编号？", "author": "装机小白88", "time": "08-19 19:02" },
+      { "id": "r_zdrive", "replies": "4", "tag": "曝光", "title": "有人在赛博二楼买过带隐藏Z盘的旧电脑吗？", "author": "匿名221.13.*", "time": "07-28 23:41" }
+    ]
+  },
+  { "t": 19.6, "type": "camera", "zoom": 1.16, "cx": 480, "cy": 280, "dur": 0.9, "ease": "inOutQuad" },
+  { "t": 21.8, "type": "tieba_set", "highlightRowId": "r_b209_gone" },
+  { "t": 21.8, "type": "audio_cue", "cue": "photo_switch_pulse", "gainDb": -14.0 },
+  { "t": 25.4, "type": "camera", "zoom": 1.0, "cx": 480, "cy": 360, "dur": 0.65, "ease": "inOutQuad" },
+
+  { "t": 26.2, "type": "cursor_move", "x": 706, "y": 158, "dur": 0.6, "ease": "inOutQuad" },
+  { "t": 26.9, "type": "cursor_click", "double": false },
+  {
+    "t": 27.1,
+    "type": "ie_navigate",
+    "winId": "ie_tieba",
+    "mode": "tieba",
+    "url": "http://10086.beijiang.net/numcheck.asp",
+    "loaded": true,
+    "title": "北方移动 - 本地号码状态查验台 - Macrosoft Internet Explorer"
+  },
+  { "t": 27.1, "type": "tieba_set", "view": "phone_check", "phoneNumber": "13904712098", "phoneChecked": false },
+  { "t": 28.0, "type": "cursor_move", "x": 424, "y": 244, "dur": 0.55, "ease": "inOutQuad" },
+  { "t": 28.65, "type": "cursor_click", "double": false },
+  { "t": 28.9, "type": "tieba_set", "view": "phone_check", "phoneNumber": "139-0471-2098", "phoneChecked": true },
+  { "t": 28.9, "type": "audio_cue", "cue": "telecom_dead_tone", "gainDb": -10.5 },
+  { "t": 29.1, "type": "cursor_move", "x": 568, "y": 244, "dur": 0.45, "ease": "inOutQuad" },
+  { "t": 29.4, "type": "camera", "zoom": 1.22, "cx": 480, "cy": 306, "dur": 0.85, "ease": "inOutQuad" },
+  { "t": 35.0, "type": "camera", "zoom": 1.0, "cx": 480, "cy": 360, "dur": 0.65, "ease": "inOutQuad" },
+
+  { "t": 35.8, "type": "cursor_move", "x": 106, "y": 86, "dur": 0.55, "ease": "inOutQuad" },
+  { "t": 36.4, "type": "cursor_click", "double": false },
+  {
+    "t": 36.6,
+    "type": "ie_navigate",
+    "winId": "ie_tieba",
+    "mode": "tieba",
+    "url": "http://tieba.beijiang.net/f?kw=赛博数码城",
+    "loaded": true,
+    "title": "赛博数码城吧 - 本地贴吧 - Macrosoft Internet Explorer"
+  },
+  { "t": 36.6, "type": "tieba_set", "view": "board", "composerOpen": true, "highlightRowId": "r_azhe_post", "draftTitle": "" },
+  { "t": 37.0, "type": "cursor_move", "x": 295, "y": 608, "dur": 0.45, "ease": "inOutQuad" },
+  { "t": 37.5, "type": "cursor_click", "double": false },
+  {
+    "t": 37.7,
+    "type": "ime_type",
+    "target": "tieba_title",
+    "x": 198,
+    "y": 518,
+    "steps": [
+      { "dt": 0.0, "pinyin": "ji xun", "cands": ["1.急寻", "2.集训", "3.记勋", "4.挤寻", "5.几旬"], "active": 1, "committed": "【" },
+      { "dt": 0.95, "pinyin": "B209 jiu lian xiang", "cands": ["1.B209旧联想", "2.B209就联想", "3.B209酒联想", "4.B209旧脸相", "5.B209"], "active": 1, "committed": "【急寻同批次买家】" },
+      { "dt": 2.35, "pinyin": "xiao man yin cang", "cands": ["1.小满+隐藏Z盘", "2.小漫+隐藏Z盘", "3.消满+隐藏", "4.小满", "5.隐藏"], "active": 1, "committed": "【急寻同批次买家】B209 650块旧联想，桌宠“" },
+      { "dt": 3.85, "pinyin": "you de lian xi", "cands": ["1.有的联系！", "2.油的联系", "3.游的联系", "4.有的", "5.联系"], "active": 1, "committed": "【急寻同批次买家】B209 650块旧联想，桌宠“小满”+隐藏Z盘，" },
+      { "dt": 5.05, "pinyin": "", "cands": [], "active": 1, "committed": "【急寻同批次买家】B209 650块旧联想，桌宠“小满”+隐藏Z盘，有的联系！" }
+    ]
+  },
+  { "t": 43.1, "type": "cursor_move", "x": 830, "y": 608, "dur": 0.5, "ease": "inOutQuad" },
+  { "t": 43.7, "type": "cursor_click", "double": false },
+  { "t": 43.9, "type": "clock_set", "time": "21:07" },
+  {
+    "t": 43.9,
+    "type": "tieba_set",
+    "view": "thread",
+    "threadTitle": "【急寻同批次买家】B209 650块旧联想，桌宠“小满”+隐藏Z盘，有的联系！",
+    "posts": [
+      {
+        "author": "柠檬味汽水",
+        "avatar": "🍋",
+        "time": "2007-08-21 21:07",
+        "body": "我在赛博二楼B209老陈那花650买了台旧联想，机箱里藏着Z盘，桌宠半夜会睁眼盯人还会自己拍照。\n老陈OO拉黑手机也注销了，看到刚才有人也发帖求助，求同批次买家立刻联系核对！！"
+      }
+    ]
+  },
+  { "t": 46.8, "type": "clock_set", "time": "21:08" },
+  {
+    "t": 46.8,
+    "type": "tieba_set",
+    "view": "thread",
+    "replyFlashDur": 1.6,
+    "posts": [
+      {
+        "author": "柠檬味汽水",
+        "avatar": "🍋",
+        "time": "2007-08-21 21:07",
+        "body": "我在赛博二楼B209老陈那花650买了台旧联想，机箱里藏着Z盘，桌宠半夜会睁眼盯人还会自己拍照。\n老陈OO拉黑手机也注销了，看到刚才有人也发帖求助，求同批次买家立刻联系核对！！"
+      },
+      {
+        "author": "极速漂移07",
+        "avatar": "🏎️",
+        "time": "2007-08-21 21:08",
+        "isNew": true,
+        "body": "卧槽！！妹子我也买了同款 = = 19号下午刚从B209老陈那650抱回来，机箱背面贴着“B209_NO.07”！\n我这台右下角橘猫桌宠昨天半夜也在盯鼠标！快加我 OO：409281707，在线等，咱俩马上对一下 Z 盘！"
+      }
+    ]
+  },
+  { "t": 46.8, "type": "audio_cue", "cue": "xp_balloon_pop", "gainDb": -10.5 },
+  { "t": 47.4, "type": "camera", "zoom": 1.18, "cx": 480, "cy": 308, "dur": 0.85, "ease": "inOutQuad" },
+  { "t": 52.3, "type": "camera", "zoom": 1.0, "cx": 480, "cy": 360, "dur": 0.65, "ease": "inOutQuad" },
+  { "t": 53.1, "type": "cursor_move", "x": 824, "y": 36, "dur": 0.45, "ease": "inOutQuad" },
+  { "t": 53.6, "type": "cursor_click", "double": false },
+  { "t": 53.7, "type": "win_minimize", "id": "ie_tieba" },
+
+  { "t": 54.0, "type": "clock_set", "time": "21:09" },
+  { "t": 54.1, "type": "cursor_move", "x": 53, "y": 222, "dur": 0.7, "ease": "inOutQuad" },
+  { "t": 54.85, "type": "desktop_icon_select", "id": "oo2008" },
+  { "t": 55.0, "type": "cursor_click", "double": true },
+  {
+    "t": 55.25,
+    "type": "win_open",
+    "id": "oo_azhe",
+    "app": "oo_chat",
+    "autoScroll": true,
+    "title": "与 极速漂移07 聊天中 - OO2008",
+    "peerName": "极速漂移07",
+    "peerId": "409281707",
+    "peerSig": "签名：这鬼天热死了 = = 极速漂移永远第一！",
+    "peerAvatar": "🏎️",
+    "peerFig": "🏎️💨",
+    "peerShow": "OO秀 · 秋名山车神",
+    "x": 88,
+    "y": 52,
+    "w": 780,
+    "h": 562
+  },
+  {
+    "t": 56.2,
+    "type": "oo_msg",
+    "winId": "oo_azhe",
+    "role": "peer",
+    "sender": "极速漂移07",
+    "time": "21:09:11",
+    "text": "妹子你也是赛博二楼 B209 650收的？我 19 号下午刚抱回来，这鬼天热死个人 = ="
+  },
+  { "t": 56.2, "type": "audio_cue", "cue": "oo_didi", "gainDb": -11.5 },
+  {
+    "t": 59.0,
+    "type": "oo_msg",
+    "winId": "oo_azhe",
+    "role": "peer",
+    "sender": "极速漂移07",
+    "time": "21:09:18",
+    "text": "机箱背面贴着白纸条写“B209_NO.07”，老陈那孙子给的《卖机叮嘱.txt》也一模一样！"
+  },
+  { "t": 59.0, "type": "audio_cue", "cue": "oo_didi", "gainDb": -11.5 },
+  { "t": 60.4, "type": "cursor_move", "x": 268, "y": 540, "dur": 0.55, "ease": "inOutQuad" },
+  { "t": 61.0, "type": "cursor_click", "double": false },
+  {
+    "t": 61.3,
+    "type": "ime_type",
+    "target": "oo_azhe",
+    "x": 146,
+    "y": 468,
+    "steps": [
+      { "dt": 0.0, "pinyin": "ni da kai cmd", "cands": ["1.你打开cmd", "2.拟打开cmd", "3.泥打开cmd", "4.你大开", "5.你打开"], "active": 1, "committed": "" },
+      { "dt": 1.35, "pinyin": "shu dir Z users", "cands": ["1.输 dir /a Z:\\users", "2.书 dir /a Z:\\users", "3.数 dir /a", "4.输入", "5.输"], "active": 1, "committed": "你打开cmd" },
+      { "dt": 2.95, "pinyin": "kan kan li mian", "cands": ["1.看看里面有几个文件夹！", "2.砍砍里面", "3.刊刊里面", "4.看看", "5.里面"], "active": 1, "committed": "你打开cmd输 dir /a Z:\\users " },
+      { "dt": 4.45, "pinyin": "", "cands": [], "active": 1, "committed": "" }
+    ]
+  },
+  {
+    "t": 65.8,
+    "type": "oo_msg",
+    "winId": "oo_azhe",
+    "role": "self",
+    "sender": "柠檬味汽水",
+    "time": "21:09:34",
+    "text": "你打开cmd输 dir /a Z:\\users 看看里面有几个文件夹！"
+  },
+  { "t": 68.5, "type": "clock_set", "time": "21:10" },
+  {
+    "t": 68.7,
+    "type": "oo_msg",
+    "winId": "oo_azhe",
+    "role": "peer",
+    "sender": "极速漂移07",
+    "time": "21:10:02",
+    "text": "靠，我这破机子真有隐藏 Z 盘？！稍等，我截个桌面图直接传给你对一下 = ="
+  },
+  { "t": 68.7, "type": "audio_cue", "cue": "oo_didi", "gainDb": -11.5 },
+  {
+    "t": 72.2,
+    "type": "oo_msg",
+    "winId": "oo_azhe",
+    "role": "file_card",
+    "sender": "接收完成 (186 KB) · 来自主机 B209_NO.07",
+    "time": "21:10:14",
+    "text": "B209_NO07_Z盘截图.jpg"
+  },
+  { "t": 72.2, "type": "audio_cue", "cue": "oo_file_recv", "gainDb": -9.5 },
+
+  { "t": 73.6, "type": "cursor_move", "x": 698, "y": 438, "dur": 0.6, "ease": "inOutQuad" },
+  { "t": 74.3, "type": "cursor_click", "double": false },
+  { "t": 74.5, "type": "win_minimize", "id": "oo_azhe" },
+  {
+    "t": 74.7,
+    "type": "win_open",
+    "id": "cmd_local",
+    "app": "cmd_prompt",
+    "title": "C:\\WINDOWS\\system32\\cmd.exe - 本机 B209_NO.05",
+    "x": 16,
+    "y": 58,
+    "w": 456,
+    "h": 524
+  },
+  {
+    "t": 74.8,
+    "type": "win_open",
+    "id": "img_azhe_zdrive",
+    "app": "image_viewer",
+    "title": "B209_NO07_Z盘截图.jpg - Windows 图片和传真查看器",
+    "x": 484,
+    "y": 58,
+    "w": 462,
+    "h": 524,
+    "src": "assets/images/ep04_azhe_zdrive_shot.png",
+    "caption": "B209_NO07_Z盘截图.jpg (960×720 · 极速漂移07 传送)",
+    "camMeta": "远程比对：主机 B209_NO.07（阿哲） vs 本机 B209_NO.05（林舒）"
+  },
+  {
+    "t": 75.3,
+    "type": "cmd_exec",
+    "reset": true,
+    "cmd": "hostname & dir /a Z:\\users",
+    "typeDur": 1.6,
+    "outputDelay": 0.18,
+    "output": [
+      { "text": "B209-NO05-PC", "cyan": true },
+      " 驱动器 Z 中的卷是 Z_RESERVE",
+      { "text": " 卷的序列号是 2007-B209", "cyan": true },
+      " ",
+      " Z:\\users 的目录",
+      " ",
+      "2004-11-09  23:29  <DIR>  01_陈浩_2004",
+      "2005-06-14  23:28  <DIR>  02_周砚_2005 [扫雷_高分.sav]",
+      "2006-09-02  23:30  <DIR>  03_刘梅_2006",
+      "2007-05-19  23:30  <DIR>  04_孙磊_2007",
+      { "text": "2007-08-18  23:21  <DIR>  05_林舒", "highlight": true },
+      { "text": "2007-08-19  23:14  <DIR>  07_赵哲  (同批次实时同步)", "highlight": true },
+      { "text": "             6 个目录   4,194,304 可用字节", "dim": true }
+    ]
+  },
+  { "t": 77.2, "type": "audio_cue", "cue": "photo_switch_pulse", "gainDb": -9.5 },
+  { "t": 77.4, "type": "audio_cue", "cue": "sub_bass_drone", "dur": 40.0, "gainDb": -17.5 },
+  { "t": 78.6, "type": "camera", "zoom": 1.56, "cx": 244, "cy": 318, "dur": 1.0, "ease": "inOutQuad" },
+  { "t": 84.5, "type": "camera", "zoom": 1.60, "cx": 716, "cy": 318, "dur": 1.5, "ease": "inOutQuad" },
+  { "t": 91.5, "type": "camera", "zoom": 1.0, "cx": 480, "cy": 360, "dur": 0.9, "ease": "inOutQuad" },
+
+  { "t": 97.6, "type": "clock_set", "time": "21:12" },
+  { "t": 97.8, "type": "win_close", "id": "cmd_local" },
+  { "t": 97.9, "type": "win_close", "id": "img_azhe_zdrive" },
+  { "t": 98.1, "type": "win_focus", "id": "oo_azhe" },
+  {
+    "t": 99.2,
+    "type": "oo_msg",
+    "winId": "oo_azhe",
+    "role": "peer",
+    "sender": "极速漂移07",
+    "time": "21:12:04",
+    "text": "我靠……咱俩隔了半个城，你电脑里怎么也有我真名“赵哲”？！老陈到底克隆了多少台卖出来？！"
+  },
+  { "t": 99.2, "type": "audio_cue", "cue": "oo_didi", "gainDb": -10.5 },
+  {
+    "t": 103.2,
+    "type": "oo_msg",
+    "winId": "oo_azhe",
+    "role": "self",
+    "sender": "柠檬味汽水",
+    "time": "21:12:15",
+    "text": "老陈昨天下午拉黑我以后直接销号撤摊跑路了，这批机器的 Z 盘全连在一起！"
+  },
+
+  { "t": 107.2, "type": "camera", "zoom": 2.05, "cx": 884, "cy": 635, "dur": 0.95, "ease": "inOutQuad" },
+  { "t": 109.2, "type": "mascot_state", "state": "awake_still", "src": "assets/images/mascot_sleep.png", "scale": 1.0, "offsetX": 0, "offsetY": 0 },
+  { "t": 109.2, "type": "audio_cue", "cue": "room_tone_drop", "gainDb": -14.0 },
+  { "t": 111.8, "type": "camera", "zoom": 1.0, "cx": 480, "cy": 360, "dur": 0.85, "ease": "inOutQuad" },
+
+  { "t": 113.5, "type": "clock_set", "time": "21:13" },
+  {
+    "t": 114.0,
+    "type": "oo_msg",
+    "winId": "oo_azhe",
+    "role": "peer",
+    "sender": "极速漂移07",
+    "time": "21:13:02",
+    "text": "妹子别慌，我刚点开回收站，里面也多出三张没拍过的破图 = ="
+  },
+  { "t": 114.0, "type": "audio_cue", "cue": "oo_didi", "gainDb": -11.0 },
+  {
+    "t": 117.5,
+    "type": "oo_msg",
+    "winId": "oo_azhe",
+    "role": "peer",
+    "sender": "极速漂移07",
+    "time": "21:13:14",
+    "text": "老陈第 4 条不是死活不让清空回收站吗？他写的全是反的，我偏不信邪，直接把回收站清空试试！"
+  },
+  { "t": 117.5, "type": "audio_cue", "cue": "oo_didi", "gainDb": -11.0 },
+  {
+    "t": 120.2,
+    "type": "ime_type",
+    "target": "oo_azhe",
+    "x": 146,
+    "y": 468,
+    "steps": [
+      { "dt": 0.0, "pinyin": "bie dong", "cands": ["1.别动！！", "2.别冻", "3.别懂", "4.瘪洞", "5.别"], "active": 1, "committed": "" },
+      { "dt": 1.15, "pinyin": "zhou yan shuo", "cands": ["1.周砚说回收站是隔离箱", "2.周岩说回收站", "3.周燕说", "4.周砚", "5.回收站"], "active": 1, "committed": "别动！！" },
+      { "dt": 2.95, "pinyin": "bu shi rang ni qing kong", "cands": ["1.不是让你清空！！", "2.不是让你晴空", "3.不是让你轻控", "4.不是", "5.清空"], "active": 1, "committed": "别动！！周砚说回收站是隔离箱，" },
+      { "dt": 4.45, "pinyin": "", "cands": [], "active": 1, "committed": "" }
+    ]
+  },
+  {
+    "t": 124.8,
+    "type": "oo_msg",
+    "winId": "oo_azhe",
+    "role": "self",
+    "sender": "柠檬味汽水",
+    "time": "21:13:29",
+    "text": "别动！！周砚说回收站是隔离箱，不是让你清空！！"
+  },
+  { "t": 128.0, "type": "clock_set", "time": "21:14" },
+  {
+    "t": 128.2,
+    "type": "oo_msg",
+    "winId": "oo_azhe",
+    "role": "peer",
+    "sender": "极速漂移07",
+    "time": "21:14:01",
+    "text": "怕啥，这鬼天热得脑仁疼，早清完早睡！我开 OO 视频直播给你看着，出事你帮我截图留证 = ="
+  },
+  { "t": 128.2, "type": "audio_cue", "cue": "oo_didi", "gainDb": -10.5 },
+
+  {
+    "t": 131.6,
+    "type": "oo_msg",
+    "winId": "oo_azhe",
+    "role": "sys_info",
+    "sender": "系统提示",
+    "time": "21:14:16",
+    "text": "极速漂移07 发起了视频通话请求（320×240 · 15 fps）— 已接通"
+  },
+  {
+    "t": 131.6,
+    "type": "oo_video_set",
+    "winId": "oo_azhe",
+    "visible": true,
+    "mode": "connecting",
+    "src": "assets/images/azhe_cam_live.png"
+  },
+  { "t": 131.6, "type": "audio_cue", "cue": "oo_video_ring", "gainDb": -10.0 },
+  {
+    "t": 134.2,
+    "type": "oo_video_set",
+    "winId": "oo_azhe",
+    "visible": true,
+    "mode": "live",
+    "src": "assets/images/azhe_cam_live.png",
+    "clockBase": "21:14:42",
+    "clockStartT": 134.2,
+    "statusText": "视频通话中 · B209_NO.07 · 42 ms"
+  },
+  { "t": 135.8, "type": "camera", "zoom": 1.18, "cx": 478, "cy": 328, "dur": 0.95, "ease": "inOutQuad" },
+  {
+    "t": 139.2,
+    "type": "oo_msg",
+    "winId": "oo_azhe",
+    "role": "peer",
+    "sender": "极速漂移07",
+    "time": "21:14:47",
+    "text": "看见没妹子，我右键点“清空回收站”了，弹出确认框——这就点“是”了啊哈哈！"
+  },
+  { "t": 139.2, "type": "audio_cue", "cue": "oo_didi", "gainDb": -10.5 },
+  { "t": 146.2, "type": "camera", "zoom": 1.06, "cx": 480, "cy": 335, "dur": 0.65, "ease": "inOutQuad" },
+  {
+    "t": 147.0,
+    "type": "ime_type",
+    "target": "oo_azhe",
+    "x": 124,
+    "y": 468,
+    "steps": [
+      { "dt": 0.0, "pinyin": "kuai dian qu xiao", "cands": ["1.快点取消！！", "2.快点去笑", "3.快点取笑", "4.快点", "5.取消"], "active": 1, "committed": "" },
+      { "dt": 1.8, "pinyin": "bie an que ren", "cands": ["1.别按确认！！", "2.别安确认", "3.别暗确认", "4.别按", "5.确认"], "active": 1, "committed": "快点取消！！" },
+      { "dt": 3.5, "pinyin": "", "cands": [], "active": 1, "committed": "" }
+    ]
+  },
+  {
+    "t": 150.6,
+    "type": "oo_msg",
+    "winId": "oo_azhe",
+    "role": "self",
+    "sender": "柠檬味汽水",
+    "time": "21:14:58",
+    "text": "快点取消！！别按确认！！"
+  },
+  { "t": 153.8, "type": "clock_set", "time": "21:15" },
+  {
+    "t": 154.0,
+    "type": "oo_msg",
+    "winId": "oo_azhe",
+    "role": "peer",
+    "sender": "极速漂移07",
+    "time": "21:15:02",
+    "text": "晚啦，已经点了——卧槽这屏幕怎么突然黑了一下？背后怎么有声音……"
+  },
+  { "t": 154.0, "type": "audio_cue", "cue": "oo_didi", "gainDb": -10.0 },
+  { "t": 157.0, "type": "audio_cue", "cue": "sub_bass_drone", "dur": 83.5, "gainDb": -14.5 },
+
+  {
+    "t": 160.2,
+    "type": "oo_video_set",
+    "winId": "oo_azhe",
+    "mode": "glitch",
+    "src": "assets/images/azhe_cam_live.png",
+    "altSrc": "assets/images/azhe_cam_freeze.png",
+    "freezeClock": "21:15:08"
+  },
+  { "t": 160.2, "type": "audio_cue", "cue": "video_glitch_tear", "gainDb": -4.2 },
+  {
+    "t": 161.3,
+    "type": "oo_video_set",
+    "winId": "oo_azhe",
+    "mode": "frozen",
+    "src": "assets/images/azhe_cam_freeze.png",
+    "freezeClock": "21:15:08",
+    "statusText": "视频画面已卡死 (0 fps · 无音频输入)"
+  },
+  { "t": 162.0, "type": "camera", "zoom": 2.92, "cx": 728, "cy": 248, "dur": 1.15, "ease": "inOutQuad" },
+  { "t": 176.2, "type": "camera", "zoom": 1.10, "cx": 486, "cy": 336, "dur": 0.9, "ease": "inOutQuad" },
+
+  {
+    "t": 177.8,
+    "type": "oo_msg",
+    "winId": "oo_azhe",
+    "role": "self",
+    "sender": "柠檬味汽水",
+    "time": "21:15:24",
+    "text": "阿哲？？你怎么了？背后门框那是不是有东西？！"
+  },
+  {
+    "t": 181.6,
+    "type": "oo_msg",
+    "winId": "oo_azhe",
+    "role": "self",
+    "sender": "柠檬味汽水",
+    "time": "21:15:28",
+    "text": "你画面卡住了！别看屏幕，快直接拔电源插头！！"
+  },
+
+  { "t": 185.2, "type": "mascot_state", "state": "stare", "src": "assets/images/mascot_stare.png", "lookMode": "cursor", "scale": 1.06, "offsetX": 0, "offsetY": 0 },
+  { "t": 185.2, "type": "audio_cue", "cue": "mascot_alert", "gainDb": -7.5 },
+  {
+    "t": 185.6,
+    "type": "tray_hw_balloon",
+    "visible": true,
+    "urgent": true,
+    "title": "保留分区 Z:\\users 实时同步",
+    "text": "B209_NO.07（07_赵哲）隔离箱已打破\n槽位写入完成：100%"
+  },
+  { "t": 185.6, "type": "audio_cue", "cue": "xp_balloon_pop", "gainDb": -8.5 },
+  {
+    "t": 186.2,
+    "type": "oo_video_set",
+    "winId": "oo_azhe",
+    "banner": "⚠ 槽位 07_赵哲 写入完成（双手已脱离键盘）"
+  },
+  { "t": 192.4, "type": "tray_hw_balloon", "visible": false },
+
+  {
+    "t": 194.8,
+    "type": "oo_typing_set",
+    "winId": "oo_azhe",
+    "visible": true,
+    "text": "极速漂移07 正在输入"
+  },
+  { "t": 194.8, "type": "audio_cue", "cue": "ghost_appear_sting", "gainDb": -7.2 },
+  { "t": 195.8, "type": "camera", "zoom": 1.18, "cx": 478, "cy": 332, "dur": 1.1, "ease": "inOutQuad" },
+
+  { "t": 209.5, "type": "clock_set", "time": "21:16" },
+  { "t": 209.6, "type": "camera", "zoom": 1.18, "cx": 478, "cy": 332, "dur": 0.75, "ease": "inOutQuad" },
+  { "t": 211.2, "type": "oo_typing_set", "winId": "oo_azhe", "visible": false },
+  {
+    "t": 211.3,
+    "type": "oo_msg",
+    "winId": "oo_azhe",
+    "role": "peer",
+    "sender": "极速漂移07",
+    "time": "21:16:04",
+    "text": "妹子，别喊了 = =",
+    "creepy": true
+  },
+  { "t": 211.3, "type": "audio_cue", "cue": "oo_didi_creepy", "gainDb": -6.0 },
+  {
+    "t": 213.8,
+    "type": "oo_typing_set",
+    "winId": "oo_azhe",
+    "visible": true,
+    "text": "极速漂移07 正在输入"
+  },
+  { "t": 216.6, "type": "oo_typing_set", "winId": "oo_azhe", "visible": false },
+  {
+    "t": 216.7,
+    "type": "oo_msg",
+    "winId": "oo_azhe",
+    "role": "peer",
+    "sender": "极速漂移07",
+    "time": "21:16:08",
+    "text": "其实里面挺凉快的，你也进来吧",
+    "creepy": true
+  },
+  { "t": 216.7, "type": "audio_cue", "cue": "oo_didi_creepy", "gainDb": -5.0 },
+
+  { "t": 219.0, "type": "camera", "zoom": 1.0, "cx": 480, "cy": 360, "dur": 0.55, "ease": "inOutQuad" },
+  { "t": 219.8, "type": "cursor_hijack", "tryX": 852, "tryY": 64, "snapX": 725, "snapY": 244, "tryDur": 0.45, "snapDur": 0.16 },
+  { "t": 222.2, "type": "cursor_hijack", "tryX": 44, "tryY": 704, "snapX": 725, "snapY": 244, "tryDur": 0.45, "snapDur": 0.16 },
+
+  {
+    "t": 224.6,
+    "type": "mascot_state",
+    "state": "stare",
+    "src": "assets/images/mascot_stare.png",
+    "lookMode": "viewer",
+    "scale": 1.36,
+    "offsetX": 0,
+    "offsetY": 0,
+    "glitch": 0.35,
+    "dur": 0.65,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 224.8,
+    "type": "mascot_bubble",
+    "visible": true,
+    "urgent": true,
+    "giant": false,
+    "text": "第七台已经进来了。"
+  },
+  { "t": 224.8, "type": "audio_cue", "cue": "mascot_alert", "gainDb": -5.0 },
+
+  {
+    "t": 226.4,
+    "type": "error_popup",
+    "id": "err_07_done",
+    "x": 16,
+    "y": 18,
+    "title": "Z:\\users\\07_赵哲",
+    "text": "B209_NO.07 回收站隔离失效，用户归档完成（100%）"
+  },
+  { "t": 226.4, "type": "audio_cue", "cue": "xp_critical_stop", "gainDb": -6.0 },
+  {
+    "t": 228.1,
+    "type": "error_popup",
+    "id": "err_05_last",
+    "x": 24,
+    "y": 148,
+    "title": "B209 同批次集群",
+    "text": "当前在线未归档槽位仅剩 1 个：05_林舒"
+  },
+  { "t": 228.1, "type": "audio_cue", "cue": "xp_critical_stop", "gainDb": -5.2 },
+  {
+    "t": 229.8,
+    "type": "error_popup",
+    "id": "err_02_minesweeper",
+    "x": 20,
+    "y": 492,
+    "title": "隐藏目录校验异常",
+    "text": "检测到 02_周砚 遗留加密归档（扫雷高分记录）尚未清除"
+  },
+  { "t": 229.8, "type": "audio_cue", "cue": "xp_critical_stop", "gainDb": -4.4 },
+
+  {
+    "t": 230.2,
+    "type": "mascot_state",
+    "state": "stare",
+    "src": "assets/images/mascot_stare.png",
+    "lookMode": "viewer",
+    "scale": 1.50,
+    "offsetX": 0,
+    "offsetY": 0,
+    "glitch": 0.65,
+    "dur": 0.55,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 230.4,
+    "type": "mascot_bubble",
+    "visible": true,
+    "urgent": true,
+    "giant": true,
+    "text": "林舒，今年八月多热呀，\n其实里面挺凉快的，你也进来吧 = ="
+  },
+  { "t": 230.4, "type": "audio_cue", "cue": "mascot_alert", "gainDb": -4.0 },
+
+  { "t": 235.6, "type": "audio_cue", "cue": "bsod_ear_ring", "gainDb": -2.0 },
+  { "t": 236.2, "type": "camera", "zoom": 2.92, "cx": 728, "cy": 248, "dur": 4.6, "ease": "inOutQuad" },
+  { "t": 241.0, "type": "blackout", "visible": true },
+  { "t": 245.0, "type": "end" }
+]

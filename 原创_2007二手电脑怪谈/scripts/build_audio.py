@@ -361,6 +361,142 @@ def make_photo_switch_pulse(rng):
     return buf
 
 
+def make_telecom_dead_tone():
+    # Authentic 2007 China Mobile / Telecom SIT vacant-number 3-tone alert (950 -> 1400 -> 1800 Hz)
+    dur = 1.05
+    n = int(SAMPLE_RATE * dur)
+    buf = array.array("f", [0.0] * n)
+    tones = ((0.00, 0.28, 950.0), (0.31, 0.28, 1400.0), (0.62, 0.36, 1800.0))
+    for st, td, freq in tones:
+        s0 = int(st * SAMPLE_RATE)
+        slen = int(td * SAMPLE_RATE)
+        for k in range(slen):
+            if s0 + k >= n:
+                break
+            t = k / SAMPLE_RATE
+            env = min(1.0, t / 0.008) * min(1.0, max(0.0, (td - t) / 0.015))
+            sig = 0.74 * math.sin(TWO_PI * freq * t) + 0.16 * math.sin(TWO_PI * freq * 2.0 * t)
+            buf[s0 + k] += sig * env * 0.42
+    return buf
+
+
+def make_oo_file_recv():
+    dur = 0.40
+    n = int(SAMPLE_RATE * dur)
+    buf = array.array("f", [0.0] * n)
+    for st, freq in ((0.0, 1046.5), (0.12, 1567.98)):
+        s0 = int(st * SAMPLE_RATE)
+        slen = int(0.24 * SAMPLE_RATE)
+        for k in range(slen):
+            if s0 + k >= n:
+                break
+            t = k / SAMPLE_RATE
+            env = min(1.0, t / 0.004) * math.exp(-t * 14.0)
+            sig = 0.65 * math.sin(TWO_PI * freq * t) + 0.25 * math.sin(TWO_PI * freq * 2.0 * t)
+            buf[s0 + k] += sig * env * 0.46
+    return buf
+
+
+def make_oo_video_ring():
+    # Bubbly classic 2007 IM video-call invitation chime (two ascending arpeggios)
+    dur = 1.65
+    n = int(SAMPLE_RATE * dur)
+    buf = array.array("f", [0.0] * n)
+    notes = (
+        (0.00, 659.25), (0.11, 783.99), (0.22, 987.77), (0.33, 1318.51),
+        (0.82, 659.25), (0.93, 783.99), (1.04, 987.77), (1.15, 1318.51),
+    )
+    for st, freq in notes:
+        s0 = int(st * SAMPLE_RATE)
+        slen = int(0.24 * SAMPLE_RATE)
+        for k in range(slen):
+            if s0 + k >= n:
+                break
+            t = k / SAMPLE_RATE
+            env = min(1.0, t / 0.005) * math.exp(-t * 13.5)
+            sig = 0.68 * math.sin(TWO_PI * freq * t) + 0.24 * math.sin(TWO_PI * freq * 2.0 * t)
+            buf[s0 + k] += sig * env * 0.42
+    return buf
+
+
+def make_video_glitch_tear(rng):
+    # Harsh 2007 UDP codec stutter + digital buffer freeze tear + vacuum sub drop
+    dur = 1.25
+    n = int(SAMPLE_RATE * dur)
+    buf = array.array("f", [0.0] * n)
+    lp = 0.0
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        w = rng.uniform(-1.0, 1.0)
+        lp = lp * 0.52 + w * 0.48
+        hp = w - lp
+        if t < 0.72:
+            # Stuttering 22Hz codec buffer repeat + harsh square buzz
+            gate = 1.0 if int(t * 22.0) % 2 == 0 else 0.28
+            sq = 1.0 if math.sin(TWO_PI * 186.0 * t) >= 0 else -1.0
+            whine = math.sin(TWO_PI * (2480.0 + 700.0 * math.sin(TWO_PI * 14.0 * t)) * t)
+            sig = (sq * 0.28 + whine * 0.22 + hp * 0.42) * gate
+            env = min(1.0, t / 0.01)
+            buf[i] = sig * env * 0.76
+        else:
+            # Vacuum sub-bass drop right as frame locks at 0 fps
+            td = t - 0.72
+            f_drop = 92.0 - 48.0 * min(1.0, td / 0.45)
+            sub = math.sin(TWO_PI * f_drop * td) * math.exp(-td * 4.2) * 0.70
+            hiss = hp * math.exp(-td * 12.0) * 0.14
+            buf[i] = (sub + hiss) * 0.78
+    return buf
+
+
+def make_oo_didi_creepy():
+    # Subtly detuned, hollow-echoing OO chime when frozen account types back
+    dur = 0.62
+    n = int(SAMPLE_RATE * dur)
+    buf = array.array("f", [0.0] * n)
+    for idx_p, start in enumerate((0.0, 0.105, 0.21)):
+        s0 = int(start * SAMPLE_RATE)
+        plen = int(0.11 * SAMPLE_RATE)
+        base_f = 1235.0 + idx_p * 52.0
+        for k in range(plen):
+            if s0 + k >= n:
+                break
+            t = k / SAMPLE_RATE
+            env = min(1.0, t / 0.005) * math.exp(-t * 28.0)
+            sig = (
+                0.62 * math.sin(TWO_PI * base_f * t)
+                + 0.28 * math.sin(TWO_PI * (base_f * 1.018) * t)
+                + 0.14 * math.sin(TWO_PI * (base_f * 0.5) * t)
+            )
+            val = sig * env * 0.46
+            buf[s0 + k] += val
+            echo_idx = s0 + k + int(0.16 * SAMPLE_RATE)
+            if echo_idx < n:
+                buf[echo_idx] += val * 0.34
+    return buf
+
+
+def add_cold_open_video_freeze(left, right, dur_sec, gain_amp, rng):
+    end_sample = min(len(left), int(round(min(3.98, dur_sec) * SAMPLE_RATE)))
+    tear_k = make_video_glitch_tear(rng)
+    didi_k = make_oo_didi_creepy()
+    mix_mono(left, right, tear_k, 0.05, gain=gain_amp * 0.76, pan=0.05, hard_cut_sample=end_sample)
+    mix_mono(left, right, didi_k, 1.85, gain=gain_amp * 0.85, pan=-0.12, hard_cut_sample=end_sample)
+    for i in range(end_sample):
+        t = i / SAMPLE_RATE
+        atk = min(1.0, t / 0.02)
+        rise = 0.55 + 0.45 * (t / max(0.01, dur_sec))
+        hum = (
+            0.44 * math.sin(TWO_PI * 54.0 * t)
+            + 0.28 * math.sin(TWO_PI * 108.0 * t)
+            + 0.16 * math.sin(TWO_PI * 162.0 * t)
+        )
+        whine_l = 0.24 * math.sin(TWO_PI * (3320.0 + 360.0 * t) * t)
+        whine_r = 0.24 * math.sin(TWO_PI * (3334.0 + 360.0 * t) * t)
+        static = rng.uniform(-1.0, 1.0) * 0.08
+        left[i] += (hum + whine_l + static) * atk * rise * gain_amp
+        right[i] += (hum + whine_r - static) * atk * rise * gain_amp
+
+
 def add_cold_open_cam_buzz(left, right, dur_sec, gain_amp, rng):
     end_sample = min(len(left), int(round(min(3.98, dur_sec) * SAMPLE_RATE)))
     usb_k = make_usb_connect()
@@ -662,6 +798,11 @@ def main():
     usb_connect_k = make_usb_connect()
     cam_shutter_k = make_cam_shutter(rng)
     photo_pulse_k = make_photo_switch_pulse(rng)
+    telecom_dead_k = make_telecom_dead_tone()
+    oo_file_recv_k = make_oo_file_recv()
+    oo_video_ring_k = make_oo_video_ring()
+    video_glitch_k = make_video_glitch_tear(rng)
+    oo_didi_creepy_k = make_oo_didi_creepy()
 
     drop_sec = 85.2
     for ev in events:
@@ -848,6 +989,18 @@ def main():
                 add_cold_open_cursor_buzz(left, right, float(ev.get("dur", 3.98)), gain_amp, rng)
             elif cue == "cold_open_cam_buzz":
                 add_cold_open_cam_buzz(left, right, float(ev.get("dur", 3.98)), gain_amp, rng)
+            elif cue == "cold_open_video_freeze":
+                add_cold_open_video_freeze(left, right, float(ev.get("dur", 3.98)), gain_amp, rng)
+            elif cue == "telecom_dead_tone":
+                mix_mono(left, right, telecom_dead_k, t, gain=gain_amp, pan=0.0, hard_cut_sample=hard_cut_sample)
+            elif cue == "oo_file_recv":
+                mix_mono(left, right, oo_file_recv_k, t, gain=gain_amp, pan=0.12, hard_cut_sample=hard_cut_sample)
+            elif cue == "oo_video_ring":
+                mix_mono(left, right, oo_video_ring_k, t, gain=gain_amp, pan=0.18, hard_cut_sample=hard_cut_sample)
+            elif cue == "video_glitch_tear":
+                mix_mono(left, right, video_glitch_k, t, gain=gain_amp, pan=0.10, hard_cut_sample=hard_cut_sample)
+            elif cue == "oo_didi_creepy":
+                mix_mono(left, right, oo_didi_creepy_k, t, gain=gain_amp, pan=-0.10, hard_cut_sample=hard_cut_sample)
             elif cue == "usb_connect":
                 mix_mono(left, right, usb_connect_k, t, gain=gain_amp, pan=0.18, hard_cut_sample=hard_cut_sample)
             elif cue == "cam_shutter":

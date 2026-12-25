@@ -237,6 +237,7 @@ body.render-mode #preview-bar {
 
 .xp-body {
   flex: 1;
+  min-height: 0;
   position: relative;
   overflow: hidden;
   background: #FFFFFF;
@@ -326,6 +327,7 @@ body.render-mode #preview-bar {
 /* OO2008 Chat Window */
 .oo-root {
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   background: #E9F3FD;
@@ -333,6 +335,7 @@ body.render-mode #preview-bar {
 
 .oo-banner {
   height: 48px;
+  flex-shrink: 0;
   background: linear-gradient(90deg, #4B9BF5 0%, #83BFFA 65%, #CBE5FF 100%);
   border-bottom: 1px solid #75A8DF;
   display: flex;
@@ -368,12 +371,15 @@ body.render-mode #preview-bar {
 
 .oo-main {
   flex: 1;
+  min-height: 0;
   display: flex;
   overflow: hidden;
 }
 
 .oo-chat-col {
   flex: 1;
+  min-width: 0;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   padding: 6px;
@@ -382,6 +388,7 @@ body.render-mode #preview-bar {
 
 .oo-history {
   flex: 1;
+  min-height: 0;
   background: #FFFFFF;
   border: 1px solid #8CB5E2;
   padding: 8px 10px;
@@ -417,6 +424,7 @@ body.render-mode #preview-bar {
 
 .oo-toolbar {
   height: 22px;
+  flex-shrink: 0;
   background: #DCEBFC;
   border: 1px solid #A8C8EC;
   display: flex;
@@ -429,6 +437,7 @@ body.render-mode #preview-bar {
 
 .oo-input-box {
   height: 78px;
+  flex-shrink: 0;
   background: #FFFFFF;
   border: 1px solid #8CB5E2;
   padding: 6px 8px;
@@ -438,6 +447,7 @@ body.render-mode #preview-bar {
 
 .oo-footer {
   height: 26px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2651,4 +2661,862 @@ body.render-mode #preview-bar {
 .dm-footer-banner.danger {
   background: #FCE4E4;
   color: #9E1010;
+}
+
+/* ===== Episode 04: Connected Net Badge, 2007 Tieba / Telecom Lookup & OO2008 Video Call ===== */
+.net-ok-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #1B8A3D;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.cmd-line.cmd-cyan {
+  color: #79E6FF;
+  font-weight: 700;
+}
+
+/* 2007 Local PC Market Tieba */
+.tb-viewport {
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+}
+
+.tb-topbar {
+  height: 36px;
+  min-height: 36px;
+  background: linear-gradient(180deg, #E8F2FF 0%, #D2E5FC 100%);
+  border-bottom: 2px solid #3B78C8;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tb-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.tb-logo {
+  font-size: 15px;
+  font-weight: 800;
+  color: #0E4DA4;
+}
+
+.tb-bar-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: #1A1A1A;
+  padding: 1px 6px;
+  background: #FFFFFF;
+  border: 1px solid #96B8E6;
+  border-radius: 2px;
+}
+
+.tb-stats {
+  font-size: 11px;
+  color: #365070;
+}
+
+.tb-search-strip {
+  padding: 6px 10px;
+  background: #F4F8FE;
+  border-bottom: 1px solid #CBDDF4;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+}
+
+.tb-search-input {
+  flex: 1;
+  height: 22px;
+  background: #FFFFFF;
+  border: 1px solid #7F9DB9;
+  padding: 0 7px;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  color: #111111;
+}
+
+.tb-sbtn {
+  padding: 2px 8px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #E0EBF8 100%);
+  border: 1px solid #7FA4D2;
+  color: #163E7A;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tb-sbtn.secondary {
+  background: linear-gradient(180deg, #FFFDF0 0%, #FDE8B2 100%);
+  border-color: #C79734;
+  color: #6E4700;
+}
+
+.tb-sbtn.primary {
+  background: linear-gradient(180deg, #438AE6 0%, #2466C4 100%);
+  border-color: #1B4F9C;
+  color: #FFFFFF;
+}
+
+.tb-table {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 10px;
+  overflow: hidden;
+}
+
+.tb-table-hdr {
+  display: grid;
+  grid-template-columns: 44px 1fr 104px 86px;
+  gap: 6px;
+  padding: 4px 6px;
+  background: #E8F0FA;
+  border-top: 1px solid #A8C3E6;
+  border-bottom: 1px solid #A8C3E6;
+  font-size: 11px;
+  font-weight: 700;
+  color: #20467A;
+}
+
+.tb-row {
+  display: grid;
+  grid-template-columns: 44px 1fr 104px 86px;
+  gap: 6px;
+  padding: 7px 6px;
+  border-bottom: 1px dashed #D7E1EE;
+  font-size: 12px;
+  color: #1B1B1B;
+  align-items: center;
+}
+
+.tb-row.danger-row {
+  background: #FFF4F4;
+}
+
+.tb-row.hi-row {
+  background: #FFF3C4;
+  border: 1px solid #D99B00;
+}
+
+.tb-col-rep {
+  font-family: "Tahoma", sans-serif;
+  font-size: 11px;
+  color: #6B7280;
+  text-align: center;
+  background: #F1F5FB;
+  border: 1px solid #D6E1F0;
+  border-radius: 2px;
+  padding: 1px 0;
+}
+
+.tb-col-title {
+  color: #0D47A1;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tb-row.danger-row .tb-col-title {
+  color: #B71C1C;
+}
+
+.tb-tag {
+  display: inline-block;
+  padding: 0 4px;
+  margin-right: 4px;
+  background: #E3EEFC;
+  border: 1px solid #8CB3E6;
+  color: #144B96;
+  font-size: 10.5px;
+  border-radius: 2px;
+}
+
+.tb-tag.danger {
+  background: #C62828;
+  border-color: #8E0000;
+  color: #FFFFFF;
+}
+
+.tb-col-author {
+  font-size: 11px;
+  color: #445566;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tb-col-time {
+  font-size: 10.5px;
+  color: #707D8C;
+  text-align: right;
+  font-family: "Tahoma", sans-serif;
+}
+
+.tb-composer {
+  padding: 8px 10px;
+  background: #EEF4FC;
+  border-top: 2px solid #7CA4D9;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tb-comp-hdr {
+  font-size: 11px;
+  color: #1D4478;
+}
+
+.tb-comp-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+}
+
+.tb-comp-input {
+  flex: 1;
+  height: 24px;
+  background: #FFFFFF;
+  border: 1px solid #5D89C2;
+  padding: 0 7px;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  color: #111111;
+}
+
+.tb-submit-btn {
+  padding: 3px 10px;
+  background: linear-gradient(180deg, #3C84E3 0%, #1C5DBB 100%);
+  border: 1px solid #15458F;
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+/* Tieba Thread View */
+.tb-thread-hdr {
+  padding: 8px 12px;
+  background: #F4F8FE;
+  border-bottom: 1px solid #B7CEE8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tb-thread-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0E376E;
+}
+
+.tb-thread-cnt {
+  font-size: 11px;
+  color: #4A6382;
+  white-space: nowrap;
+}
+
+.tb-thread-body {
+  flex: 1;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+  background: #FAFCFF;
+}
+
+.tb-post {
+  display: flex;
+  border: 1px solid #B9CFE8;
+  background: #FFFFFF;
+}
+
+.tb-post.new-reply {
+  border: 1.5px solid #D97706;
+  background: #FFFDF0;
+}
+
+.tb-post.reply-flash {
+  background: #FFE58F;
+}
+
+.tb-post-author {
+  width: 112px;
+  min-width: 112px;
+  background: #EFF5FC;
+  border-right: 1px solid #CFE0F4;
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.tb-author-ico {
+  width: 38px;
+  height: 38px;
+  background: #FFFFFF;
+  border: 1px solid #9EBCE0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.tb-author-name {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0C4796;
+  word-break: break-all;
+}
+
+.tb-author-tag {
+  font-size: 10px;
+  padding: 1px 5px;
+  background: #DCE9FA;
+  color: #204A80;
+  border-radius: 2px;
+}
+
+.tb-post-main {
+  flex: 1;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tb-post-body {
+  font-size: 13px;
+  line-height: 1.62;
+  color: #161616;
+}
+
+.tb-post-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: #6B7888;
+  border-top: 1px dotted #D5DFEC;
+  padding-top: 4px;
+}
+
+/* 2007 Telecom Phone Status Query Page */
+.tel-topbar {
+  height: 40px;
+  background: linear-gradient(90deg, #0066B3 0%, #0085D0 75%, #2AA8E8 100%);
+  color: #FFFFFF;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tel-logo {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.tel-sub {
+  font-size: 11px;
+  color: #E0F3FF;
+}
+
+.tel-wrap {
+  flex: 1;
+  padding: 16px 20px;
+  background: #F2F7FB;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tel-box {
+  background: #FFFFFF;
+  border: 1px solid #9EC4E2;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tel-box-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #004E8A;
+  border-bottom: 1px solid #D3E4F2;
+  padding-bottom: 6px;
+}
+
+.tel-form-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.tel-input {
+  width: 210px;
+  height: 26px;
+  background: #FFFFFF;
+  border: 1px solid #5B92C4;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  font-family: "Tahoma", monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.tel-btn {
+  padding: 4px 14px;
+  background: linear-gradient(180deg, #1E88E5 0%, #0D5AA6 100%);
+  border: 1px solid #09427B;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tel-res-card {
+  padding: 12px 14px;
+  background: #F6FAFE;
+  border: 1px solid #BDD6EB;
+  font-size: 12px;
+  color: #364B61;
+}
+
+.tel-res-card.danger {
+  background: #FFF3F3;
+  border: 1.5px solid #C62828;
+}
+
+.tel-res-hdr {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #B71C1C;
+  margin-bottom: 8px;
+}
+
+.tel-res-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px 14px;
+  font-size: 12.5px;
+  color: #1A1A1A;
+  margin-bottom: 8px;
+}
+
+.tel-num-hi {
+  font-family: "Tahoma", monospace;
+  font-weight: 800;
+  color: #0E376E;
+}
+
+.tel-status-dead {
+  color: #C62828;
+  font-weight: 800;
+  background: #FFE0E0;
+  padding: 0 4px;
+}
+
+.tel-res-note {
+  font-size: 11.5px;
+  color: #6B2323;
+  border-top: 1px dashed #E6A8A8;
+  padding-top: 6px;
+}
+
+.tel-back-tip {
+  font-size: 11.5px;
+  color: #4D627A;
+}
+
+/* OO2008 Ep 04 Extensions: Auto-Bottom History, File Card, Typing Bar & Live/Frozen Video Call Pane */
+.oo-history-bottom {
+  justify-content: flex-end;
+  gap: 0;
+}
+
+.oo-history-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.oo-history-inner > * {
+  flex-shrink: 0;
+}
+
+.oo-msg-item.sys_info {
+  background: #EAF4FF;
+  border: 1px solid #A8CEF2;
+  border-radius: 2px;
+  padding: 4px 8px;
+  font-size: 11.5px;
+  color: #0F4B8A;
+  font-weight: 700;
+}
+
+.oo-msg-item.creepy-msg {
+  background: #FFF2F2;
+  border-left: 3px solid #B71C1C;
+  padding: 4px 6px;
+}
+
+.oo-msg-item.creepy-msg .oo-msg-txt {
+  color: #6B0000;
+  font-weight: 800;
+  font-size: 13.5px;
+}
+
+.oo-file-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 9px;
+  background: #EEF9F0;
+  border: 1px solid #4CA864;
+  border-radius: 3px;
+}
+
+.oo-file-ico {
+  font-size: 20px;
+}
+
+.oo-file-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.oo-file-name {
+  font-size: 12px;
+  font-weight: 800;
+  color: #145A28;
+}
+
+.oo-file-sub {
+  font-size: 10.5px;
+  color: #366B45;
+}
+
+.oo-file-open {
+  padding: 2px 8px;
+  background: #228B3E;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 2px;
+}
+
+.oo-typing-bar {
+  height: 22px;
+  flex-shrink: 0;
+  background: #FFF9DC;
+  border: 1px solid #DFC260;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #7A4B00;
+}
+
+.oo-typing-ico {
+  color: #B45309;
+}
+
+.oo-video-col {
+  width: 274px;
+  min-width: 274px;
+  min-height: 0;
+  padding: 6px 6px 6px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.oo-vid-card {
+  flex-shrink: 0;
+  background: #DCEBFC;
+  border: 1px solid #80AEE2;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.oo-vid-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0D3566;
+}
+
+.oo-vu-meter {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 13px;
+}
+
+.oo-vu-bar {
+  width: 3px;
+  background: #1FA84B;
+  border-radius: 1px;
+}
+
+.oo-vu-meter.flat .oo-vu-bar {
+  background: #9E3030;
+}
+
+.oo-vid-screen {
+  position: relative;
+  width: 256px;
+  height: 192px;
+  background: #06090D;
+  border: 1px solid #2A3F5C;
+  overflow: hidden;
+}
+
+.oo-vid-screen.frozen,
+.oo-vid-screen.glitch {
+  border-color: #C92020;
+  box-shadow: inset 0 0 0 1px rgba(220, 32, 32, 0.7);
+}
+
+.oo-vid-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.oo-vid-img.glitch-img {
+  filter: contrast(1.25) saturate(1.35) hue-rotate(-14deg);
+}
+
+.oo-vid-img.frozen-img {
+  filter: contrast(1.12) saturate(0.76);
+}
+
+.oo-vid-scan {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02) 0px,
+    rgba(255, 255, 255, 0.02) 1px,
+    rgba(0, 0, 0, 0.09) 2px,
+    rgba(0, 0, 0, 0.09) 3px
+  );
+  pointer-events: none;
+}
+
+.oo-vid-tear-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+.oo-vid-tear-band.b1 {
+  top: 24%;
+  height: 12px;
+  background: rgba(34, 255, 136, 0.42);
+  mix-blend-mode: screen;
+}
+
+.oo-vid-tear-band.b2 {
+  top: 56%;
+  height: 16px;
+  background: rgba(255, 42, 168, 0.36);
+  mix-blend-mode: screen;
+}
+
+.oo-vid-tear-band.b3 {
+  top: 79%;
+  height: 8px;
+  background: rgba(180, 255, 255, 0.45);
+}
+
+.oo-vid-tear-static {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+.oo-vid-tear-static.t1 {
+  top: 63%;
+  height: 5px;
+  background: linear-gradient(90deg, rgba(20, 255, 130, 0.48), rgba(255, 0, 120, 0.35), transparent 72%);
+}
+
+.oo-vid-tear-static.t2 {
+  top: 69%;
+  height: 3px;
+  background: rgba(160, 255, 210, 0.38);
+}
+
+.oo-vid-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 2px 6px;
+  font-family: "Courier New", monospace;
+  font-size: 10.5px;
+  font-weight: 800;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.oo-vid-badge.live {
+  background: rgba(8, 22, 14, 0.78);
+  border: 1px solid #2BD968;
+  color: #6CFF9E;
+}
+
+.oo-vid-badge.frozen {
+  background: rgba(45, 5, 5, 0.88);
+  border: 1px solid #FF3B30;
+  color: #FF8E8E;
+}
+
+.oo-live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2BFF70;
+}
+
+.oo-live-dot.dim {
+  opacity: 0.35;
+}
+
+.oo-vid-osd {
+  position: absolute;
+  left: 6px;
+  bottom: 5px;
+  padding: 1px 5px;
+  background: rgba(0, 0, 0, 0.68);
+  color: #DDF7E4;
+  font-family: "Courier New", monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.oo-vid-osd.frozen-osd {
+  color: #FF9C9C;
+  border: 1px solid rgba(255, 65, 65, 0.65);
+}
+
+.oo-vid-connecting {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #A8C8F0;
+  font-size: 12px;
+}
+
+.oo-vid-conn-ico {
+  font-size: 28px;
+}
+
+.oo-vid-conn-sub {
+  font-size: 10.5px;
+  color: #6B8EB8;
+}
+
+.oo-vid-status {
+  font-size: 10.5px;
+  color: #1D4A7C;
+  padding: 2px 4px;
+  background: #EEF6FF;
+  border: 1px solid #B5D2F2;
+}
+
+.oo-vid-status.danger {
+  background: #FFE7E7;
+  border-color: #D64545;
+  color: #9C0E0E;
+  font-weight: 700;
+}
+
+.oo-vid-alert {
+  padding: 4px 6px;
+  background: #B71C1C;
+  color: #FFF2C2;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.oo-vid-local {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #1A2430;
+  border: 1px solid #5D7B9D;
+  padding: 6px 9px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  color: #C4D6EA;
+}
+
+.oo-vid-local-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #8FC2FF;
+}
+
+.oo-vid-local-body {
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: #9EB2C8;
+}
+
+.oo-vid-actions {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.oo-vid-actions .oo-btn {
+  flex: 1;
+  text-align: center;
 }

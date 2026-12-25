@@ -1,5 +1,35 @@
 # 开发记录
 
+## [2026-12-25 21:56] 交付原创《2007 · 650 块二手电脑与桌面“小满”》第 04 集全流程工程与成片
+
+- **需求/问题描述**：
+  > 延续《2007 · 650 块二手电脑与桌面“小满”》系列大纲与前三集生产工程，本地自主完成第 04 集《B209 摊位卖出的第七台机》的剧本编写、摄像头直播/冻结帧与远程截屏素材制作、XP 桌面模拟器向后兼容扩展、时间轴编排、高动态音轨合成、MP4 管道渲染与全量验收。
+
+- **实际实现的功能与改动**：
+  - **剧本与时间轴**：编写 `千禧年/261210/plan/ep04_script.md` 六幕分镜剧本与 `原创_2007二手电脑怪谈/story/ep04_timeline.json`（顶层 JSON 数组，185 条事件，覆盖 `0.0s–245.0s` / `7350` 帧全部六幕，承接第 03 集 `周砚_自检备注.txt` 与 `B209_NO.07` 线索，并埋入第 05 集 `02_周砚` 扫雷高分记录加密归档伏笔）；扩展 `scripts/validate_timeline.py` 同时校验第 01–04 集结构、单调性、核心剧情里程碑与 PNG 资源完整性。
+  - **第 04 集视觉素材**：调用内置 `image-generator` 生成阿哲 2007 夏夜 30 万像素 USB 摄像头直播底图与同场景同人物惊恐回望门框黑影冻结底图，编写 `scripts/generate_ep04_assets.mjs` 完成 320×240 CMOS 暗光降采样、CRT 偏冷色温调校与冻结帧水平宏块撕裂后处理，并程序化渲染阿哲主机 `B209_NO.07` 的真实 Windows XP 桌面与 `Z:\users` 截屏，输出 `azhe_cam_live.png`、`azhe_cam_freeze.png` 与 `ep04_azhe_zdrive_shot.png`。
+  - **XP 桌面模拟器扩展**：向后兼容扩展 `studio/index.html`、`xp.css`、`apps.js`、`engine.js`，新增 `ep04` 桌面布局、托盘已连接绿色状态横幅、IE6 2007 本地电脑城 `赛博数码城吧`（吧内搜索、撤摊避雷、发帖框与实时楼层回复）与北方移动 `本地号码状态查验台`（老陈手机号 `139-0471-2098` 停机销户实证）、OO2008 实时/撕裂/冻结视频通话窗格（15fps 帧动感、实时时间码、电平表与 `21:15:08 [已冻结]`）、`✎ 极速漂移07 正在输入...` 状态条、文件传输完成卡片及 OO 聊天区弹性布局底部锚定修复。
+  - **离线高动态声景与管道渲染**：扩展纯 Python 标准库脚本 `scripts/build_audio.py`（新增冷开场视频冻结撕裂、2007 空号三音提示、OO 文件接收提示、OO 视频振铃、UDP 信号撕裂卡死爆音与失谐回声 OO 滴滴），合成 `assets/audio/ep04_audio.wav`；扩展 `scripts/smoke_test_studio.mjs` 支持 `--episode ep04`，运行 `scripts/render_video.mjs --episode ep04` 导出 `output/ep04_final.mp4`（`28.11 MB`）与 4×3 验收拼图 `output/ep04_qa_sheet.jpg`。
+  - **测试/验证**：
+    - `python3 原创_2007二手电脑怪谈/scripts/validate_timeline.py`（Ep 01–03 回归及 Ep 04）：退出码均为 `0`（192 / 195 / 198 / 185 条事件，全部引用 PNG 合法）。
+    - `node 原创_2007二手电脑怪谈/scripts/smoke_test_studio.mjs`（`ep01`、`ep02`、`ep03`、`ep04`）：退出码均为 `0`（各 9 帧、0 `console.error`、0 未捕获异常、0 破图）；首轮只读视觉核验定位 OO 弹性布局溢出、7 处镜头特写裁切与终局弹窗遮挡，全部修复后二次复检 12/12 全部 PASS。
+    - `assets/audio/ep04_audio.wav`：`ffprobe` 验证 `pcm_s16le`、`44100 Hz`、双声道、`245.000s`；`volumedetect` 验证全片 `mean_volume = -24.8 dB`、`max_volume = -1.2 dB`、结尾 4 秒 `-91.0 dB`。
+    - `output/ep04_final.mp4`：`ffprobe` 验证 `h264`、`yuv420p`、`960×720`（4:3）、`30 fps` + `aac`、`44100 Hz`、双声道、音画时长均为 `245.000s`（时长差 `0.000s`）；`volumedetect` 验证全片 `mean_volume = -24.8 dB`、`max_volume = -1.1 dB`、尾段 `241.0s+` 平均 `-76.0 dB`（`241.1s+` 纯静默 `-91.0 dB`）；`output/ep04_qa_sheet.jpg` 12 帧最终成片只读复核 12/12 全部 PASS。
+
+- **涉及文件**：
+  - `千禧年/261210/plan/ep04_script.md`、`千禧年/261210/plan/progress.md`
+  - `docs/CHANGELOG.md`
+  - `原创_2007二手电脑怪谈/story/ep04_timeline.json`
+  - `原创_2007二手电脑怪谈/assets/images/azhe_cam_live.png`、`azhe_cam_freeze.png`、`ep04_azhe_zdrive_shot.png`
+  - `原创_2007二手电脑怪谈/assets/audio/ep04_audio.wav`
+  - `原创_2007二手电脑怪谈/studio/index.html`、`xp.css`、`apps.js`、`engine.js`
+  - `原创_2007二手电脑怪谈/scripts/generate_ep04_assets.mjs`、`validate_timeline.py`、`smoke_test_studio.mjs`、`build_audio.py`
+  - `原创_2007二手电脑怪谈/output/ep04_final.mp4`、`output/ep04_qa_sheet.jpg`
+
+- **Git 提交**：待提交
+
+---
+
 ## [2026-12-25 21:28] 交付原创《2007 · 650 块二手电脑与桌面“小满”》第 03 集全流程工程与成片
 
 - **需求/问题描述**：

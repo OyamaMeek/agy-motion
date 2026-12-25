@@ -43,6 +43,9 @@ ALLOWED_TYPES = {
     "oo_msg",
     "ie_address_type",
     "ie_navigate",
+    "tieba_set",
+    "oo_video_set",
+    "oo_typing_set",
     "recycle_set_files",
     "recycle_select",
     "recycle_context",
@@ -114,7 +117,9 @@ def main():
 
     episode = meta.get("episode")
     if not episode:
-        if "ep03" in timeline_path.name:
+        if "ep04" in timeline_path.name:
+            episode = "ep04"
+        elif "ep03" in timeline_path.name:
             episode = "ep03"
         elif "ep02" in timeline_path.name:
             episode = "ep02"
@@ -171,8 +176,26 @@ def main():
     ep3_mascot_empty_chair_bubble = False
     ep3_b209_foreshadow = False
 
+    # Ep 04 milestone flags
+    ep4_cold_open_frozen = False
+    ep4_net_connected_muted = False
+    ep4_tieba_search = False
+    ep4_phone_cancelled = False
+    ep4_tieba_azhe_reply = False
+    ep4_oo_file_transfer = False
+    ep4_dual_zdrive_compare = False
+    ep4_oo_video_live = False
+    ep4_oo_video_frozen = False
+    ep4_frozen_typing = False
+    ep4_cool_inside_msg = False
+    ep4_mascot_finale_bubble = False
+    ep4_ep05_minesweeper_hook = False
+
     has_recovery_dlg = False
     has_tray_muted = False
+    has_net_connected = False
+    has_local_cmd_z = False
+    has_azhe_zdrive_viewer = False
 
     for idx, ev in enumerate(events):
         if not isinstance(ev, dict):
@@ -194,7 +217,7 @@ def main():
             fail(f"第 {idx} 条事件包含未知类型: {ev_type}")
         seen_types.add(ev_type)
 
-        for key in ("src", "mascotSrc"):
+        for key in ("src", "mascotSrc", "altSrc"):
             val = ev.get(key)
             if isinstance(val, str) and val.startswith("assets/"):
                 referenced_images.add(val)
@@ -230,12 +253,37 @@ def main():
                 ep3_zhouyan_note = True
             elif wid == "img_live_05":
                 ep3_live_05_viewer = True
+            elif wid == "img_azhe_zdrive":
+                has_azhe_zdrive_viewer = True
             elif wid in ("img_01", "img_03", "img_04"):
                 ep3_prev_owners_seen.add(wid)
-        elif ev_type == "tray_net" and ev.get("disconnected"):
-            ep3_net_disconnected = True
+        elif ev_type == "tray_net":
+            if ev.get("disconnected"):
+                ep3_net_disconnected = True
+            elif ev.get("connectedStyle"):
+                has_net_connected = True
         elif ev_type == "cmd_exec" and "Z:\\users" in str(ev.get("cmd", "")):
             ep3_cmd_dir_z = True
+            has_local_cmd_z = True
+        elif ev_type == "tieba_set":
+            if "B209" in str(ev.get("searchQuery", "")):
+                ep4_tieba_search = True
+            if ev.get("view") == "phone_check" and ev.get("phoneChecked"):
+                ep4_phone_cancelled = True
+            if ev.get("view") == "thread":
+                posts = ev.get("posts") or []
+                if any("极速漂移07" in str(p.get("author", "")) for p in posts):
+                    ep4_tieba_azhe_reply = True
+        elif ev_type == "oo_video_set":
+            mode = ev.get("mode")
+            if mode == "frozen" and t < 4.0:
+                ep4_cold_open_frozen = True
+            elif mode == "live" and t >= 120.0:
+                ep4_oo_video_live = True
+            elif mode == "frozen" and t >= 155.0:
+                ep4_oo_video_frozen = True
+        elif ev_type == "oo_typing_set" and ev.get("visible") and t >= 170.0:
+            ep4_frozen_typing = True
         elif ev_type == "shutter_flash":
             if t < 4.0:
                 ep3_cold_open_shutter = True
@@ -256,8 +304,11 @@ def main():
                 ep3_devmgr_zero = True
             elif ev.get("ghostCam") is True:
                 ep3_devmgr_ghost = True
-        elif ev_type == "error_popup" and "B209" in str(ev.get("text", "")):
-            ep3_b209_foreshadow = True
+        elif ev_type == "error_popup":
+            if "B209" in str(ev.get("text", "")):
+                ep3_b209_foreshadow = True
+            if "扫雷" in str(ev.get("text", "")):
+                ep4_ep05_minesweeper_hook = True
         elif ev_type == "mascot_state":
             if ev.get("state") == "awake_still":
                 has_mascot_stop_zzz = True
@@ -276,8 +327,13 @@ def main():
             has_tray_muted = True
         elif ev_type == "recovery_dialog" and ev.get("visible"):
             has_recovery_dlg = True
-        elif ev_type == "oo_msg" and ev.get("role") == "sys_error":
-            ep2_oo_blocked = True
+        elif ev_type == "oo_msg":
+            if ev.get("role") == "sys_error":
+                ep2_oo_blocked = True
+            elif ev.get("role") == "file_card":
+                ep4_oo_file_transfer = True
+            if "其实里面挺凉快的" in str(ev.get("text", "")) and t >= 200.0:
+                ep4_cool_inside_msg = True
         elif ev_type == "word_select_all" and ev.get("selected"):
             has_word_ctrl_a = True
         elif ev_type == "word_ghost_edit" and ev.get("insertText") == "两个人":
@@ -301,15 +357,38 @@ def main():
                 ep2_mascot_2151_bubble = True
             if "椅子" in txt and "林舒" in txt and t >= 228.0:
                 ep3_mascot_empty_chair_bubble = True
+            if "凉快" in txt and "林舒" in txt and t >= 225.0:
+                ep4_mascot_finale_bubble = True
         elif ev_type == "blackout" and ev.get("visible") and 240.5 <= t <= 241.5:
             has_blackout_cut = True
 
     ep2_recovery_and_mute = has_recovery_dlg and has_tray_muted
+    ep4_net_connected_muted = has_net_connected and has_tray_muted
+    ep4_dual_zdrive_compare = has_local_cmd_z and has_azhe_zdrive_viewer
 
     if events[-1].get("type") != "end" or abs(events[-1]["t"] - duration) > 1e-6:
         fail("末条事件必须为 type='end' 且时间戳等于 meta.duration。")
 
-    if episode == "ep03":
+    if episode == "ep04":
+        required_checks = [
+            (ep4_cold_open_frozen, "缺少第 04 集第一幕 0–4s OO 冻结视频冷开场"),
+            (ep4_net_connected_muted, "缺少第二幕重新联网与托盘静音开机状态"),
+            (ep4_tieba_search, "缺少第二幕 2007 赛博数码城吧搜索赛博二楼 B209"),
+            (ep4_phone_cancelled, "缺少第二幕老陈手机号 139-0471-2098 停机销户查验实证"),
+            (ep4_tieba_azhe_reply, "缺少第二幕发帖求救并收到极速漂移07 2楼回复"),
+            (has_oo_ime, "缺少 2007 拼音五候选输入法交互事件"),
+            (ep4_oo_file_transfer and ep4_dual_zdrive_compare, "缺少第三幕文件传输与两台物理主机 Z:\\users 并排比对"),
+            (has_mascot_stop_zzz, "缺少第三幕小满 Zzz 骤停暗线事件"),
+            (ep4_oo_video_live, "缺少第四幕阿哲开启 OO 视频直播清空回收站"),
+            (ep4_oo_video_frozen, "缺少第五幕视频信号撕裂并彻底卡死冻结于 21:15:08"),
+            (ep4_frozen_typing, "缺少第五幕视频卡死状态下“正在输入...”诡异提示"),
+            (ep4_cool_inside_msg, "缺少第六幕极速漂移07发来“其实里面挺凉快的，你也进来吧”"),
+            (has_cursor_hijack, "缺少第六幕鼠标劫持弹回事件"),
+            (ep4_mascot_finale_bubble, "缺少第六幕小满终局口癖气泡"),
+            (ep4_ep05_minesweeper_hook, "缺少第六幕衔接第 05 集周砚扫雷加密归档伏笔弹窗"),
+            (has_blackout_cut, "缺少第六幕 241.0s 硬切黑屏死寂事件"),
+        ]
+    elif episode == "ep03":
         required_checks = [
             (ep3_cold_open_shutter, "缺少第 03 集第一幕 0–4s 弱光抓拍冷开场与快门闪光"),
             (ep3_net_disconnected and has_tray_muted, "缺少第二幕断网红叉与静音开机状态"),

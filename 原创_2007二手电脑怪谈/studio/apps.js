@@ -50,6 +50,27 @@
     { id: "help_doc_two", col: 1, row: 6, label: "求助记录_0819_两个人.doc", svg: iconWordDoc() },
   ];
 
+  const DESKTOP_ICONS_EP04 = [
+    { id: "my_computer", col: 0, row: 0, label: "我的电脑", svg: iconComputer() },
+    { id: "recycle_bin", col: 0, row: 1, label: "回收站", dynamicRecycle: true },
+    { id: "oo2008", col: 0, row: 2, label: "OO2008", svg: iconOO() },
+    { id: "ie6", col: 0, row: 3, label: "Macrosoft IE", svg: iconIE() },
+    { id: "ttplayer", col: 0, row: 4, label: "千千聆听", svg: iconTTPlayer() },
+    { id: "kart", col: 0, row: 5, label: "跑跑卡丁车", svg: iconKart() },
+    { id: "audition", col: 0, row: 6, label: "劲舞团", svg: iconAudition() },
+
+    { id: "xiaonei_url", col: 1, row: 0, label: "校内网.url", svg: iconIE() },
+    { id: "rules_txt", col: 1, row: 1, label: "卖机叮嘱.txt", svg: iconNotepad() },
+    { id: "admission_jpg", col: 1, row: 2, label: "大学录取通知书.jpg", svg: iconImageFile() },
+    { id: "diary_doc", col: 1, row: 3, label: "日记_2005.doc", svg: iconWordDoc() },
+    { id: "restored_owner02", col: 1, row: 4, label: "02_2005_周砚_自检.jpg", svg: iconImageFile() },
+    { id: "shot_2331_jpg", col: 1, row: 5, label: "05_2331_桌面.jpg", svg: iconImageFile() },
+    { id: "help_doc_two", col: 1, row: 6, label: "求助记录_0819_两个人.doc", svg: iconWordDoc() },
+
+    { id: "cam_empty_chair_jpg", col: 2, row: 0, label: "05_20070820_2020_此刻.jpg", svg: iconImageFile() },
+    { id: "note_zhouyan_txt", col: 2, row: 1, label: "周砚_自检备注.txt", svg: iconNotepad() },
+  ];
+
   const RECYCLE_FILES = [
     {
       id: "file_01",
@@ -256,11 +277,13 @@
     const o = opts || {};
     const profile = o.profile || "ep01";
     const baseList =
-      profile === "ep03"
-        ? DESKTOP_ICONS_EP03
-        : profile === "ep02"
-          ? DESKTOP_ICONS_EP02
-          : DESKTOP_ICONS_EP01;
+      profile === "ep04"
+        ? DESKTOP_ICONS_EP04
+        : profile === "ep03"
+          ? DESKTOP_ICONS_EP03
+          : profile === "ep02"
+            ? DESKTOP_ICONS_EP02
+            : DESKTOP_ICONS_EP01;
     const extras = Array.isArray(o.extraIcons) ? o.extraIcons : [];
     const recycleFull = o.recycleFull !== undefined ? o.recycleFull : true;
     const recycleFlash = Boolean(o.recycleFlash);
@@ -331,7 +354,106 @@
       </div>`;
   }
 
-  function renderOOChatBody(winState, appData) {
+  function formatVideoClock(baseClock, elapsedSec) {
+    const parts = String(baseClock || "21:14:18").split(":").map((n) => parseInt(n, 10) || 0);
+    const total = parts[0] * 3600 + parts[1] * 60 + parts[2] + Math.max(0, Math.floor(elapsedSec || 0));
+    const hh = String(Math.floor(total / 3600) % 24).padStart(2, "0");
+    const mm = String(Math.floor((total % 3600) / 60)).padStart(2, "0");
+    const ss = String(total % 60).padStart(2, "0");
+    return `${hh}:${mm}:${ss}`;
+  }
+
+  function renderOOVideoPane(vid, peerName, tSec) {
+    const mode = vid.mode || "live";
+    const src = vid.src ? "../" + vid.src : "";
+    const altSrc = vid.altSrc ? "../" + vid.altSrc : src;
+    let screenInner = "";
+    let statusLine = "连接状态：正常 (42 ms)";
+    let meterHtml = "";
+
+    if (mode === "connecting") {
+      const dots = ".".repeat((Math.floor(tSec * 3) % 3) + 1);
+      screenInner = `
+        <div class="oo-vid-connecting">
+          <div class="oo-vid-conn-ico">🎥</div>
+          <div>正在接通 ${escapeHtml(peerName)} 的视频${dots}</div>
+          <div class="oo-vid-conn-sub">USB 30万像素 · 320×240</div>
+        </div>`;
+      statusLine = "正在协商 UDP 视频通道...";
+    } else if (mode === "live") {
+      const step = Math.floor(tSec * 15);
+      const dx = (Math.sin(step * 0.73) * 0.85).toFixed(2);
+      const dy = (Math.cos(step * 0.51) * 0.65).toFixed(2);
+      const clk = formatVideoClock(vid.clockBase || "21:14:18", tSec - (vid.clockStartT || 0));
+      const dotOn = Math.floor(tSec * 2) % 2 === 0;
+      const bars = [];
+      for (let i = 0; i < 8; i++) {
+        const h = Math.round(3 + 9 * Math.abs(Math.sin(tSec * 9.5 + i * 0.8)));
+        bars.push(`<span class="oo-vu-bar" style="height:${h}px;"></span>`);
+      }
+      meterHtml = `<div class="oo-vu-meter" title="对方麦克风电平">${bars.join("")}</div>`;
+      screenInner = `
+        <img class="oo-vid-img" src="${src}" alt="video" style="transform:translate(${dx}px,${dy}px) scale(1.02);" />
+        <div class="oo-vid-scan"></div>
+        <div class="oo-vid-badge live"><span class="oo-live-dot${dotOn ? "" : " dim"}"></span>LIVE · 15 fps</div>
+        <div class="oo-vid-osd">${clk} · 320×240</div>`;
+      statusLine = vid.statusText || "视频通话中 · B209_NO.07 · 42 ms";
+    } else if (mode === "glitch") {
+      const flashAlt = Math.floor(tSec * 18) % 2 === 0;
+      const useSrc = flashAlt ? altSrc : src;
+      const gx = (Math.sin(tSec * 91.0) * 6.0).toFixed(1);
+      const clk = vid.freezeClock || "21:15:08";
+      screenInner = `
+        <img class="oo-vid-img glitch-img" src="${useSrc}" alt="video-glitch" style="transform:translateX(${gx}px) scale(1.04);" />
+        <div class="oo-vid-tear-band b1"></div>
+        <div class="oo-vid-tear-band b2"></div>
+        <div class="oo-vid-tear-band b3"></div>
+        <div class="oo-vid-badge frozen">⚠ 信号撕裂 · 丢包 98%</div>
+        <div class="oo-vid-osd frozen-osd">${clk} · SYNC ERR</div>`;
+      statusLine = "警告：对方回收站隔离异常，视频帧丢包！";
+    } else {
+      // frozen
+      const clk = vid.freezeClock || "21:15:08";
+      screenInner = `
+        <img class="oo-vid-img frozen-img" src="${src}" alt="video-frozen" />
+        <div class="oo-vid-tear-static t1"></div>
+        <div class="oo-vid-tear-static t2"></div>
+        <div class="oo-vid-badge frozen">■ 0 fps · 画面已静止</div>
+        <div class="oo-vid-osd frozen-osd">${clk} [已冻结]</div>`;
+      statusLine = vid.statusText || "视频画面已卡死 (0 fps · 无音频输入)";
+      meterHtml = `<div class="oo-vu-meter flat"><span class="oo-vu-bar" style="height:2px;"></span><span class="oo-vu-bar" style="height:2px;"></span><span class="oo-vu-bar" style="height:2px;"></span><span class="oo-vu-bar" style="height:2px;"></span><span class="oo-vu-bar" style="height:2px;"></span></div>`;
+    }
+
+    const extraNote = vid.banner
+      ? `<div class="oo-vid-alert">${escapeHtml(vid.banner)}</div>`
+      : "";
+
+    return `
+      <div class="oo-video-col">
+        <div class="oo-vid-card">
+          <div class="oo-vid-hdr">
+            <span>🎥 对方视频 · ${escapeHtml(peerName)}</span>
+            ${meterHtml}
+          </div>
+          <div class="oo-vid-screen ${mode}">
+            ${screenInner}
+          </div>
+          <div class="oo-vid-status ${mode === "frozen" || mode === "glitch" ? "danger" : ""}">${escapeHtml(statusLine)}</div>
+          ${extraNote}
+        </div>
+        <div class="oo-vid-local">
+          <div class="oo-vid-local-title">本地视频（柠檬味汽水）</div>
+          <div class="oo-vid-local-body">物理 USB 摄像头：未连接<br/>麦克风输入：已拔除</div>
+        </div>
+        <div class="oo-vid-actions">
+          <span class="oo-btn">拍照</span>
+          <span class="oo-btn">静音</span>
+          <span class="oo-btn">挂断</span>
+        </div>
+      </div>`;
+  }
+
+  function renderOOChatBody(winState, appData, tSec) {
     const msgs =
       (appData.ooMessagesByWin && appData.ooMessagesByWin[winState.id]) ||
       (winState.id === "oo_chat" ? appData.ooMessages : []) ||
@@ -352,14 +474,57 @@
             <span>${escapeHtml(m.text)}</span>
           </div>`;
         }
-        return `<div class="oo-msg-item ${m.role}">
+        if (m.role === "sys_info") {
+          return `<div class="oo-msg-item sys_info">
+            <span>🎥 ${escapeHtml(m.text)}</span>
+          </div>`;
+        }
+        if (m.role === "file_card") {
+          return `<div class="oo-file-card">
+            <div class="oo-file-ico">🖼</div>
+            <div class="oo-file-meta">
+              <div class="oo-file-name">${escapeHtml(m.text)}</div>
+              <div class="oo-file-sub">${escapeHtml(m.sender || "传输完成 · 已保存至桌面")}</div>
+            </div>
+            <span class="oo-file-open">打开</span>
+          </div>`;
+        }
+        const cls = ["oo-msg-item", m.role, m.creepy ? "creepy-msg" : ""].filter(Boolean).join(" ");
+        return `<div class="${cls}">
           <div class="oo-msg-hdr">${escapeHtml(m.sender)} ${escapeHtml(m.time)}</div>
           <div class="oo-msg-txt">${escapeHtml(m.text)}</div>
         </div>`;
       })
       .join("");
+
+    const typing = appData.ooTyping && appData.ooTyping[winState.id];
+    const typingDots = ".".repeat((Math.floor((tSec || 0) * 3) % 3) + 1);
+    const typingHtml =
+      typing && typing.visible
+        ? `<div class="oo-typing-bar"><span class="oo-typing-ico">✎</span><span>${escapeHtml(typing.text || `${peerName} 正在输入`)}${typingDots}</span></div>`
+        : "";
+
     const showDraft = !appData.imeTarget || appData.imeTarget === winState.id;
     const draft = showDraft ? escapeHtml(appData.imeCommitted || "") : "";
+    const vid = appData.ooVideo && appData.ooVideo[winState.id];
+    const rightColHtml =
+      vid && vid.visible
+        ? renderOOVideoPane(vid, peerName, tSec || 0)
+        : `<div class="oo-show-col">
+            <div class="oo-show-card">
+              <div class="oo-show-figure">${peerFig}</div>
+              <div><b>${escapeHtml(peerName)}</b></div>
+              <div>${escapeHtml(peerShow)}</div>
+            </div>
+            <div class="oo-show-card">
+              <div class="oo-show-figure">🍋🥤</div>
+              <div><b>柠檬味汽水</b></div>
+              <div>等级：☀🌙⭐</div>
+            </div>
+          </div>`;
+
+    const historyCls = winState.autoScroll ? "oo-history oo-history-bottom" : "oo-history";
+    const historyInner = winState.autoScroll ? `<div class="oo-history-inner">${msgsHtml}</div>` : msgsHtml;
     return `
       <div class="oo-root">
         <div class="oo-banner">
@@ -371,9 +536,10 @@
         </div>
         <div class="oo-main">
           <div class="oo-chat-col">
-            <div class="oo-history">${msgsHtml}</div>
+            <div class="${historyCls}">${historyInner}</div>
+            ${typingHtml}
             <div class="oo-toolbar">
-              <span><b>A</b> 字体</span><span>😊 表情</span><span>⚡ 闪屏振动</span><span>🎤 语音</span><span>📁 传文件</span>
+              <span><b>A</b> 字体</span><span>😊 表情</span><span>⚡ 闪屏振动</span><span>🎥 视频</span><span>📁 传文件</span>
             </div>
             <div class="oo-input-box">${draft}<span class="typing-caret"></span></div>
             <div class="oo-footer">
@@ -384,23 +550,163 @@
               </div>
             </div>
           </div>
-          <div class="oo-show-col">
-            <div class="oo-show-card">
-              <div class="oo-show-figure">${peerFig}</div>
-              <div><b>${escapeHtml(peerName)}</b></div>
-              <div>${escapeHtml(peerShow)}</div>
-            </div>
-            <div class="oo-show-card">
-              <div class="oo-show-figure">🍋🥤</div>
-              <div><b>柠檬味汽水</b></div>
-              <div>等级：☀🌙⭐</div>
-            </div>
-          </div>
+          ${rightColHtml}
         </div>
       </div>`;
   }
 
-  function renderIEXiaoneiBody(appData) {
+  function renderIETiebaBody(appData, tSec) {
+    const addr = escapeHtml(appData.ieAddress || "http://tieba.beijiang.net/f?kw=赛博数码城");
+    const tb = appData.tieba || { view: "board", searchQuery: "", rows: [], highlightRowId: null, composerOpen: false, draftTitle: "", draftBody: "", phoneNumber: "", phoneChecked: false, threadTitle: "", posts: [] };
+
+    if (!appData.ieLoaded) {
+      return `
+        <div class="xp-menubar"><span>文件(F)</span><span>编辑(E)</span><span>查看(V)</span><span>收藏(A)</span><span>工具(T)</span><span>帮助(H)</span></div>
+        <div class="ie-toolbar">
+          <div class="ie-nav-btns"><span>⬅ 后退</span><span>➡ 前进</span><span>✖ 停止</span><span>⟳ 刷新</span><span>🏠 主页</span></div>
+          <div class="ie-addr-row">
+            <span>地址(D)</span>
+            <div class="ie-addr-input">${addr}<span class="typing-caret"></span></div>
+            <span class="ie-go-btn">转到</span>
+          </div>
+        </div>
+        <div class="ie-viewport" style="background:#FFFFFF;padding:18px;color:#666;">正在打开网页 ${addr} ...</div>`;
+    }
+
+    let pageHtml = "";
+    if (tb.view === "phone_check") {
+      const resultHtml = tb.phoneChecked
+        ? `<div class="tel-res-card danger">
+            <div class="tel-res-hdr">查询结果：号码状态异常（已停机销户）</div>
+            <div class="tel-res-grid">
+              <div><b>查询号码：</b><span class="tel-num-hi">${escapeHtml(tb.phoneNumber || "139-0471-2098")}</span></div>
+              <div><b>归属地：</b>北方省城 · 全球通</div>
+              <div><b>当前状态：</b><span class="tel-status-dead">空号 / 已注销</span></div>
+              <div><b>销户时间：</b><span class="tel-status-dead">2007-08-19 14:22:09</span></div>
+            </div>
+            <div class="tel-res-note">系统提示：该号码已由原机主在赛博数码城营业厅办理销户手续，无法呼入、呼出或接收短信。</div>
+          </div>`
+        : `<div class="tel-res-card">请输入 11 位本省手机号码点击“立即查验”。</div>`;
+
+      pageHtml = `
+        <div class="tel-topbar">
+          <div class="tel-logo">北方移动 · 本地号码状态查验台</div>
+          <div class="tel-sub">2007 在线营业厅 | 服务热线 10086</div>
+        </div>
+        <div class="tel-wrap">
+          <div class="tel-box">
+            <div class="tel-box-title">手机号码在网状态 / 空号注销实时查询</div>
+            <div class="tel-form-row">
+              <span>手机号码：</span>
+              <div class="tel-input">${escapeHtml(tb.phoneNumber || "")}<span class="typing-caret"></span></div>
+              <span class="tel-btn">立即查验</span>
+            </div>
+            ${resultHtml}
+          </div>
+          <div class="tel-back-tip">关联来源：赛博数码城二楼 B209 摊主老陈收据预留手机（2007-08-18 手写）</div>
+        </div>`;
+    } else if (tb.view === "thread") {
+      const postsHtml = (tb.posts || [])
+        .map((p, idx) => {
+          const isNew = Boolean(p.isNew);
+          const flash = isNew && tSec <= (tb.replyFlashUntil || -1) && Math.floor(tSec * 8) % 2 === 0;
+          return `<div class="tb-post${isNew ? " new-reply" : ""}${flash ? " reply-flash" : ""}">
+            <div class="tb-post-author">
+              <div class="tb-author-ico">${p.avatar || "🙂"}</div>
+              <div class="tb-author-name">${escapeHtml(p.author)}</div>
+              <div class="tb-author-tag">${idx === 0 ? "楼主" : `${idx + 1}楼`}</div>
+            </div>
+            <div class="tb-post-main">
+              <div class="tb-post-body">${escapeHtml(p.body).replace(/\n/g, "<br/>")}</div>
+              <div class="tb-post-foot"><span>发表于 ${escapeHtml(p.time)}</span><span>回复此楼 | 引用</span></div>
+            </div>
+          </div>`;
+        })
+        .join("");
+
+      pageHtml = `
+        <div class="tb-topbar">
+          <div class="tb-brand"><span class="tb-logo">本地贴吧</span><span class="tb-bar-name">赛博数码城吧</span></div>
+          <div class="tb-stats">主题数: 4,822 ｜ 贴子数: 39,106 ｜ <span>返回赛博数码城吧</span></div>
+        </div>
+        <div class="tb-thread-hdr">
+          <span class="tb-thread-title">${escapeHtml(tb.threadTitle || "")}</span>
+          <span class="tb-thread-cnt">共 ${(tb.posts || []).length} 楼</span>
+        </div>
+        <div class="tb-thread-body">${postsHtml}</div>`;
+    } else {
+      const rowsHtml = (tb.rows || [])
+        .map((r) => {
+          const cls = [
+            "tb-row",
+            r.danger ? "danger-row" : "",
+            r.id === tb.highlightRowId ? "hi-row" : "",
+          ]
+            .filter(Boolean)
+            .join(" ");
+          return `<div class="${cls}">
+            <span class="tb-col-rep">${escapeHtml(r.replies)}</span>
+            <span class="tb-col-title">${r.tag ? `<span class="tb-tag${r.danger ? " danger" : ""}">${escapeHtml(r.tag)}</span>` : ""}${escapeHtml(r.title)}</span>
+            <span class="tb-col-author">${escapeHtml(r.author)}</span>
+            <span class="tb-col-time">${escapeHtml(r.time)}</span>
+          </div>`;
+        })
+        .join("");
+
+      const draftTitleText =
+        appData.imeTarget === "tieba_title" ? appData.imeCommitted || tb.draftTitle || "" : tb.draftTitle || "";
+      const composerHtml = tb.composerOpen
+        ? `<div class="tb-composer">
+            <div class="tb-comp-hdr">发表新贴 · 当前用户：<b>柠檬味汽水</b></div>
+            <div class="tb-comp-row">
+              <span>标 题：</span>
+              <div class="tb-comp-input">${escapeHtml(draftTitleText)}<span class="typing-caret"></span></div>
+              <span class="tb-submit-btn">发表贴子</span>
+            </div>
+          </div>`
+        : "";
+
+      pageHtml = `
+        <div class="tb-topbar">
+          <div class="tb-brand"><span class="tb-logo">本地贴吧</span><span class="tb-bar-name">赛博数码城吧</span></div>
+          <div class="tb-stats">主题数: 4,821 ｜ 贴子数: 39,104 ｜ 吧主: 硬件老张</div>
+        </div>
+        <div class="tb-search-strip">
+          <span>吧内搜索：</span>
+          <div class="tb-search-input">${escapeHtml(tb.searchQuery || "")}${tb.searchActive ? `<span class="typing-caret"></span>` : ""}</div>
+          <span class="tb-sbtn">吧内搜索</span>
+          <span class="tb-sbtn secondary">查老陈手机状态</span>
+          <span class="tb-sbtn primary">＋发表新贴</span>
+        </div>
+        <div class="tb-table">
+          <div class="tb-table-hdr">
+            <span class="tb-col-rep">回复</span>
+            <span class="tb-col-title">标题（搜索关键字：${escapeHtml(tb.searchQuery || "全部")}）</span>
+            <span class="tb-col-author">作者</span>
+            <span class="tb-col-time">最后回复</span>
+          </div>
+          ${rowsHtml}
+        </div>
+        ${composerHtml}`;
+    }
+
+    return `
+      <div class="xp-menubar"><span>文件(F)</span><span>编辑(E)</span><span>查看(V)</span><span>收藏(A)</span><span>工具(T)</span><span>帮助(H)</span></div>
+      <div class="ie-toolbar">
+        <div class="ie-nav-btns"><span>⬅ 后退</span><span>➡ 前进</span><span>✖ 停止</span><span>⟳ 刷新</span><span>🏠 主页</span></div>
+        <div class="ie-addr-row">
+          <span>地址(D)</span>
+          <div class="ie-addr-input">${addr}</div>
+          <span class="ie-go-btn">转到</span>
+        </div>
+      </div>
+      <div class="ie-viewport tb-viewport">${pageHtml}</div>`;
+  }
+
+  function renderIEXiaoneiBody(appData, tSec) {
+    if (appData.ieMode === "tieba") {
+      return renderIETiebaBody(appData, tSec || 0);
+    }
     const addr = escapeHtml(appData.ieAddress || "about:blank");
     if (!appData.ieLoaded) {
       return `
@@ -803,7 +1109,13 @@
     const bodyLines = lines
       .map((ln) => {
         if (typeof ln === "object" && ln !== null) {
-          const cls = ln.highlight ? "cmd-line cmd-hi" : ln.dim ? "cmd-line cmd-dim" : "cmd-line";
+          const cls = ln.highlight
+            ? "cmd-line cmd-hi"
+            : ln.cyan
+              ? "cmd-line cmd-cyan"
+              : ln.dim
+                ? "cmd-line cmd-dim"
+                : "cmd-line";
           return `<div class="${cls}">${escapeHtml(ln.text)}</div>`;
         }
         return `<div class="cmd-line">${escapeHtml(ln)}</div>`;
@@ -994,9 +1306,9 @@
       case "notepad_note":
         return renderNotepadNoteBody(winState);
       case "oo_chat":
-        return renderOOChatBody(winState, appData);
+        return renderOOChatBody(winState, appData, tSec);
       case "ie_xiaonei":
-        return renderIEXiaoneiBody(appData);
+        return renderIEXiaoneiBody(appData, tSec);
       case "image_viewer":
         return renderImageViewerBody(winState, appData);
       case "recycle_bin":

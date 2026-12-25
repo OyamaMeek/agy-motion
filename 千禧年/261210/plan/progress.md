@@ -4,7 +4,14 @@
 
 ## 当前状态
 
-- 阶段：第 01 集《650 块的联想旧主机》、第 02 集《Word 里的第二个光标》与第 03 集《30 万像素摄像头相册》均已执行完毕并通过结构、视觉、响度与 MP4 流规格全量验收，成片 `ep01_final.mp4`、`ep02_final.mp4`、`ep03_final.mp4` 及对应 12 帧验收拼图已全部交付。
+- 阶段：第 01 集《650 块的联想旧主机》、第 02 集《Word 里的第二个光标》、第 03 集《30 万像素摄像头相册》与第 04 集《B209 摊位卖出的第七台机》均已执行完毕并通过结构、视觉、响度与 MP4 流规格全量验收，成片 `ep01_final.mp4`、`ep02_final.mp4`、`ep03_final.mp4`、`ep04_final.mp4` 及对应 12 帧验收拼图已全部交付。
+
+## 第 04 集《B209 摊位卖出的第七台机》执行清单
+
+- [x] **剧本与时间轴**：编写 [ep04_script.md](ep04_script.md) 与 `原创_2007二手电脑怪谈/story/ep04_timeline.json`（185 条单调事件、`245.0s` / `7350` 帧），扩展 `scripts/validate_timeline.py` 通过第 01–04 集全量校验（退出码 `0`）
+- [x] **视觉素材与模拟器扩展**：调用 `image-generator` 生成阿哲 2007 弱光 USB 摄像头直播底图与同场景惊恐回望门框黑影冻结底图，编写 `scripts/generate_ep04_assets.mjs` 完成 320×240 CMOS 降采样与冻结信号撕裂后处理并渲染阿哲 `B209_NO.07` `Z:\users` 桌面截屏，输出 `azhe_cam_live.png`、`azhe_cam_freeze.png` 与 `ep04_azhe_zdrive_shot.png`；向后兼容扩展 `studio/` 支持 `ep04` 桌面、IE6 2007 `赛博数码城吧` 与北方移动号码销户查验页面、OO2008 实时/撕裂/冻结视频通话窗格、`正在输入...` 状态条、文件传输卡片与弹性布局底部锚定，经无头 Chrome 冒烟测试（第 01–04 集均 0 报错、0 破图）及两轮只读视觉复核 12/12 全部 PASS
+- [x] **离线声景合成**：扩展 `scripts/build_audio.py`（新增冷开场视频冻结撕裂、2007 空号三音提示、OO 文件接收、OO 视频振铃、UDP 信号撕裂卡死爆音与失谐回声 OO 滴滴），合成 `assets/audio/ep04_audio.wav`（`pcm_s16le`、`44100 Hz` 双声道、`245.000s`，全片 `mean_volume = -24.8 dB`、`max_volume = -1.2 dB`、结尾 4 秒 `-91.0 dB`）
+- [x] **管道渲染与成片验收**：运行 `scripts/render_video.mjs --episode ep04` 导出 `output/ep04_final.mp4`（`28.11 MB`，`h264`/`yuv420p`/`960×720`/`30 fps` + `aac`/`44100 Hz`/双声道，音画时长均为 `245.000s`，全片 `mean_volume = -24.8 dB`、`max_volume = -1.1 dB`、尾段 `241.0s+` 平均 `-76.0 dB` / `241.1s+` 纯静默 `-91.0 dB`），抽取 12 帧拼图 `output/ep04_qa_sheet.jpg` 经只读复核 12/12 全部 PASS
 
 ## 第 03 集《30 万像素摄像头相册》执行清单
 
