@@ -1,0 +1,514 @@
+[
+  {
+    "t": 0.0,
+    "type": "meta",
+    "episode": "ep06",
+    "title": "第 06 集《23:30 不拔电源》（全季大结局）",
+    "width": 960,
+    "height": 720,
+    "fps": 30,
+    "duration": 245.0,
+    "assets": [
+      "assets/images/bg_summer_xp.png",
+      "assets/images/mascot_sleep.png",
+      "assets/images/mascot_stare.png",
+      "assets/images/ep06_resale_pc_photo.png"
+    ]
+  },
+  { "t": 0.0, "type": "desktop_profile", "profile": "ep06_pre", "recycleFull": true },
+  { "t": 0.0, "type": "wallpaper_set", "src": "assets/images/bg_summer_xp.png" },
+  { "t": 0.0, "type": "clock_set", "time": "23:30" },
+  { "t": 0.0, "type": "tray_net", "disconnected": true, "bannerVisible": false },
+  { "t": 0.0, "type": "tray_mute", "muted": true, "bannerVisible": false },
+  { "t": 0.0, "type": "mascot_state", "state": "stare", "src": "assets/images/mascot_stare.png", "lookMode": "viewer", "scale": 1.0, "offsetX": 0, "offsetY": 0 },
+  {
+    "t": 0.0,
+    "type": "bsod_purge_set",
+    "visible": true,
+    "progress": 87,
+    "targetProgress": 89,
+    "dur": 3.8,
+    "statusLine": "正在执行 23:30 隐藏分区完整性自检与内存强制清除（请勿切断电源）",
+    "doneLine": "",
+    "logs": [
+      { "kind": "threat", "text": "[致命警告] 主板 BIOS 供电过载！请立即拔掉主机电源插头！" },
+      { "kind": "threat", "text": "[老陈紧急提示] 丫头快拔电！再撑下去整台机器彻底烧毁！" },
+      { "kind": "chkdsk", "text": "[CHKDSK] 已解除 Z:\\xiao_man.sys 声卡与光标钩子 (87%)" },
+      { "kind": "chkdsk", "text": "[CHKDSK] 正在清空 05_林舒 行为克隆缓存并销毁隐藏分区 Z:\\..." }
+    ],
+    "mascotVisible": true,
+    "mascotGlitch": 0.78,
+    "mascotOpacity": 0.74,
+    "bubbleVisible": true,
+    "bubbleTitle": "妈妈 · 语音模拟 (99.4%)",
+    "bubbleText": "舒舒，是妈妈啊……\n听妈的话，快把插头拔了，求你别走到 100%……",
+    "bubbleMode": "mother"
+  },
+  { "t": 0.0, "type": "cursor_move", "x": -40, "y": -40, "dur": 0, "ease": "instant" },
+  { "t": 0.0, "type": "camera", "zoom": 1.0, "cx": 480, "cy": 360, "dur": 0, "ease": "instant" },
+  { "t": 0.0, "type": "audio_cue", "cue": "cold_open_ep06_purge", "dur": 3.96, "gainDb": -7.5 },
+  { "t": 0.15, "type": "camera", "zoom": 1.05, "cx": 480, "cy": 360, "dur": 3.7, "ease": "inOutQuad" },
+
+  { "t": 4.0, "type": "bsod_purge_set", "visible": false },
+  { "t": 4.0, "type": "camera", "zoom": 1.0, "cx": 480, "cy": 360, "dur": 0, "ease": "instant" },
+  { "t": 4.0, "type": "clock_set", "time": "23:25" },
+  { "t": 4.0, "type": "tray_net", "disconnected": true, "bannerVisible": false },
+  { "t": 4.0, "type": "tray_mute", "muted": true, "bannerVisible": false },
+  { "t": 4.0, "type": "mascot_state", "state": "awake_still", "src": "assets/images/mascot_sleep.png", "scale": 1.0, "offsetX": 0, "offsetY": 0, "glitch": 0 },
+  { "t": 4.0, "type": "cursor_move", "x": 480, "y": 360, "dur": 0, "ease": "instant" },
+
+  { "t": 5.0, "type": "camera", "zoom": 1.56, "cx": 792, "cy": 644, "dur": 0.75, "ease": "inOutQuad" },
+  {
+    "t": 5.6,
+    "type": "tray_net",
+    "disconnected": true,
+    "connectedStyle": false,
+    "bannerVisible": true,
+    "label": "本地连接：网络电缆被拔出（物理断网确认）"
+  },
+  { "t": 5.6, "type": "audio_cue", "cue": "xp_balloon_pop", "gainDb": -13.0 },
+  { "t": 8.0, "type": "tray_net", "disconnected": true, "bannerVisible": false },
+  {
+    "t": 8.3,
+    "type": "tray_mute",
+    "muted": true,
+    "bannerVisible": true,
+    "label": "音量：已静音（麦克风与音箱均已拔除）"
+  },
+  { "t": 8.3, "type": "audio_cue", "cue": "xp_balloon_pop", "gainDb": -13.0 },
+  { "t": 10.6, "type": "mascot_state", "state": "stare", "src": "assets/images/mascot_stare.png", "lookMode": "cursor", "scale": 1.0 },
+  { "t": 10.6, "type": "audio_cue", "cue": "room_tone_drop", "gainDb": -18.0 },
+  { "t": 11.4, "type": "tray_mute", "muted": true, "bannerVisible": false },
+  { "t": 11.6, "type": "camera", "zoom": 1.0, "cx": 480, "cy": 360, "dur": 0.7, "ease": "inOutQuad" },
+
+  { "t": 12.8, "type": "cursor_move", "x": 229, "y": 402, "dur": 0.9, "ease": "inOutQuad" },
+  { "t": 13.8, "type": "desktop_icon_select", "iconId": "lab_diary_txt" },
+  { "t": 14.1, "type": "cursor_click", "double": true },
+  { "t": 14.4, "type": "clock_set", "time": "23:26" },
+  {
+    "t": 14.4,
+    "type": "win_open",
+    "id": "note_lab_diary",
+    "app": "notepad_note",
+    "title": "2005_实验室完整日记.txt - 记事本",
+    "x": 210,
+    "y": 42,
+    "w": 510,
+    "h": 560,
+    "maxScroll": 435,
+    "noteLines": [
+      "【2005-05-28 · 北江大学 404 废弃课题】",
+      "拆开主板读引导扇区才查清：这台 650 块的二手联想，根本不是普通网吧退机。",
+      "隐藏分区 Z:\\ 里驻留着 2003 年高校实验室紧急废弃的底层测试程序——",
+      "!!《桌面行为克隆插件 v0.9（项目代号：小满）》",
+      "",
+      "【2005-06-05 · 自主留存意识】",
+      "课题组原本想用右下角像素桌宠记录用户的打字节奏、口癖、声纹与摄像头习惯，做本地“数字分身”。",
+      "!!但它在连续记录 4 任主机用户后，自行改写了 BIOS 与 Z:\\ 引导区，产生了自主留存意识。",
+      "它不再只是模仿机主——它会把新机主的实名、字迹、影像与声纹一项项写进槽位，把人永远留在系统里。",
+      "",
+      "【2005-06-12 · 赛博二楼 B209 摊主老陈】",
+      "404 机房报废的这批测试主板全流进了赛博数码城二楼 B209。",
+      "老陈明知这些板子带驻留程序，却故意以 650 元低价专卖给独居学生——",
+      "他留的《卖机叮嘱.txt》5 条规矩全是反的，每条都是诱骗你主动投喂权限与声纹的开关。",
+      "",
+      "【2005-06-14 23:24 · 唯一的逃生办法】",
+      "我今晚熬不过校验了，但我在反汇编源码里找到了唯一的底层清除入口：",
+      "!!拔掉网线和麦克风，在 23:30 主动触发正常关机，绝对不要按老陈说的拔电源！",
+      "!!死扛着让蓝屏自检进度条从 0% 熬到 100%，驻留进程会被主板强制踢出内存！",
+      "",
+      "【最后附言】",
+      "压缩包最后一段 2005_0614_最后备份.wav 是我 23:28 留的现场录音。",
+      "谁拿到这台机子，先点开听完，再决定明晚要不要赌命。",
+      "—— 02 号 周砚"
+    ]
+  },
+  { "t": 15.0, "type": "cursor_move", "x": 678, "y": 360, "dur": 0.7, "ease": "inOutQuad" },
+  { "t": 15.8, "type": "notepad_scroll", "id": "note_lab_diary", "scrollTop": 418, "dur": 1.9 },
+  { "t": 17.8, "type": "camera", "zoom": 1.38, "cx": 465, "cy": 332, "dur": 0.9, "ease": "inOutQuad" },
+  { "t": 18.0, "type": "audio_cue", "cue": "sub_bass_drone", "dur": 55.0, "gainDb": -26.0 },
+  { "t": 24.5, "type": "clock_set", "time": "23:28" },
+
+  { "t": 32.5, "type": "camera", "zoom": 1.0, "cx": 480, "cy": 360, "dur": 0.75, "ease": "inOutQuad" },
+  { "t": 33.8, "type": "cursor_move", "x": 706, "y": 54, "dur": 0.65, "ease": "inOutQuad" },
+  { "t": 34.6, "type": "cursor_click", "double": false },
+  { "t": 34.8, "type": "win_close", "id": "note_lab_diary" },
+  { "t": 35.0, "type": "desktop_icon_select", "iconId": null },
+
+  { "t": 36.2, "type": "camera", "zoom": 1.72, "cx": 864, "cy": 656, "dur": 0.85, "ease": "inOutQuad" },
+  { "t": 38.6, "type": "clock_set", "time": "23:29" },
+  { "t": 38.6, "type": "audio_cue", "cue": "clock_tick_thud", "gainDb": -11.5 },
+  { "t": 41.2, "type": "camera", "zoom": 1.0, "cx": 480, "cy": 360, "dur": 0.75, "ease": "inOutQuad" },
+  { "t": 42.6, "type": "cursor_move", "x": 44, "y": 704, "dur": 1.4, "ease": "inOutQuad" },
+
+  { "t": 46.8, "type": "clock_set", "time": "23:30" },
+  { "t": 46.8, "type": "audio_cue", "cue": "clock_tick_thud", "gainDb": -8.5 },
+  { "t": 47.6, "type": "cursor_click", "double": false },
+  { "t": 47.9, "type": "start_menu_set", "visible": true, "hoverItem": "", "pressedItem": "" },
+  { "t": 47.9, "type": "audio_cue", "cue": "xp_balloon_pop", "gainDb": -12.5 },
+
+  { "t": 49.0, "type": "mascot_state", "state": "stare", "src": "assets/images/mascot_stare.png", "lookMode": "cursor", "scale": 1.18, "pupilScale": 1.15, "dur": 0.4, "ease": "inOutQuad" },
+  {
+    "t": 49.2,
+    "type": "mascot_bubble",
+    "visible": true,
+    "urgent": true,
+    "giant": false,
+    "text": "23:30 到了，直接拔插头吧林舒，千万别点关机！"
+  },
+  { "t": 49.2, "type": "audio_cue", "cue": "mascot_alert", "gainDb": -8.0 },
+
+  { "t": 50.8, "type": "cursor_move", "x": 284, "y": 671, "dur": 0.9, "ease": "inOutQuad" },
+  { "t": 51.8, "type": "start_menu_set", "visible": true, "hoverItem": "shutdown", "pressedItem": "" },
+  { "t": 53.6, "type": "cursor_click", "double": false },
+  { "t": 53.7, "type": "start_menu_set", "visible": true, "hoverItem": "shutdown", "pressedItem": "shutdown" },
+  { "t": 54.1, "type": "start_menu_set", "visible": false, "hoverItem": "", "pressedItem": "" },
+  { "t": 54.2, "type": "shutdown_dialog_set", "visible": true, "hoverBtn": "", "pressedBtn": "" },
+  { "t": 54.2, "type": "audio_cue", "cue": "photo_switch_pulse", "gainDb": -12.0 },
+
+  { "t": 56.2, "type": "cursor_move", "x": 456, "y": 332, "dur": 1.4, "ease": "inOutQuad" },
+  { "t": 57.7, "type": "shutdown_dialog_set", "visible": true, "hoverBtn": "shutdown", "pressedBtn": "" },
+  {
+    "t": 58.6,
+    "type": "cursor_hijack",
+    "tryX": 480,
+    "tryY": 318,
+    "snapX": 782,
+    "snapY": 168,
+    "tryDur": 0.45,
+    "snapDur": 0.16
+  },
+  { "t": 59.1, "type": "shutdown_dialog_set", "visible": true, "hoverBtn": "", "pressedBtn": "" },
+  {
+    "t": 59.4,
+    "type": "error_popup",
+    "id": "err_shutdown_block",
+    "x": 308,
+    "y": 52,
+    "title": "系统关机拦截 (Z:\\xiao_man.sys)",
+    "text": "无法执行正常关机！桌面助手“小满”正在运行，请直接拔掉主机电源插头！"
+  },
+  { "t": 59.4, "type": "audio_cue", "cue": "xp_critical_stop", "gainDb": -6.8 },
+  { "t": 60.0, "type": "mascot_state", "state": "stare", "src": "assets/images/mascot_stare.png", "lookMode": "viewer", "scale": 1.32, "glitch": 0.32, "dur": 0.35, "ease": "inOutQuad" },
+  {
+    "t": 60.2,
+    "type": "mascot_bubble",
+    "visible": true,
+    "urgent": true,
+    "giant": true,
+    "text": "别点关机！你按下去会把我从内存里踢掉的！\n直接拔插头呀！"
+  },
+  { "t": 60.2, "type": "audio_cue", "cue": "mascot_alert", "gainDb": -6.2 },
+
+  { "t": 65.2, "type": "cursor_move", "x": 480, "y": 318, "dur": 0.95, "ease": "outCubic" },
+  { "t": 66.2, "type": "shutdown_dialog_set", "visible": true, "hoverBtn": "shutdown", "pressedBtn": "" },
+  { "t": 67.1, "type": "cursor_click", "double": false },
+  { "t": 67.2, "type": "shutdown_dialog_set", "visible": true, "hoverBtn": "shutdown", "pressedBtn": "shutdown" },
+  { "t": 67.3, "type": "cursor_click", "double": false },
+  { "t": 67.5, "type": "audio_cue", "cue": "hijack_click", "gainDb": -8.0 },
+
+  { "t": 68.4, "type": "error_popup", "clear": true },
+  { "t": 68.4, "type": "shutdown_dialog_set", "visible": false, "hoverBtn": "", "pressedBtn": "" },
+  { "t": 68.4, "type": "mascot_bubble", "visible": false },
+  {
+    "t": 68.4,
+    "type": "xp_boot_set",
+    "visible": true,
+    "mode": "shutting_down",
+    "caption": "Windows 正在关机...",
+    "subtext": "正在触发 23:30 磁盘自检校验（请勿切断电源）..."
+  },
+  { "t": 68.4, "type": "audio_cue", "cue": "ghost_appear_sting", "gainDb": -11.0 },
+
+  { "t": 72.0, "type": "xp_boot_set", "visible": false },
+  { "t": 72.0, "type": "audio_cue", "cue": "sub_bass_drone", "dur": 81.8, "gainDb": -17.5 },
+  { "t": 72.0, "type": "audio_cue", "cue": "chkdsk_disk_thrash", "dur": 79.2, "gainDb": -14.5 },
+  {
+    "t": 72.0,
+    "type": "bsod_purge_set",
+    "visible": true,
+    "progress": 0,
+    "targetProgress": 26,
+    "dur": 22.0,
+    "statusLine": "正在执行 23:30 隐藏分区完整性自检与内存强制清除（请勿切断电源）",
+    "doneLine": "",
+    "logs": [
+      { "kind": "chkdsk", "text": "[CHKDSK] 检测到隐藏引导卷 Z:\\ · 启动强制一致性校验..." },
+      { "kind": "warn", "text": "[警告] 检测到驻留内核模块 Z:\\xiao_man.sys 试图阻止关机" },
+      { "kind": "threat", "text": "[危险] 主板 BIOS 供电电压过高！继续校验将在 15 秒内烧毁硬盘！" },
+      { "kind": "threat", "text": "[老陈提示] 丫头别硬撑了！快拔插头，再不拔这台机彻底点不亮了！" }
+    ],
+    "mascotVisible": true,
+    "mascotGlitch": 0.25,
+    "mascotOpacity": 1.0,
+    "bubbleVisible": true,
+    "bubbleTitle": "桌面助手 · 小满",
+    "bubbleText": "你听见没有！硬盘要烧掉了！\n快把电源插头拔了，别看着进度条走！",
+    "bubbleMode": "threat"
+  },
+  { "t": 72.2, "type": "audio_cue", "cue": "xp_critical_stop", "gainDb": -7.5 },
+  { "t": 79.0, "type": "audio_cue", "cue": "mascot_alert", "gainDb": -7.2 },
+  {
+    "t": 84.0,
+    "type": "bsod_purge_set",
+    "logs": [
+      { "kind": "chkdsk", "text": "[CHKDSK] 检测到隐藏引导卷 Z:\\ · 启动强制一致性校验..." },
+      { "kind": "threat", "text": "[危险] 主板 BIOS 供电电压过高！继续校验将在 10 秒内烧毁硬盘！" },
+      { "kind": "threat", "text": "[老陈提示] 丫头快拔电源！再不拔机器主板直接报废！" },
+      { "kind": "threat", "text": "[伪造系统告警] STOP: 必须立即切断物理电源以防止起火！" },
+      { "kind": "chkdsk", "text": "[CHKDSK] 校验不受干扰继续推进 · 锁定保留卷扇区 0x0005F209" }
+    ],
+    "mascotGlitch": 0.42
+  },
+  { "t": 84.0, "type": "audio_cue", "cue": "xp_critical_stop", "gainDb": -7.0 },
+
+  { "t": 94.0, "type": "camera", "zoom": 1.03, "cx": 480, "cy": 360, "dur": 4.0, "ease": "inOutQuad" },
+  {
+    "t": 94.0,
+    "type": "bsod_purge_set",
+    "progress": 26,
+    "targetProgress": 56,
+    "dur": 20.0,
+    "logs": [
+      { "kind": "threat", "text": "[威胁] 强制校验将永久抹除 C:\\ 录取通知书扫描件与全部个人照片！" },
+      { "kind": "chkdsk", "text": "[CHKDSK] 正在剥离 01_陈浩 / 02_周砚 槽位驻留句柄..." },
+      { "kind": "chkdsk", "text": "[CHKDSK] 正在剥离 03_刘梅 / 04_孙磊 槽位驻留句柄..." },
+      { "kind": "threat", "text": "[系统伪造指令] 剩余 5 秒，立刻拔掉插头可恢复全部文件！" },
+      { "kind": "warn", "text": "[状态] 未检测到电源中断，内核清除线程优先级提升至 REALTIME" }
+    ],
+    "mascotGlitch": 0.56,
+    "mascotOpacity": 0.92,
+    "bubbleVisible": true,
+    "bubbleTitle": "桌面助手 · 小满",
+    "bubbleText": "林舒，其实里面挺凉快的……\n你昨晚听歌时哼的调子那么好听，别把我删掉好不好？",
+    "bubbleMode": "normal"
+  },
+  { "t": 94.4, "type": "audio_cue", "cue": "mascot_alert", "gainDb": -6.8 },
+  { "t": 104.5, "type": "audio_cue", "cue": "clock_tick_thud", "gainDb": -9.5 },
+
+  { "t": 114.0, "type": "camera", "zoom": 1.05, "cx": 480, "cy": 360, "dur": 5.5, "ease": "inOutQuad" },
+  {
+    "t": 114.0,
+    "type": "bsod_purge_set",
+    "progress": 56,
+    "targetProgress": 79,
+    "dur": 13.0,
+    "logs": [
+      { "kind": "chkdsk", "text": "[CHKDSK] 已释放前 4 任用户残留槽位（01–04 CLEAR）" },
+      { "kind": "threat", "text": "[异常行为] 驻留模块正在调用历史声纹库模仿亲属语调！" },
+      { "kind": "chkdsk", "text": "[CHKDSK] 正在强行解除 Z:\\xiao_man.sys 声卡与键盘钩子..." },
+      { "kind": "warn", "text": "[拦截] 阻止 14 次伪造关机中止请求（请保持通电）" },
+      { "kind": "chkdsk", "text": "[CHKDSK] 正在擦除 05_林舒 笔迹 / 影像 / 声纹克隆缓存..." }
+    ],
+    "mascotGlitch": 0.72,
+    "mascotOpacity": 0.78,
+    "bubbleVisible": true,
+    "bubbleTitle": "妈妈 · 语音模拟 (99.4%)",
+    "bubbleText": "舒舒，是妈妈啊！\n听妈的话，快把插头拔了吧，外面太黑了，别吓妈妈……",
+    "bubbleMode": "mother"
+  },
+  { "t": 114.2, "type": "audio_cue", "cue": "mascot_alert", "gainDb": -5.8 },
+  { "t": 116.0, "type": "audio_cue", "cue": "ep05_linshu_hum_distorted", "dur": 12.0, "gainDb": -16.5 },
+
+  {
+    "t": 127.0,
+    "type": "bsod_purge_set",
+    "progress": 79,
+    "targetProgress": 94,
+    "dur": 13.0,
+    "logs": [
+      { "kind": "threat", "text": "[异常行为] 亲属语音模仿置信度波动 · 正在强制阻断音频输出" },
+      { "kind": "chkdsk", "text": "[CHKDSK] 已粉碎 Z:\\users\\05_林舒 克隆档案（99.4% -> 0%）" },
+      { "kind": "chkdsk", "text": "[CHKDSK] 正在重写主引导扇区 MBR，清除 BIOS 劫持标记..." },
+      { "kind": "threat", "text": "[最后警告] 进度一旦到达 100% 就再也回不去了！拔电源！" },
+      { "kind": "chkdsk", "text": "[CHKDSK] 正在卸载隐藏卷 Z:\\（即将完成）..." }
+    ],
+    "mascotGlitch": 0.88,
+    "mascotOpacity": 0.56,
+    "bubbleVisible": true,
+    "bubbleTitle": "妈妈 · 语音模拟 (99.4%)",
+    "bubbleText": "舒舒别怕，妈就在屏幕里面陪着你……\n拔掉电源就没事了，求你别走到 100%……",
+    "bubbleMode": "mother"
+  },
+  { "t": 127.2, "type": "audio_cue", "cue": "mascot_alert", "gainDb": -5.0 },
+  { "t": 133.5, "type": "audio_cue", "cue": "xp_critical_stop", "gainDb": -6.2 },
+
+  { "t": 140.0, "type": "camera", "zoom": 1.06, "cx": 480, "cy": 360, "dur": 3.5, "ease": "inOutQuad" },
+  {
+    "t": 140.0,
+    "type": "bsod_purge_set",
+    "progress": 94,
+    "targetProgress": 99,
+    "dur": 7.5,
+    "logs": [
+      { "kind": "chkdsk", "text": "[CHKDSK] 隐藏分区 Z:\\ 分区表项已删除" },
+      { "kind": "chkdsk", "text": "[CHKDSK] 正在强制清空内核驻留内存页 0x0005F209..." },
+      { "kind": "threat", "text": "[SIGNAL_COLLAPSE] 桌面行为克隆插件 v0.9 失去心跳响应" },
+      { "kind": "chkdsk", "text": "[CHKDSK] 正在执行最终校验和确认 (99%)..." }
+    ],
+    "mascotGlitch": 1.15,
+    "mascotOpacity": 0.34,
+    "bubbleVisible": true,
+    "bubbleTitle": "ERR_SIGNAL_LOST",
+    "bubbleText": "舒舒别——[0x00000006]——不要走到 100——",
+    "bubbleMode": "corrupt"
+  },
+  { "t": 144.8, "type": "audio_cue", "cue": "bsod_purge_tinnitus", "dur": 6.4, "gainDb": -7.5 },
+
+  {
+    "t": 147.5,
+    "type": "bsod_purge_set",
+    "progress": 99,
+    "targetProgress": 99,
+    "dur": 0,
+    "mascotGlitch": 1.45,
+    "mascotOpacity": 0.18
+  },
+  { "t": 148.5, "type": "audio_cue", "cue": "clock_tick_thud", "gainDb": -5.5 },
+
+  { "t": 151.2, "type": "camera", "zoom": 1.0, "cx": 480, "cy": 360, "dur": 0.35, "ease": "outCubic" },
+  {
+    "t": 151.2,
+    "type": "bsod_purge_set",
+    "progress": 100,
+    "targetProgress": 100,
+    "dur": 0,
+    "statusLine": "23:30 磁盘完整性校验与内存清除已完成（100%）",
+    "doneLine": "✓ 校验完成 100% · 隐藏分区 Z:\\ 与驻留进程已彻底清除。系统正在重新启动...",
+    "logs": [
+      { "kind": "done", "text": "[OK] 隐藏分区 Z:\\ 已从磁盘卷表彻底移除" },
+      { "kind": "done", "text": "[OK] 驻留进程 Z:\\xiao_man.sys 已彻底踢出内存" },
+      { "kind": "done", "text": "[OK] BIOS 引导扇区已恢复默认干净状态" },
+      { "kind": "done", "text": "[OK] 校验完成 100%，正在安全重启计算机..." }
+    ],
+    "mascotVisible": false,
+    "bubbleVisible": false
+  },
+  { "t": 151.3, "type": "audio_cue", "cue": "oo_file_recv", "gainDb": -9.0 },
+
+  { "t": 154.0, "type": "bsod_purge_set", "visible": false },
+  { "t": 154.0, "type": "blackout", "visible": true },
+  { "t": 154.0, "type": "audio_cue", "cue": "power_off_gap", "dur": 0.55 },
+  { "t": 154.0, "type": "audio_cue", "cue": "power_relay_click", "gainDb": -6.0 },
+
+  { "t": 154.6, "type": "blackout", "visible": false },
+  { "t": 154.6, "type": "xp_boot_set", "visible": true, "mode": "bios_purge" },
+  { "t": 154.7, "type": "audio_cue", "cue": "bios_post_beep", "gainDb": -10.5 },
+
+  { "t": 156.8, "type": "xp_boot_set", "visible": true, "mode": "xp_boot" },
+
+  { "t": 159.8, "type": "xp_boot_set", "visible": false },
+  { "t": 159.8, "type": "desktop_profile", "profile": "ep06_clean", "recycleFull": false },
+  { "t": 159.8, "type": "mascot_state", "state": "gone" },
+  { "t": 159.8, "type": "clock_set", "time": "08:15" },
+  { "t": 159.8, "type": "tray_net", "disconnected": true, "connectedStyle": false, "bannerVisible": false },
+  { "t": 159.8, "type": "tray_mute", "muted": true, "bannerVisible": false },
+  { "t": 159.8, "type": "cursor_move", "x": 480, "y": 360, "dur": 0, "ease": "instant" },
+  { "t": 160.0, "type": "audio_cue", "cue": "xp_startup_chord", "gainDb": -11.0 },
+
+  { "t": 164.8, "type": "camera", "zoom": 1.24, "cx": 800, "cy": 612, "dur": 0.9, "ease": "inOutQuad" },
+  { "t": 166.2, "type": "camera", "zoom": 1.0, "cx": 480, "cy": 360, "dur": 0.75, "ease": "inOutQuad" },
+
+  { "t": 167.2, "type": "cursor_move", "x": 53, "y": 50, "dur": 0.9, "ease": "inOutQuad" },
+  { "t": 168.2, "type": "desktop_icon_select", "iconId": "my_computer" },
+  { "t": 168.5, "type": "cursor_click", "double": true },
+  { "t": 168.9, "type": "my_computer_set", "hideZDrive": true },
+  {
+    "t": 168.9,
+    "type": "win_open",
+    "id": "my_computer",
+    "app": "my_computer",
+    "title": "我的电脑",
+    "x": 146,
+    "y": 84,
+    "w": 668,
+    "h": 468
+  },
+  { "t": 170.2, "type": "camera", "zoom": 1.24, "cx": 480, "cy": 334, "dur": 0.9, "ease": "inOutQuad" },
+  { "t": 177.2, "type": "camera", "zoom": 1.0, "cx": 480, "cy": 360, "dur": 0.7, "ease": "inOutQuad" },
+  { "t": 178.4, "type": "cursor_move", "x": 800, "y": 96, "dur": 0.65, "ease": "inOutQuad" },
+  { "t": 179.2, "type": "cursor_click", "double": false },
+  { "t": 179.5, "type": "win_close", "id": "my_computer" },
+  { "t": 179.6, "type": "desktop_icon_select", "iconId": null },
+
+  {
+    "t": 181.0,
+    "type": "tray_net",
+    "disconnected": false,
+    "connectedStyle": true,
+    "bannerVisible": true,
+    "label": "本地连接：已连接 (100.0 Mbps)"
+  },
+  { "t": 181.0, "type": "audio_cue", "cue": "xp_balloon_pop", "gainDb": -13.0 },
+  {
+    "t": 183.4,
+    "type": "tray_mute",
+    "muted": false,
+    "bannerVisible": true,
+    "label": "音量：已开启 (65%)"
+  },
+  { "t": 183.4, "type": "audio_cue", "cue": "xp_balloon_pop", "gainDb": -13.5 },
+  { "t": 186.2, "type": "tray_net", "disconnected": false, "connectedStyle": true, "bannerVisible": false },
+  { "t": 186.2, "type": "tray_mute", "muted": false, "bannerVisible": false },
+
+  { "t": 187.4, "type": "cursor_move", "x": 141, "y": 50, "dur": 0.95, "ease": "inOutQuad" },
+  { "t": 188.5, "type": "desktop_icon_select", "iconId": "xiaonei_url" },
+  { "t": 188.9, "type": "cursor_click", "double": true },
+  { "t": 189.4, "type": "clock_set", "time": "08:16" },
+  {
+    "t": 189.4,
+    "type": "win_open",
+    "id": "ie_xiaonei",
+    "app": "ie_xiaonei",
+    "title": "校内网 - 北江大学 - 林舒 - Macrosoft Internet Explorer",
+    "x": 42,
+    "y": 18,
+    "w": 876,
+    "h": 656
+  },
+  { "t": 189.4, "type": "ie_navigate", "winId": "ie_xiaonei", "url": "http://home.xiaonei.com/Home.do?id=20070918", "loaded": false, "mode": "xiaonei" },
+  { "t": 191.2, "type": "xiaonei_set", "view": "home_ep06", "hoverNotice": false, "highlightSeller": false, "repliesVisible": 0, "photoGlitch": false },
+  { "t": 191.2, "type": "ie_navigate", "winId": "ie_xiaonei", "url": "http://home.xiaonei.com/Home.do?id=20070918", "loaded": true, "mode": "xiaonei" },
+  { "t": 191.2, "type": "audio_cue", "cue": "oo_file_recv", "gainDb": -12.0 },
+
+  { "t": 196.2, "type": "cursor_move", "x": 546, "y": 236, "dur": 1.0, "ease": "inOutQuad" },
+  { "t": 197.4, "type": "xiaonei_set", "hoverNotice": true },
+  { "t": 200.6, "type": "cursor_click", "double": false },
+
+  {
+    "t": 201.0,
+    "type": "ie_navigate",
+    "winId": "ie_xiaonei",
+    "url": "http://market.xiaonei.com/bju/post/20070823-0650.html",
+    "loaded": true,
+    "mode": "xiaonei",
+    "title": "【低价急转】九成新联想白色台式主机，650 元自提 - 校内网二手交易版"
+  },
+  {
+    "t": 201.0,
+    "type": "xiaonei_set",
+    "view": "resale_post",
+    "hoverNotice": false,
+    "highlightSeller": false,
+    "repliesVisible": 1,
+    "photoGlitch": false
+  },
+  { "t": 201.0, "type": "audio_cue", "cue": "cold_realization_drop", "gainDb": -5.8 },
+  { "t": 202.2, "type": "audio_cue", "cue": "sub_bass_drone", "dur": 38.6, "gainDb": -19.0 },
+
+  { "t": 207.4, "type": "xiaonei_set", "highlightSeller": true },
+  { "t": 207.4, "type": "audio_cue", "cue": "ghost_appear_sting", "gainDb": -10.5 },
+  { "t": 210.5, "type": "cursor_move", "x": 618, "y": 470, "dur": 1.4, "ease": "inOutQuad" },
+
+  { "t": 221.5, "type": "clock_set", "time": "08:17" },
+  { "t": 221.8, "type": "xiaonei_set", "repliesVisible": 2 },
+  { "t": 221.8, "type": "audio_cue", "cue": "oo_didi_creepy", "gainDb": -5.5 },
+  { "t": 223.2, "type": "audio_cue", "cue": "ep05_linshu_hum_distorted", "dur": 17.5, "gainDb": -14.0 },
+
+  { "t": 228.0, "type": "camera", "zoom": 1.05, "cx": 480, "cy": 356, "dur": 2.6, "ease": "inOutQuad" },
+  { "t": 233.2, "type": "xiaonei_set", "photoGlitch": true },
+  { "t": 233.4, "type": "camera", "zoom": 1.38, "cx": 418, "cy": 356, "dur": 7.2, "ease": "inOutQuad" },
+  { "t": 235.6, "type": "audio_cue", "cue": "bsod_ear_ring", "gainDb": -2.0 },
+  { "t": 241.0, "type": "blackout", "visible": true },
+  { "t": 245.0, "type": "end" }
+]

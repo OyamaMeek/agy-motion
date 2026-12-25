@@ -986,6 +986,156 @@ def add_bsod_ear_ring(left, right, start_sec, hard_cut_sample, rng):
         right[idx] += (ring_r + roar * 0.98) * amp
 
 
+def add_cold_open_ep06_purge(left, right, dur_sec, gain_amp, rng):
+    end_sample = min(len(left), int(round(min(3.98, dur_sec) * SAMPLE_RATE)))
+    mix_mono(left, right, make_clock_tick_thud(), 0.72, gain=gain_amp * 0.92, pan=-0.06, hard_cut_sample=end_sample)
+    mix_mono(left, right, make_mascot_alert(0.84), 1.38, gain=gain_amp * 0.78, pan=0.22, hard_cut_sample=end_sample)
+    mix_mono(left, right, make_clock_tick_thud(), 2.18, gain=gain_amp * 0.98, pan=0.06, hard_cut_sample=end_sample)
+    mix_mono(left, right, make_xp_critical_stop(), 2.86, gain=gain_amp * 0.72, pan=-0.12, hard_cut_sample=end_sample)
+    for i in range(end_sample):
+        t = i / SAMPLE_RATE
+        atk = min(1.0, t / 0.015)
+        rise = 0.62 + 0.38 * (t / max(0.01, dur_sec))
+        hum = (
+            0.46 * math.sin(TWO_PI * 55.0 * t)
+            + 0.28 * math.sin(TWO_PI * 110.0 * t)
+            + 0.16 * math.sin(TWO_PI * 165.0 * t)
+        )
+        whine_l = 0.26 * math.sin(TWO_PI * (3620.0 + 620.0 * (t / max(0.01, dur_sec))) * t)
+        whine_r = 0.26 * math.sin(TWO_PI * (3632.0 + 620.0 * (t / max(0.01, dur_sec))) * t)
+        seek = (1.0 if int(t * 14.0) % 2 == 0 else 0.2) * rng.uniform(-1.0, 1.0) * 0.11
+        left[i] += (hum + whine_l + seek) * atk * rise * gain_amp
+        right[i] += (hum + whine_r - seek) * atk * rise * gain_amp
+
+
+def add_chkdsk_disk_thrash(left, right, start_sec, dur_sec, gain_amp, hard_cut_sample, rng):
+    s0 = int(round(start_sec * SAMPLE_RATE))
+    s1 = min(hard_cut_sample, int(round((start_sec + dur_sec) * SAMPLE_RATE)))
+    if s0 >= s1:
+        return
+    # Continuous 7200 RPM spindle drone (120 Hz + subtle 240 Hz)
+    span = max(1, s1 - s0)
+    for idx in range(s0, s1):
+        t = (idx - s0) / SAMPLE_RATE
+        prog = (idx - s0) / span
+        env = min(1.0, t / 0.35) * max(0.0, 1.0 - max(0.0, prog - 0.96) / 0.04)
+        spin = (
+            0.22 * math.sin(TWO_PI * 120.0 * t)
+            + 0.10 * math.sin(TWO_PI * 240.0 * t)
+            + 0.05 * math.sin(TWO_PI * 360.0 * t)
+        )
+        left[idx] += spin * env * gain_amp * 0.48
+        right[idx] += spin * env * gain_amp * 0.48
+
+    # Deterministic IDE hard drive seek ticks accelerating with purge progress
+    cur = start_sec + 0.12
+    end_t = min(start_sec + dur_sec - 0.08, hard_cut_sample / SAMPLE_RATE)
+    while cur < end_t:
+        prog = (cur - start_sec) / max(0.1, dur_sec)
+        n_samp = int(0.022 * SAMPLE_RATE)
+        tick = array.array("f", [0.0] * n_samp)
+        f1 = rng.uniform(1650.0, 2900.0)
+        f2 = rng.uniform(3200.0, 4600.0)
+        for i in range(n_samp):
+            tt = i / SAMPLE_RATE
+            env = math.exp(-tt * 190.0)
+            tick[i] = (
+                0.55 * math.sin(TWO_PI * f1 * tt)
+                + 0.35 * math.sin(TWO_PI * f2 * tt)
+                + 0.25 * rng.uniform(-1.0, 1.0)
+            ) * env
+        tick_gain = gain_amp * (0.42 + 0.45 * prog)
+        mix_mono(left, right, tick, cur, gain=tick_gain, pan=rng.uniform(-0.22, 0.22), hard_cut_sample=hard_cut_sample)
+        step = max(0.052, (0.21 - 0.14 * prog) * rng.uniform(0.65, 1.35))
+        cur += step
+
+
+def add_bsod_purge_tinnitus(left, right, start_sec, dur_sec, gain_amp, hard_cut_sample, rng):
+    s0 = int(round(start_sec * SAMPLE_RATE))
+    s1 = min(hard_cut_sample, int(round((start_sec + dur_sec) * SAMPLE_RATE)))
+    if s0 >= s1:
+        return
+    span = max(1, s1 - s0)
+    for idx in range(s0, s1):
+        t = (idx - s0) / SAMPLE_RATE
+        prog = (idx - s0) / span
+        atk = min(1.0, t / 0.25)
+        crescendo = 0.45 + 0.55 * prog
+        ring_l = 0.42 * math.sin(TWO_PI * 5180.0 * t) + 0.12 * math.sin(TWO_PI * 2590.0 * t)
+        ring_r = 0.42 * math.sin(TWO_PI * 5192.0 * t) + 0.12 * math.sin(TWO_PI * 2596.0 * t)
+        roar = math.tanh((0.55 * math.sin(TWO_PI * 58.0 * t) + 0.35 * math.sin(TWO_PI * 116.0 * t) + rng.uniform(-0.15, 0.15)) * 1.7) * 0.42
+        left[idx] += (ring_l + roar) * atk * crescendo * gain_amp
+        right[idx] += (ring_r + roar * 0.98) * atk * crescendo * gain_amp
+
+
+def make_power_relay_click(rng):
+    n = int(0.24 * SAMPLE_RATE)
+    buf = array.array("f", [0.0] * n)
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        snap = math.exp(-t * 180.0) * (0.78 * rng.uniform(-1.0, 1.0) + 0.45 * math.sin(TWO_PI * 420.0 * t))
+        clunk = math.exp(-max(0.0, t - 0.018) * 65.0) * math.sin(TWO_PI * 145.0 * t) * (1.0 if t >= 0.018 else 0.0) * 0.55
+        cap_whine = math.exp(-t * 14.0) * math.sin(TWO_PI * (1420.0 - 980.0 * min(1.0, t / 0.22)) * t) * 0.18
+        buf[i] = max(-1.0, min(1.0, snap + clunk + cap_whine))
+    return buf
+
+
+def make_bios_post_beep():
+    n = int(0.15 * SAMPLE_RATE)
+    buf = array.array("f", [0.0] * n)
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        env = min(1.0, t / 0.004) * (1.0 if t < 0.125 else max(0.0, (0.15 - t) / 0.025))
+        s = math.sin(TWO_PI * 1000.0 * t) + 0.22 * math.sin(TWO_PI * 3000.0 * t)
+        buf[i] = math.tanh(s * 1.35) * 0.65 * env
+    return buf
+
+
+def add_xp_startup_chord(left, right, start_sec, gain_amp, hard_cut_sample):
+    # Warm, gentle 2007 major-9 welcome chime (Eb4 - Bb4 - F5 - G5) for clean morning contrast
+    notes = [
+        (0.00, 311.13, 1.45, -0.22),
+        (0.28, 466.16, 1.45, 0.18),
+        (0.56, 698.46, 1.50, -0.10),
+        (0.84, 783.99, 1.85, 0.14),
+        (0.84, 311.13, 1.85, -0.14),
+    ]
+    for dt, freq, dur, pan in notes:
+        s0 = int(round((start_sec + dt) * SAMPLE_RATE))
+        s1 = min(hard_cut_sample, int(round((start_sec + dt + dur) * SAMPLE_RATE)))
+        if s0 >= s1:
+            continue
+        gl = math.cos((pan + 1.0) * math.pi * 0.25)
+        gr = math.sin((pan + 1.0) * math.pi * 0.25)
+        for idx in range(s0, s1):
+            t = (idx - s0) / SAMPLE_RATE
+            env = min(1.0, t / 0.028) * math.exp(-t * 1.95)
+            tone = (
+                0.62 * math.sin(TWO_PI * freq * t)
+                + 0.24 * math.sin(TWO_PI * freq * 2.0 * t) * math.exp(-t * 2.4)
+                + 0.10 * math.sin(TWO_PI * freq * 3.0 * t) * math.exp(-t * 4.0)
+            )
+            left[idx] += tone * env * gain_amp * gl * 0.52
+            right[idx] += tone * env * gain_amp * gr * 0.52
+
+
+def make_cold_realization_drop(rng):
+    n = int(1.95 * SAMPLE_RATE)
+    buf = array.array("f", [0.0] * n)
+    phase = 0.0
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        prog = t / 1.95
+        freq = 215.0 * math.exp(-prog * 1.65) + 38.0
+        phase += TWO_PI * freq / SAMPLE_RATE
+        env = min(1.0, t / 0.018) * math.exp(-t * 1.35)
+        sub = 0.68 * math.sin(phase) + 0.26 * math.sin(phase * 0.5)
+        glass = math.exp(-t * 4.5) * (0.28 * math.sin(TWO_PI * 1840.0 * t) + 0.16 * math.sin(TWO_PI * 2410.0 * t))
+        air = rng.uniform(-1.0, 1.0) * 0.07 * math.exp(-t * 2.8)
+        buf[i] = max(-1.0, min(1.0, (sub + glass + air) * env))
+    return buf
+
+
 def main():
     parser = argparse.ArgumentParser(description="从 ep01_timeline.json 离线合成 44.1kHz 立体声 WAV 音轨")
     parser.add_argument("--timeline", default=None)
@@ -1036,6 +1186,9 @@ def main():
     video_glitch_k = make_video_glitch_tear(rng)
     oo_didi_creepy_k = make_oo_didi_creepy()
     wav_splice_k = make_wav_splice_tear(rng)
+    power_relay_k = make_power_relay_click(rng)
+    bios_beep_k = make_bios_post_beep()
+    cold_drop_k = make_cold_realization_drop(rng)
 
     drop_sec = 85.2
     for ev in events:
@@ -1238,6 +1391,26 @@ def main():
                 add_cold_open_video_freeze(left, right, float(ev.get("dur", 3.98)), gain_amp, rng)
             elif cue == "cold_open_wav_splice":
                 add_cold_open_wav_splice(left, right, float(ev.get("dur", 3.98)), gain_amp, rng)
+            elif cue == "cold_open_ep06_purge":
+                add_cold_open_ep06_purge(left, right, float(ev.get("dur", 3.98)), gain_amp, rng)
+            elif cue == "chkdsk_disk_thrash":
+                add_chkdsk_disk_thrash(left, right, t, float(ev.get("dur", 70.0)), gain_amp, hard_cut_sample, rng)
+            elif cue == "bsod_purge_tinnitus":
+                add_bsod_purge_tinnitus(left, right, t, float(ev.get("dur", 6.5)), gain_amp, hard_cut_sample, rng)
+            elif cue == "power_off_gap":
+                gs0 = int(round(t * SAMPLE_RATE))
+                gs1 = min(hard_cut_sample, int(round((t + float(ev.get("dur", 0.55))) * SAMPLE_RATE)))
+                for gi in range(gs0, gs1):
+                    left[gi] = 0.0
+                    right[gi] = 0.0
+            elif cue == "power_relay_click":
+                mix_mono(left, right, power_relay_k, t, gain=gain_amp, pan=0.0, hard_cut_sample=hard_cut_sample)
+            elif cue == "bios_post_beep":
+                mix_mono(left, right, bios_beep_k, t, gain=gain_amp, pan=0.0, hard_cut_sample=hard_cut_sample)
+            elif cue == "xp_startup_chord":
+                add_xp_startup_chord(left, right, t, gain_amp, hard_cut_sample)
+            elif cue == "cold_realization_drop":
+                mix_mono(left, right, cold_drop_k, t, gain=gain_amp, pan=0.0, hard_cut_sample=hard_cut_sample)
             elif cue == "winrar_extract":
                 add_winrar_extract(left, right, t, float(ev.get("dur", 3.4)), gain_amp, hard_cut_sample, rng)
             elif cue == "ep05_zhouyan_recording":

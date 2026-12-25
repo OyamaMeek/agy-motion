@@ -27,6 +27,7 @@
     trayRecBanner: document.getElementById("tray-rec-banner"),
     trayRecText: document.getElementById("tray-rec-text"),
     trayRecIcon: document.getElementById("tray-rec-icon"),
+    trayMascotIcon: document.getElementById("tray-mascot-icon"),
     trayMuteBanner: document.getElementById("tray-mute-banner"),
     trayMuteText: document.getElementById("tray-mute-text"),
     trayNetX: document.getElementById("tray-net-x"),
@@ -42,10 +43,35 @@
     wordSaveDialog: document.getElementById("word-save-dialog"),
     wordSaveMsg: document.getElementById("word-save-msg"),
     bsodLayer: document.getElementById("bsod-layer"),
+    bsodCore: document.getElementById("bsod-core"),
     bsodPct: document.getElementById("bsod-pct"),
     bsodMascot: document.getElementById("bsod-mascot"),
     bsodMascotImg: document.getElementById("bsod-mascot-img"),
     bsodBubbleText: document.getElementById("bsod-bubble-text"),
+    bsodPurgeCore: document.getElementById("bsod-purge-core"),
+    bpStatusLine: document.getElementById("bp-status-line"),
+    bpPctText: document.getElementById("bp-pct-text"),
+    bpBarTrack: document.getElementById("bp-bar-track"),
+    bpDoneLine: document.getElementById("bp-done-line"),
+    bpLogList: document.getElementById("bp-log-list"),
+    bpMascotCol: document.getElementById("bp-mascot-col"),
+    bpBubble: document.getElementById("bp-bubble"),
+    bpBubbleHdr: document.getElementById("bp-bubble-hdr"),
+    bpBubbleTitle: document.getElementById("bp-bubble-title"),
+    bpBubbleText: document.getElementById("bp-bubble-text"),
+    bpCatBox: document.getElementById("bp-cat-box"),
+    bpMascotImg: document.getElementById("bp-mascot-img"),
+    startMenu: document.getElementById("start-menu"),
+    startBtn: document.getElementById("start-btn"),
+    shutdownDim: document.getElementById("shutdown-dim"),
+    shutdownDialog: document.getElementById("shutdown-dialog"),
+    xpBootLayer: document.getElementById("xp-boot-layer"),
+    xpShutdownScreen: document.getElementById("xp-shutdown-screen"),
+    xpsCaption: document.getElementById("xps-caption"),
+    xpsSubtext: document.getElementById("xps-subtext"),
+    xpBiosScreen: document.getElementById("xp-bios-screen"),
+    xpBootScreen: document.getElementById("xp-boot-screen"),
+    xpbBlocks: document.getElementById("xpb-blocks"),
     shutterLayer: document.getElementById("shutter-flash-layer"),
     shutterWhite: document.getElementById("shutter-flash-white"),
     shutterVfLabel: document.getElementById("shutter-vf-label"),
@@ -218,6 +244,30 @@
       },
       errors: [],
       bsod: { visible: false, mode: "cold_open", progress: 14, showMascot: false, mascotSrc: "assets/images/mascot_stare.png", bubble: "" },
+      bsodPurge: {
+        visible: false,
+        startProgress: 0,
+        targetProgress: 0,
+        progress: 0,
+        t0: 0,
+        dur: 0,
+        statusLine: "正在执行 23:30 隐藏分区完整性自检与内存强制清除（请勿切断电源）",
+        doneLine: "",
+        logs: [],
+        threatLevel: 0,
+        mascotVisible: true,
+        mascotGlitch: 0,
+        mascotOpacity: 1.0,
+        bubbleVisible: false,
+        bubbleTitle: "桌面助手 · 小满",
+        bubbleText: "",
+        bubbleMode: "normal",
+      },
+      startMenu: { visible: false, hoverItem: "", pressedItem: "" },
+      shutdownDialog: { visible: false, hoverBtn: "", pressedBtn: "" },
+      xpBoot: { visible: false, mode: "shutting_down", caption: "Windows 正在关机...", subtext: "正在保存您的设置..." },
+      myComputer: { hideZDrive: false },
+      xiaonei: { view: "default", hoverNotice: false, highlightSeller: false, repliesVisible: 0, photoGlitch: false },
       blackout: false,
     };
 
@@ -889,6 +939,10 @@
           state.wordAllSelected = Boolean(ev.selected);
           break;
         case "error_popup":
+          if (ev.clear) {
+            state.errors = [];
+            break;
+          }
           state.errors.push({
             id: ev.id,
             x: ev.x,
@@ -897,9 +951,82 @@
             text: ev.text,
           });
           break;
+        case "start_menu_set":
+          if (ev.visible !== undefined) state.startMenu.visible = Boolean(ev.visible);
+          if (ev.hoverItem !== undefined) state.startMenu.hoverItem = ev.hoverItem || "";
+          if (ev.pressedItem !== undefined) state.startMenu.pressedItem = ev.pressedItem || "";
+          break;
+        case "shutdown_dialog_set":
+          if (ev.visible !== undefined) state.shutdownDialog.visible = Boolean(ev.visible);
+          if (ev.hoverBtn !== undefined) state.shutdownDialog.hoverBtn = ev.hoverBtn || "";
+          if (ev.pressedBtn !== undefined) state.shutdownDialog.pressedBtn = ev.pressedBtn || "";
+          break;
+        case "xp_boot_set":
+          if (ev.visible !== undefined) state.xpBoot.visible = Boolean(ev.visible);
+          if (ev.mode !== undefined) state.xpBoot.mode = ev.mode;
+          if (ev.caption !== undefined) state.xpBoot.caption = ev.caption;
+          if (ev.subtext !== undefined) state.xpBoot.subtext = ev.subtext;
+          break;
+        case "my_computer_set":
+          if (ev.hideZDrive !== undefined) state.myComputer.hideZDrive = Boolean(ev.hideZDrive);
+          break;
+        case "xiaonei_set":
+          if (ev.view !== undefined) state.xiaonei.view = ev.view;
+          if (ev.hoverNotice !== undefined) state.xiaonei.hoverNotice = Boolean(ev.hoverNotice);
+          if (ev.highlightSeller !== undefined) state.xiaonei.highlightSeller = Boolean(ev.highlightSeller);
+          if (ev.repliesVisible !== undefined) state.xiaonei.repliesVisible = Number(ev.repliesVisible);
+          if (ev.photoGlitch !== undefined) state.xiaonei.photoGlitch = Boolean(ev.photoGlitch);
+          break;
+        case "bsod_purge_set": {
+          const bp = state.bsodPurge;
+          if (bp.dur > 0 && bp.targetProgress !== bp.startProgress) {
+            const prevU = Math.max(0, Math.min(1, (ev.t - bp.t0) / bp.dur));
+            bp.progress = Math.round(bp.startProgress + (bp.targetProgress - bp.startProgress) * prevU);
+            bp.startProgress = bp.progress;
+            bp.targetProgress = bp.progress;
+            bp.dur = 0;
+          }
+          if (ev.visible !== undefined) bp.visible = Boolean(ev.visible);
+          if (ev.progress !== undefined) {
+            bp.startProgress = Number(ev.progress);
+            bp.progress = Number(ev.progress);
+            if (ev.targetProgress === undefined) {
+              bp.targetProgress = bp.startProgress;
+              bp.dur = 0;
+            }
+          }
+          if (ev.targetProgress !== undefined) {
+            bp.targetProgress = Number(ev.targetProgress);
+            bp.t0 = ev.t;
+            bp.dur = Number(ev.dur || 0);
+            if (bp.dur <= 0) {
+              bp.progress = bp.targetProgress;
+              bp.startProgress = bp.targetProgress;
+            }
+          }
+          if (ev.statusLine !== undefined) bp.statusLine = ev.statusLine;
+          if (ev.doneLine !== undefined) bp.doneLine = ev.doneLine;
+          if (Array.isArray(ev.logs)) bp.logs = ev.logs;
+          if (ev.threatLevel !== undefined) bp.threatLevel = Number(ev.threatLevel);
+          if (ev.mascotVisible !== undefined) bp.mascotVisible = Boolean(ev.mascotVisible);
+          if (ev.mascotGlitch !== undefined) bp.mascotGlitch = Number(ev.mascotGlitch);
+          if (ev.mascotOpacity !== undefined) bp.mascotOpacity = Number(ev.mascotOpacity);
+          if (ev.bubbleVisible !== undefined) bp.bubbleVisible = Boolean(ev.bubbleVisible);
+          if (ev.bubbleTitle !== undefined) bp.bubbleTitle = ev.bubbleTitle;
+          if (ev.bubbleText !== undefined) bp.bubbleText = ev.bubbleText;
+          if (ev.bubbleMode !== undefined) bp.bubbleMode = ev.bubbleMode;
+          break;
+        }
         default:
           break;
       }
+    }
+
+    if (state.bsodPurge.visible && state.bsodPurge.dur > 0 && state.bsodPurge.targetProgress !== state.bsodPurge.startProgress) {
+      const u = Math.max(0, Math.min(1, (t - state.bsodPurge.t0) / state.bsodPurge.dur));
+      state.bsodPurge.progress = Math.round(
+        state.bsodPurge.startProgress + (state.bsodPurge.targetProgress - state.bsodPurge.startProgress) * u
+      );
     }
 
     // Finalize camera & mascot animations at t
@@ -1288,92 +1415,174 @@
       dom.errorLayer.innerHTML = errsHtml;
     }
 
-    // 10. Desktop Mascot "Xiao Man" (Sleep Zzz / Awake-Still / Real-time Pupil Tracking / Half-Screen Crawl + Balloon)
+    // 10. Desktop Mascot "Xiao Man" (Sleep Zzz / Awake-Still / Real-time Pupil Tracking / Half-Screen Crawl / Gone + Balloon)
     const m = state.mascot;
-    const jitterX = m.glitch > 0 ? Math.sin(tSec * 73.0) * 4.5 * m.glitch : 0;
-    const jitterY = m.glitch > 0 ? Math.cos(tSec * 59.0) * 3.0 * m.glitch : 0;
-    dom.mascotLayer.style.right = `${(22 - m.offsetX + jitterX).toFixed(1)}px`;
-    dom.mascotLayer.style.bottom = `${(30 + m.offsetY + jitterY).toFixed(1)}px`;
-    dom.mascotLayer.style.transform = "none";
-
-    const wantMascotSrc = "../" + m.src;
-    if (dom.mascotImg.getAttribute("src") !== wantMascotSrc) {
-      dom.mascotImg.setAttribute("src", wantMascotSrc);
+    const mascotGone = m.state === "gone";
+    dom.mascotLayer.classList.toggle("hidden", mascotGone);
+    if (dom.trayMascotIcon) {
+      dom.trayMascotIcon.classList.toggle("hidden", mascotGone);
     }
+    if (!mascotGone) {
+      const jitterX = m.glitch > 0 ? Math.sin(tSec * 73.0) * 4.5 * m.glitch : 0;
+      const jitterY = m.glitch > 0 ? Math.cos(tSec * 59.0) * 3.0 * m.glitch : 0;
+      dom.mascotLayer.style.right = `${(22 - m.offsetX + jitterX).toFixed(1)}px`;
+      dom.mascotLayer.style.bottom = `${(30 + m.offsetY + jitterY).toFixed(1)}px`;
+      dom.mascotLayer.style.transform = "none";
 
-    const isCrawlSprite = m.src.includes("mascot_crawl");
-    const baseLeftX = isCrawlSprite ? 32.29 : 29.7;
-    const baseRightX = isCrawlSprite ? 69.79 : 67.2;
-    const baseEyeY = isCrawlSprite ? 39.0 : 39.1;
-
-    if (m.state === "sleep") {
-      const breath = 1 + 0.025 * Math.sin(tSec * 2.5);
-      dom.mascotWrap.style.transform = `scale(${m.scale.toFixed(3)}, ${(m.scale * breath).toFixed(4)})`;
-      dom.mascotWrap.style.transformOrigin = "bottom right";
-      dom.mascotZzz.classList.remove("hidden");
-      dom.mascotEyes.classList.add("hidden");
-
-      const zNodes = dom.mascotZzz.querySelectorAll(".zzz");
-      zNodes.forEach((zn, idx) => {
-        const ph = (tSec * 0.65 + idx * 0.33) % 1;
-        const x = 6 + idx * 11 + Math.sin(ph * Math.PI * 2) * 3;
-        const y = 22 - ph * 26;
-        const op = ph < 0.2 ? ph / 0.2 : ph > 0.8 ? (1 - ph) / 0.2 : 1;
-        zn.style.left = `${x.toFixed(1)}px`;
-        zn.style.top = `${y.toFixed(1)}px`;
-        zn.style.fontSize = `${10 + idx * 2}px`;
-        zn.style.opacity = op.toFixed(2);
-      });
-    } else if (m.state === "awake_still") {
-      dom.mascotWrap.style.transform = `scale(${m.scale.toFixed(3)})`;
-      dom.mascotWrap.style.transformOrigin = "bottom right";
-      dom.mascotZzz.classList.add("hidden");
-      dom.mascotEyes.classList.add("hidden");
-    } else {
-      // "stare" / "crawl": eyes snapped wide open, pupils track cursor or lock dead-center onto viewer
-      dom.mascotWrap.style.transform = `scale(${m.scale.toFixed(3)})`;
-      dom.mascotWrap.style.transformOrigin = "bottom right";
-      dom.mascotZzz.classList.add("hidden");
-      dom.mascotEyes.classList.remove("hidden");
-
-      let offX = 0;
-      let offY = 0;
-      if (m.lookMode !== "viewer") {
-        const targetX = m.lookMode === "word" ? 310 : state.cursor.x;
-        const targetY = m.lookMode === "word" ? 275 : state.cursor.y;
-        const faceX = 960 - (22 - m.offsetX) - 43 * m.scale;
-        const faceY = 720 - (30 + m.offsetY) - 50 * m.scale;
-        const dx = targetX - faceX;
-        const dy = targetY - faceY;
-        const dist = Math.hypot(dx, dy) || 1;
-        const k = Math.min(1, dist / 140);
-        offX = (dx / dist) * k * 4.2;
-        offY = (dy / dist) * k * 2.6;
+      const wantMascotSrc = "../" + m.src;
+      if (dom.mascotImg.getAttribute("src") !== wantMascotSrc) {
+        dom.mascotImg.setAttribute("src", wantMascotSrc);
       }
 
-      const ps = m.pupilScale || 1.0;
-      dom.pupilLeft.style.left = `${(baseLeftX + offX).toFixed(2)}%`;
-      dom.pupilLeft.style.top = `${(baseEyeY + offY).toFixed(2)}%`;
-      dom.pupilLeft.style.transform = `translate(-50%, -50%) scale(${ps.toFixed(2)})`;
-      dom.pupilRight.style.left = `${(baseRightX + offX).toFixed(2)}%`;
-      dom.pupilRight.style.top = `${(baseEyeY + offY).toFixed(2)}%`;
-      dom.pupilRight.style.transform = `translate(-50%, -50%) scale(${ps.toFixed(2)})`;
+      const isCrawlSprite = m.src.includes("mascot_crawl");
+      const baseLeftX = isCrawlSprite ? 32.29 : 29.7;
+      const baseRightX = isCrawlSprite ? 69.79 : 67.2;
+      const baseEyeY = isCrawlSprite ? 39.0 : 39.1;
+
+      if (m.state === "sleep") {
+        const breath = 1 + 0.025 * Math.sin(tSec * 2.5);
+        dom.mascotWrap.style.transform = `scale(${m.scale.toFixed(3)}, ${(m.scale * breath).toFixed(4)})`;
+        dom.mascotWrap.style.transformOrigin = "bottom right";
+        dom.mascotZzz.classList.remove("hidden");
+        dom.mascotEyes.classList.add("hidden");
+
+        const zNodes = dom.mascotZzz.querySelectorAll(".zzz");
+        zNodes.forEach((zn, idx) => {
+          const ph = (tSec * 0.65 + idx * 0.33) % 1;
+          const x = 6 + idx * 11 + Math.sin(ph * Math.PI * 2) * 3;
+          const y = 22 - ph * 26;
+          const op = ph < 0.2 ? ph / 0.2 : ph > 0.8 ? (1 - ph) / 0.2 : 1;
+          zn.style.left = `${x.toFixed(1)}px`;
+          zn.style.top = `${y.toFixed(1)}px`;
+          zn.style.fontSize = `${10 + idx * 2}px`;
+          zn.style.opacity = op.toFixed(2);
+        });
+      } else if (m.state === "awake_still") {
+        dom.mascotWrap.style.transform = `scale(${m.scale.toFixed(3)})`;
+        dom.mascotWrap.style.transformOrigin = "bottom right";
+        dom.mascotZzz.classList.add("hidden");
+        dom.mascotEyes.classList.add("hidden");
+      } else {
+        dom.mascotWrap.style.transform = `scale(${m.scale.toFixed(3)})`;
+        dom.mascotWrap.style.transformOrigin = "bottom right";
+        dom.mascotZzz.classList.add("hidden");
+        dom.mascotEyes.classList.remove("hidden");
+
+        let offX = 0;
+        let offY = 0;
+        if (m.lookMode !== "viewer") {
+          const targetX = m.lookMode === "word" ? 310 : state.cursor.x;
+          const targetY = m.lookMode === "word" ? 275 : state.cursor.y;
+          const faceX = 960 - (22 - m.offsetX) - 43 * m.scale;
+          const faceY = 720 - (30 + m.offsetY) - 50 * m.scale;
+          const dx = targetX - faceX;
+          const dy = targetY - faceY;
+          const dist = Math.hypot(dx, dy) || 1;
+          const k = Math.min(1, dist / 140);
+          offX = (dx / dist) * k * 4.2;
+          offY = (dy / dist) * k * 2.6;
+        }
+
+        const ps = m.pupilScale || 1.0;
+        dom.pupilLeft.style.left = `${(baseLeftX + offX).toFixed(2)}%`;
+        dom.pupilLeft.style.top = `${(baseEyeY + offY).toFixed(2)}%`;
+        dom.pupilLeft.style.transform = `translate(-50%, -50%) scale(${ps.toFixed(2)})`;
+        dom.pupilRight.style.left = `${(baseRightX + offX).toFixed(2)}%`;
+        dom.pupilRight.style.top = `${(baseEyeY + offY).toFixed(2)}%`;
+        dom.pupilRight.style.transform = `translate(-50%, -50%) scale(${ps.toFixed(2)})`;
+      }
+
+      if (m.bubbleVisible) {
+        dom.mascotBubble.classList.remove("hidden");
+        dom.mascotBubble.classList.toggle("urgent", m.bubbleUrgent);
+        dom.mascotBubble.classList.toggle("giant", m.bubbleGiant);
+        const bubbleBottom = Math.min(485, Math.round(86 * m.scale + 10));
+        dom.mascotBubble.style.bottom = `${bubbleBottom}px`;
+        dom.mascotBubbleText.innerHTML = window.StudioApps.escapeHtml(m.bubbleText).replace(/\n/g, "<br/>");
+      } else {
+        dom.mascotBubble.classList.add("hidden");
+      }
     }
 
-    if (m.bubbleVisible) {
-      dom.mascotBubble.classList.remove("hidden");
-      dom.mascotBubble.classList.toggle("urgent", m.bubbleUrgent);
-      dom.mascotBubble.classList.toggle("giant", m.bubbleGiant);
-      const bubbleBottom = Math.min(485, Math.round(86 * m.scale + 10));
-      dom.mascotBubble.style.bottom = `${bubbleBottom}px`;
-      dom.mascotBubbleText.innerHTML = window.StudioApps.escapeHtml(m.bubbleText).replace(/\n/g, "<br/>");
-    } else {
-      dom.mascotBubble.classList.add("hidden");
+    // 10b. XP Start Menu & Shutdown Dialog (Ep 06)
+    dom.startMenu.classList.toggle("hidden", !state.startMenu.visible);
+    if (dom.startBtn) {
+      dom.startBtn.classList.toggle("pressed", state.startMenu.visible);
+    }
+    if (state.startMenu.visible) {
+      dom.startMenu.querySelectorAll(".sm-foot-btn").forEach((el) => {
+        el.classList.toggle("hover", el.dataset.sm === state.startMenu.hoverItem);
+        el.classList.toggle("pressed", el.dataset.sm === state.startMenu.pressedItem);
+      });
     }
 
-    // 11. Custom Chinese Windows XP BSOD
-    if (state.bsod.visible) {
+    dom.shutdownDim.classList.toggle("hidden", !state.shutdownDialog.visible);
+    dom.shutdownDialog.classList.toggle("hidden", !state.shutdownDialog.visible);
+    if (state.shutdownDialog.visible) {
+      dom.shutdownDialog.querySelectorAll(".sd-btn-col").forEach((col) => {
+        col.classList.toggle("hover", col.dataset.sd === state.shutdownDialog.hoverBtn);
+        col.classList.toggle("pressed", col.dataset.sd === state.shutdownDialog.pressedBtn);
+      });
+    }
+
+    // 11. Custom Chinese Windows XP BSOD (Ep 01/02 standard + Ep 06 Z-kernel purge)
+    const bp = state.bsodPurge;
+    if (bp.visible) {
       dom.bsodLayer.classList.remove("hidden");
+      dom.bsodLayer.classList.remove("ep02-capture");
+      dom.bsodLayer.classList.add("ep06-purge");
+      dom.bsodCore.classList.add("hidden");
+      dom.bsodPurgeCore.classList.remove("hidden");
+
+      dom.bpStatusLine.textContent = bp.statusLine;
+      const pct = Math.max(0, Math.min(100, Math.round(bp.progress)));
+      dom.bpPctText.textContent = `${pct}%`;
+      dom.bpPctText.classList.toggle("done", pct >= 100);
+
+      const totalSegs = 28;
+      const filledSegs = Math.round((pct / 100) * totalSegs);
+      let segHtml = "";
+      for (let si = 0; si < totalSegs; si++) {
+        const cls = si < filledSegs ? (pct >= 100 ? "bp-seg done" : "bp-seg filled") : "bp-seg";
+        segHtml += `<span class="${cls}"></span>`;
+      }
+      dom.bpBarTrack.innerHTML = segHtml;
+
+      if (bp.doneLine) {
+        dom.bpDoneLine.classList.remove("hidden");
+        dom.bpDoneLine.textContent = bp.doneLine;
+      } else {
+        dom.bpDoneLine.classList.add("hidden");
+      }
+
+      dom.bpLogList.innerHTML = (bp.logs || [])
+        .map((ln) => {
+          const cls = ln.kind === "threat" ? "threat" : ln.kind === "chkdsk" ? "chkdsk" : ln.kind === "done" ? "done" : "warn";
+          return `<div class="bp-log-item ${cls}">${window.StudioApps.escapeHtml(ln.text)}</div>`;
+        })
+        .join("");
+
+      dom.bpMascotCol.classList.toggle("hidden", !bp.mascotVisible);
+      if (bp.mascotVisible) {
+        const gx = bp.mascotGlitch > 0 ? Math.sin(tSec * 89.0) * 6.5 * bp.mascotGlitch : 0;
+        const gy = bp.mascotGlitch > 0 ? Math.cos(tSec * 67.0) * 3.5 * bp.mascotGlitch : 0;
+        dom.bpCatBox.style.transform = `translate(${gx.toFixed(1)}px, ${gy.toFixed(1)}px)`;
+        dom.bpCatBox.style.opacity = String(Math.max(0, Math.min(1, bp.mascotOpacity)).toFixed(2));
+        dom.bpCatBox.classList.toggle("glitching", bp.mascotGlitch >= 0.45);
+
+        dom.bpBubble.classList.toggle("hidden", !bp.bubbleVisible);
+        if (bp.bubbleVisible) {
+          dom.bpBubble.classList.toggle("mother-mode", bp.bubbleMode === "mother");
+          dom.bpBubble.classList.toggle("corrupt-mode", bp.bubbleMode === "corrupt");
+          dom.bpBubbleTitle.textContent = bp.bubbleTitle || "桌面助手 · 小满";
+          dom.bpBubbleText.innerHTML = window.StudioApps.escapeHtml(bp.bubbleText || "").replace(/\n/g, "<br/>");
+        }
+      }
+    } else if (state.bsod.visible) {
+      dom.bsodLayer.classList.remove("hidden");
+      dom.bsodLayer.classList.remove("ep06-purge");
+      dom.bsodCore.classList.remove("hidden");
+      dom.bsodPurgeCore.classList.add("hidden");
       dom.bsodLayer.classList.toggle("ep02-capture", state.bsod.mode === "ep02_2331");
       dom.bsodPct.textContent = String(state.bsod.progress);
       if (state.bsod.showMascot) {
@@ -1389,6 +1598,23 @@
     } else {
       dom.bsodLayer.classList.add("hidden");
       dom.bsodLayer.classList.remove("ep02-capture");
+      dom.bsodLayer.classList.remove("ep06-purge");
+    }
+
+    // 11b. XP Shutdown / BIOS Purge / Classic Boot Screen (Ep 06)
+    dom.xpBootLayer.classList.toggle("hidden", !state.xpBoot.visible);
+    if (state.xpBoot.visible) {
+      dom.xpShutdownScreen.classList.toggle("hidden", state.xpBoot.mode !== "shutting_down");
+      dom.xpBiosScreen.classList.toggle("hidden", state.xpBoot.mode !== "bios_purge");
+      dom.xpBootScreen.classList.toggle("hidden", state.xpBoot.mode !== "xp_boot");
+      if (state.xpBoot.mode === "shutting_down") {
+        dom.xpsCaption.textContent = state.xpBoot.caption || "Windows 正在关机...";
+        dom.xpsSubtext.textContent = state.xpBoot.subtext || "正在保存您的设置...";
+      } else if (state.xpBoot.mode === "xp_boot") {
+        const cycle = (tSec * 1.15) % 1.0;
+        const leftPx = -42 + cycle * 212;
+        dom.xpbBlocks.style.transform = `translateX(${leftPx.toFixed(1)}px)`;
+      }
     }
 
     // 12. Hijack Snap Vector & Virtual Cursor
@@ -1406,7 +1632,8 @@
       dom.hijackRing.classList.add("hidden");
     }
 
-    dom.cursorLayer.style.display = state.bsod.visible ? "none" : "block";
+    const hideCursor = state.bsod.visible || state.bsodPurge.visible || state.xpBoot.visible || state.blackout;
+    dom.cursorLayer.style.display = hideCursor ? "none" : "block";
     dom.cursorLayer.style.left = `${state.cursor.x.toFixed(1)}px`;
     dom.cursorLayer.style.top = `${state.cursor.y.toFixed(1)}px`;
 

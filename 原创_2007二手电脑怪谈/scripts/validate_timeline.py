@@ -49,6 +49,12 @@ ALLOWED_TYPES = {
     "minesweeper_set",
     "winrar_set",
     "wav_player_set",
+    "start_menu_set",
+    "shutdown_dialog_set",
+    "xp_boot_set",
+    "bsod_purge_set",
+    "my_computer_set",
+    "xiaonei_set",
     "recycle_set_files",
     "recycle_select",
     "recycle_context",
@@ -120,7 +126,9 @@ def main():
 
     episode = meta.get("episode")
     if not episode:
-        if "ep05" in timeline_path.name:
+        if "ep06" in timeline_path.name:
+            episode = "ep06"
+        elif "ep05" in timeline_path.name:
             episode = "ep05"
         elif "ep04" in timeline_path.name:
             episode = "ep04"
@@ -210,6 +218,20 @@ def main():
     ep5_mascot_finale_bubble = False
     ep5_ep06_2330_hook = False
 
+    # Ep 06 milestone flags
+    ep6_cold_open_purge = False
+    ep6_diary_escape = False
+    ep6_start_menu = False
+    ep6_shutdown_dialog = False
+    ep6_bsod_mother_plea = False
+    ep6_bsod_100 = False
+    ep6_reboot_sequence = False
+    ep6_clean_desktop = False
+    ep6_mascot_gone = False
+    ep6_my_computer_no_z = False
+    ep6_xiaonei_resale_view = False
+    ep6_xiaonei_replies_2 = False
+
     has_recovery_dlg = False
     has_tray_muted = False
     has_net_connected = False
@@ -278,8 +300,37 @@ def main():
                 ep5_pwd_hint = True
             elif wid == "img_lab404":
                 ep5_lab404_photo = True
+            elif wid == "note_lab_diary":
+                ep6_diary_escape = True
             elif wid in ("img_01", "img_03", "img_04"):
                 ep3_prev_owners_seen.add(wid)
+        elif ev_type == "desktop_profile":
+            if ev.get("profile") == "ep06_clean":
+                ep6_clean_desktop = True
+        elif ev_type == "start_menu_set":
+            if ev.get("visible"):
+                ep6_start_menu = True
+        elif ev_type == "shutdown_dialog_set":
+            if ev.get("visible") and ev.get("pressedBtn") == "shutdown":
+                ep6_shutdown_dialog = True
+        elif ev_type == "bsod_purge_set":
+            if ev.get("visible") and t < 4.0 and ev.get("bubbleMode") == "mother":
+                ep6_cold_open_purge = True
+            if ev.get("visible") is not False and t >= 70.0 and ev.get("bubbleMode") == "mother" and ("妈妈" in str(ev.get("bubbleText", "")) or "舒舒" in str(ev.get("bubbleText", ""))):
+                ep6_bsod_mother_plea = True
+            if ev.get("visible") is not False and t >= 130.0 and (int(ev.get("progress", 0)) >= 100 or int(ev.get("targetProgress", 0)) >= 100):
+                ep6_bsod_100 = True
+        elif ev_type == "xp_boot_set":
+            if ev.get("visible") and ev.get("mode") == "xp_boot":
+                ep6_reboot_sequence = True
+        elif ev_type == "my_computer_set":
+            if ev.get("hideZDrive") is True:
+                ep6_my_computer_no_z = True
+        elif ev_type == "xiaonei_set":
+            if ev.get("view") == "resale_post":
+                ep6_xiaonei_resale_view = True
+            if int(ev.get("repliesVisible", 0)) >= 2:
+                ep6_xiaonei_replies_2 = True
         elif ev_type == "tray_net":
             if ev.get("disconnected"):
                 ep3_net_disconnected = True
@@ -355,6 +406,8 @@ def main():
                 has_mascot_stop_zzz = True
             elif ev.get("state") == "stare":
                 has_mascot_stare = True
+            elif ev.get("state") == "gone":
+                ep6_mascot_gone = True
             if "mascot_crawl" in str(ev.get("src", "")) and float(ev.get("scale", 1.0)) >= 4.0:
                 ep2_mascot_half_screen_crawl = True
         elif ev_type == "recycle_restore":
@@ -416,7 +469,22 @@ def main():
     if events[-1].get("type") != "end" or abs(events[-1]["t"] - duration) > 1e-6:
         fail("末条事件必须为 type='end' 且时间戳等于 meta.duration。")
 
-    if episode == "ep05":
+    if episode == "ep06":
+        required_checks = [
+            (ep6_cold_open_purge, "缺少第 06 集第一幕 0–4s 蓝屏 87% 与母亲口吻求饶冷开场"),
+            (ep5_offline_muted, "缺少第二幕 23:25 断网与静音物理准备状态"),
+            (ep6_diary_escape, "缺少第二幕重读 2005 实验室日记第 4 条逃生法"),
+            (ep6_start_menu, "缺少第三幕 23:30 打开 XP 开始菜单事件"),
+            (ep6_shutdown_dialog and has_cursor_hijack, "缺少第三幕 XP 关机对话框与突破鼠标劫持强点关闭"),
+            (ep6_bsod_mother_plea, "缺少第四幕蓝屏硬扛期间小满以母亲口吻求饶气泡"),
+            (ep6_bsod_100, "缺少第四幕蓝屏磁盘校验进度走到 100% 事件"),
+            (ep6_reboot_sequence, "缺少第五幕 100% 重启与经典 Windows XP 开机启动序列"),
+            (ep6_clean_desktop and ep6_mascot_gone, "缺少第五幕重启后桌面恢复干净与小满彻底消失状态"),
+            (ep6_my_computer_no_z, "缺少第五幕打开我的电脑验证隐藏分区 Z:\\ 消失"),
+            (has_net_connected and ep6_xiaonei_resale_view and ep6_xiaonei_replies_2, "缺少第六幕重连网络打开校内网昨夜 650 元自提转让帖与自动回复"),
+            (has_blackout_cut, "缺少第六幕 241.0s 硬切黑屏死寂事件"),
+        ]
+    elif episode == "ep05":
         required_checks = [
             (ep5_cold_open_wav, "缺少第 05 集第一幕 0–4s 录音机波形剪接冷开场"),
             (ep5_offline_muted, "缺少第二幕断网与静音开机状态"),

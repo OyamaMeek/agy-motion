@@ -96,16 +96,30 @@ const SHOTS_EP05 = [
   { name: "09_3m52s_loop_lock_finale.png", t: 232.0 },
 ];
 
+const SHOTS_EP06 = [
+  { name: "01_0m02s_cold_open_purge_mother.png", t: 2.2 },
+  { name: "02_0m26s_diary_escape_rule.png", t: 26.0 },
+  { name: "03_0m52s_start_menu_2330.png", t: 52.0 },
+  { name: "04_1m04s_shutdown_hijack_block.png", t: 64.5 },
+  { name: "05_1m30s_bsod_purge_threats.png", t: 90.0 },
+  { name: "06_2m08s_bsod_mother_plea.png", t: 128.0 },
+  { name: "07_2m44s_clean_desktop_no_mascot.png", t: 164.0 },
+  { name: "08_2m54s_my_computer_no_z.png", t: 174.0 },
+  { name: "09_3m52s_xiaonei_resale_650_twist.png", t: 232.0 },
+];
+
 const SHOTS =
-  episode === "ep05"
-    ? SHOTS_EP05
-    : episode === "ep04"
-      ? SHOTS_EP04
-      : episode === "ep03"
-        ? SHOTS_EP03
-        : episode === "ep02"
-          ? SHOTS_EP02
-          : SHOTS_EP01;
+  episode === "ep06"
+    ? SHOTS_EP06
+    : episode === "ep05"
+      ? SHOTS_EP05
+      : episode === "ep04"
+        ? SHOTS_EP04
+        : episode === "ep03"
+          ? SHOTS_EP03
+          : episode === "ep02"
+            ? SHOTS_EP02
+            : SHOTS_EP01;
 
 function createStaticServer(rootDir) {
   return http.createServer((req, res) => {

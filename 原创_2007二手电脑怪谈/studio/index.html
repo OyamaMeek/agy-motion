@@ -76,6 +76,63 @@
           <div id="error-layer"></div>
         </div>
 
+        <div id="start-menu" class="hidden">
+          <div class="sm-header">
+            <div class="sm-avatar">👩</div>
+            <div class="sm-user">林舒</div>
+          </div>
+          <div class="sm-body">
+            <div class="sm-left">
+              <div class="sm-item sm-pin"><span class="sm-ico">🌐</span><div><b>Internet</b><div class="sm-sub">Macrosoft IE 6</div></div></div>
+              <div class="sm-item sm-pin"><span class="sm-ico">🐧</span><div><b>OO2008</b><div class="sm-sub">即时聊天</div></div></div>
+              <div class="sm-sep"></div>
+              <div class="sm-item"><span class="sm-ico">📘</span><span>Macrosoft Word 2003</span></div>
+              <div class="sm-item"><span class="sm-ico">📝</span><span>记事本</span></div>
+              <div class="sm-item"><span class="sm-ico">🎵</span><span>千千聆听</span></div>
+              <div class="sm-item"><span class="sm-ico">💣</span><span>扫雷</span></div>
+              <div class="sm-allprogs">所有程序(P) <span class="sm-arrow">▶</span></div>
+            </div>
+            <div class="sm-right">
+              <div class="sm-r-item"><span class="sm-r-ico">📁</span><span>我的文档</span></div>
+              <div class="sm-r-item"><span class="sm-r-ico">🖼</span><span>图片收藏</span></div>
+              <div class="sm-r-item"><span class="sm-r-ico">💻</span><span>我的电脑</span></div>
+              <div class="sm-r-sep"></div>
+              <div class="sm-r-item"><span class="sm-r-ico">⚙</span><span>控制面板</span></div>
+              <div class="sm-r-item"><span class="sm-r-ico">🔍</span><span>搜索(S)</span></div>
+              <div class="sm-r-item"><span class="sm-r-ico">▶</span><span>运行(R)...</span></div>
+            </div>
+          </div>
+          <div class="sm-footer">
+            <div class="sm-foot-btn" data-sm="logoff"><span class="sm-foot-ico logoff">🔑</span><span>注销(<u>L</u>)</span></div>
+            <div class="sm-foot-btn" data-sm="shutdown"><span class="sm-foot-ico shutdown">⏻</span><span>关闭计算机(<u>U</u>)</span></div>
+          </div>
+        </div>
+
+        <div id="shutdown-dim" class="hidden"></div>
+        <div id="shutdown-dialog" class="hidden">
+          <div class="sd-hdr">
+            <span class="sd-title">关闭计算机</span>
+            <span class="sd-flag">❖</span>
+          </div>
+          <div class="sd-body">
+            <div class="sd-btn-col" data-sd="standby">
+              <div class="sd-icon-btn standby">⏾</div>
+              <div class="sd-btn-lbl">待机(<u>S</u>)</div>
+            </div>
+            <div class="sd-btn-col" data-sd="shutdown">
+              <div class="sd-icon-btn shutdown">⏻</div>
+              <div class="sd-btn-lbl">关闭(<u>U</u>)</div>
+            </div>
+            <div class="sd-btn-col" data-sd="restart">
+              <div class="sd-icon-btn restart">↻</div>
+              <div class="sd-btn-lbl">重新启动(<u>R</u>)</div>
+            </div>
+          </div>
+          <div class="sd-foot">
+            <span class="sd-cancel-btn">取消</span>
+          </div>
+        </div>
+
         <div id="taskbar">
           <div id="start-btn">
             <span class="start-flag">❖</span>
@@ -109,7 +166,7 @@
               <div class="hw-balloon-tail"></div>
             </div>
             <span id="tray-rec-icon" class="tray-ico rec-ico hidden" title="录音设备">🎤</span>
-            <span class="tray-ico" title="小满桌面助手">🐱</span>
+            <span id="tray-mascot-icon" class="tray-ico" title="小满桌面助手">🐱</span>
             <span id="tray-net-icon" class="tray-ico" title="本地连接 已连接 (100.0 Mbps)">🖧<span id="tray-net-x" class="net-x-badge hidden">×</span></span>
             <span id="tray-vol-icon" class="tray-ico" title="音量">🔊</span>
             <span id="tray-clock">23:18</span>
@@ -176,6 +233,87 @@
                 </div>
               </div>
             </div>
+          </div>
+
+          <div id="bsod-purge-core" class="hidden">
+            <div class="bp-top-row">
+              <span class="bsod-code bp-code">Z_KERNEL_PURGE_ACTIVE</span>
+              <span class="bp-stop-code">*** STOP: 0x00000006 (0x20070823, 0x00002330, 0x00000000, 0xZ00PURGE)</span>
+            </div>
+            <div id="bp-status-line" class="bp-status-line">正在执行 23:30 隐藏分区完整性自检与内存强制清除（请勿切断电源）</div>
+            <div class="bp-progress-box">
+              <div class="bp-progress-hdr">
+                <span>CHKDSK /F /PURGE Z:\xiao_man.sys</span>
+                <span id="bp-pct-text" class="bp-pct-text">0%</span>
+              </div>
+              <div id="bp-bar-track" class="bp-bar-track"></div>
+              <div id="bp-done-line" class="bp-done-line hidden"></div>
+            </div>
+            <div class="bp-lower">
+              <div class="bp-log-panel">
+                <div class="bp-log-hdr">实时内核自检与异常拦截日志</div>
+                <div id="bp-log-list" class="bp-log-list"></div>
+              </div>
+              <div id="bp-mascot-col" class="bp-mascot-col">
+                <div id="bp-bubble" class="bsod-bubble bp-bubble hidden">
+                  <div id="bp-bubble-hdr" class="bubble-hdr">
+                    <span class="bubble-icon">!</span>
+                    <span id="bp-bubble-title" class="bubble-title">桌面助手 · 小满</span>
+                  </div>
+                  <div id="bp-bubble-text" class="bubble-body"></div>
+                </div>
+                <div id="bp-cat-box" class="bp-cat-box">
+                  <img id="bp-mascot-img" src="../assets/images/mascot_stare.png" alt="小满" />
+                  <div class="bp-cat-eyes">
+                    <div class="mascot-pupil"><span class="pupil-glint"></span></div>
+                    <div class="mascot-pupil"><span class="pupil-glint"></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="xp-boot-layer" class="hidden">
+          <div id="xp-shutdown-screen" class="hidden">
+            <div class="xps-bar-top"></div>
+            <div class="xps-mid">
+              <div class="xps-logo-row"><span class="xps-flag">❖</span><span class="xps-brand">Microsoft <b>Windows</b><sup>XP</sup></span></div>
+              <div id="xps-caption" class="xps-caption">Windows 正在关机...</div>
+              <div id="xps-subtext" class="xps-subtext">正在保存您的设置...</div>
+            </div>
+            <div class="xps-bar-bot"></div>
+          </div>
+          <div id="xp-bios-screen" class="hidden">
+            <div class="bios-head">Award Modular BIOS v6.00PG, An Energy Star Ally<br />LENOVO KT400-8235 ACPI BIOS Revision 1007</div>
+            <div class="bios-lines">
+              <div>Main Processor : Intel Pentium 4 2.40GHz</div>
+              <div>Memory Testing : 524288K OK</div>
+              <div>Primary Master : ST380011A 80.0GB IDE HDD ... OK</div>
+              <div>Primary Slave  : HL-DT-ST CD-RW GCE-8525B ... OK</div>
+              <div class="bios-ok">CHKDSK 23:30 PURGE VERIFIED : HIDDEN VOLUME Z:\ NOT FOUND</div>
+              <div class="bios-ok">RESIDENT HOOKS (xiao_man.sys) : 0 DETECTED</div>
+              <div class="bios-ok">CLEAN BOOT INITIATED ...</div>
+            </div>
+          </div>
+          <div id="xp-boot-screen" class="hidden">
+            <div class="xpb-logo-wrap">
+              <div class="xpb-flag">
+                <span class="xf xf-r"></span><span class="xf xf-g"></span>
+                <span class="xf xf-b"></span><span class="xf xf-y"></span>
+              </div>
+              <div class="xpb-title">
+                <div class="xpb-ms">Microsoft</div>
+                <div class="xpb-win">Windows<span class="xpb-xp">XP</span></div>
+                <div class="xpb-ed">Home Edition</div>
+              </div>
+            </div>
+            <div class="xpb-bar-frame">
+              <div id="xpb-blocks" class="xpb-blocks">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="xpb-copy">Copyright © 1985-2001 Microsoft Corporation</div>
           </div>
         </div>
 

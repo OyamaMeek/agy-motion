@@ -4272,3 +4272,1104 @@ body.render-mode #preview-bar {
   padding: 2px 5px;
   font-weight: 800;
 }
+
+/* =====================================================================
+   Ep 06: Classic Windows XP Start Menu, Shutdown Dialog, Purge BSOD,
+   BIOS / XP Boot Screens & Xiaonei Resale Twist
+   ===================================================================== */
+
+#start-btn.pressed {
+  filter: brightness(0.92);
+  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+#start-menu {
+  position: absolute;
+  left: 0;
+  bottom: 30px;
+  width: 342px;
+  background: #FFFFFF;
+  border: 2px solid #0A46A8;
+  border-radius: 7px 7px 0 0;
+  box-shadow: 4px 4px 14px rgba(0, 0, 0, 0.45);
+  z-index: 148;
+  overflow: hidden;
+  font-family: "Tahoma", "PingFang SC", sans-serif;
+}
+
+.sm-header {
+  height: 48px;
+  background: linear-gradient(180deg, #1E6BE2 0%, #1256C7 55%, #1E6BE2 100%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+  border-bottom: 2px solid #E59700;
+}
+
+.sm-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 4px;
+  background: #DCEBFF;
+  border: 2px solid #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.sm-user {
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 800;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.55);
+}
+
+.sm-body {
+  display: flex;
+  min-height: 256px;
+}
+
+.sm-left {
+  width: 186px;
+  background: #FFFFFF;
+  padding: 8px 6px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border-right: 1px solid #95BDEE;
+}
+
+.sm-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 3px;
+  font-size: 12px;
+  color: #1F2630;
+}
+
+.sm-ico {
+  font-size: 16px;
+  width: 20px;
+  text-align: center;
+}
+
+.sm-sub {
+  font-size: 10px;
+  color: #6B778C;
+}
+
+.sm-sep {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #CFD8E6, transparent);
+  margin: 2px 4px;
+}
+
+.sm-allprogs {
+  margin-top: auto;
+  padding: 6px 8px;
+  border-top: 1px solid #DDE5F0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1C2E4A;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sm-arrow {
+  color: #2A8C2A;
+  font-size: 11px;
+}
+
+.sm-right {
+  flex: 1;
+  background: #D3E5FA;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sm-r-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0E2B57;
+}
+
+.sm-r-ico {
+  font-size: 14px;
+  width: 18px;
+  text-align: center;
+}
+
+.sm-r-sep {
+  height: 1px;
+  background: #9CC0EC;
+  margin: 3px 4px;
+}
+
+.sm-footer {
+  height: 38px;
+  background: linear-gradient(180deg, #3C81F3 0%, #1C5ECF 100%);
+  border-top: 1px solid #7EB0FA;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 0 10px;
+}
+
+.sm-foot-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 3px;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.sm-foot-btn.hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.sm-foot-btn.pressed {
+  background: #0D3D96;
+  border-color: #FFF066;
+}
+
+.sm-foot-ico {
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+.sm-foot-ico.logoff {
+  background: linear-gradient(180deg, #F6C53C 0%, #D98F0B 100%);
+}
+
+.sm-foot-ico.shutdown {
+  background: linear-gradient(180deg, #E8563E 0%, #B82112 100%);
+}
+
+#shutdown-dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 22, 30, 0.48);
+  backdrop-filter: grayscale(0.72);
+  z-index: 136;
+}
+
+#shutdown-dialog {
+  position: absolute;
+  left: 304px;
+  top: 224px;
+  width: 352px;
+  border: 2px solid #002875;
+  border-radius: 3px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.62);
+  overflow: hidden;
+  z-index: 152;
+  font-family: "Tahoma", "PingFang SC", sans-serif;
+}
+
+.sd-hdr {
+  height: 40px;
+  background: linear-gradient(180deg, #003399 0%, #09266E 100%);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  border-bottom: 2px solid #8BB0F7;
+}
+
+.sd-title {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.sd-flag {
+  font-size: 20px;
+  color: #FFCA28;
+}
+
+.sd-body {
+  height: 118px;
+  background: linear-gradient(180deg, #5A7EDC 0%, #7C9EF0 52%, #5A7EDC 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 24px;
+}
+
+.sd-btn-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+}
+
+.sd-btn-col.hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.72);
+}
+
+.sd-btn-col.pressed {
+  background: rgba(0, 32, 102, 0.45);
+  border-color: #FFF066;
+  transform: translateY(1px);
+}
+
+.sd-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 20px;
+  font-weight: 800;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+}
+
+.sd-icon-btn.standby {
+  background: linear-gradient(180deg, #F5C33B 0%, #D48806 100%);
+}
+
+.sd-icon-btn.shutdown {
+  background: linear-gradient(180deg, #ED533C 0%, #B31B0E 100%);
+}
+
+.sd-icon-btn.restart {
+  background: linear-gradient(180deg, #4CC44C 0%, #1F8721 100%);
+}
+
+.sd-btn-lbl {
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.sd-foot {
+  height: 38px;
+  background: linear-gradient(180deg, #09266E 0%, #003399 100%);
+  border-top: 1px solid #4A74CE;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 14px;
+}
+
+.sd-cancel-btn {
+  background: #ECE9D8;
+  color: #111111;
+  border: 1px solid #003C74;
+  border-radius: 2px;
+  padding: 3px 16px;
+  font-size: 11.5px;
+}
+
+/* Ep 06 Z-Kernel Purge BSOD */
+#bsod-layer.ep06-purge {
+  background: #000084;
+  padding: 26px 36px;
+}
+
+#bsod-purge-core {
+  width: 100%;
+  max-width: 868px;
+  height: 100%;
+  max-height: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-family: "Lucida Console", "Monaco", "Menlo", "PingFang SC", monospace;
+  color: #F4F7FF;
+}
+
+.bp-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bp-code {
+  margin-bottom: 0;
+  font-size: 13.5px;
+  padding: 3px 9px;
+}
+
+.bp-stop-code {
+  font-size: 11.5px;
+  color: #C7D6FF;
+}
+
+.bp-status-line {
+  font-size: 15px;
+  font-weight: 800;
+  color: #FFF066;
+  letter-spacing: 0.4px;
+}
+
+.bp-progress-box {
+  background: rgba(0, 12, 68, 0.72);
+  border: 2px solid #7CA2FF;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bp-progress-hdr {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #DCE7FF;
+}
+
+.bp-pct-text {
+  font-size: 32px;
+  font-weight: 900;
+  color: #FFF066;
+  line-height: 1;
+}
+
+.bp-pct-text.done {
+  color: #7CFFB2;
+}
+
+.bp-bar-track {
+  display: grid;
+  grid-template-columns: repeat(28, 1fr);
+  gap: 4px;
+  height: 22px;
+  background: #000A3D;
+  border: 1px solid #4A70D6;
+  padding: 3px;
+}
+
+.bp-seg {
+  background: rgba(124, 162, 255, 0.16);
+}
+
+.bp-seg.filled {
+  background: #FFF066;
+  box-shadow: 0 0 6px rgba(255, 240, 102, 0.55);
+}
+
+.bp-seg.done {
+  background: #7CFFB2;
+  box-shadow: 0 0 8px rgba(124, 255, 178, 0.7);
+}
+
+.bp-done-line {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #7CFFB2;
+  background: rgba(20, 110, 62, 0.45);
+  border-left: 3px solid #7CFFB2;
+  padding: 5px 9px;
+}
+
+.bp-lower {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.bp-log-panel {
+  flex: 1;
+  min-width: 0;
+  background: rgba(0, 8, 52, 0.72);
+  border: 1px solid #5B81E0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.bp-log-hdr {
+  background: #0B268C;
+  border-bottom: 1px solid #5B81E0;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #D7E5FF;
+}
+
+.bp-log-list {
+  flex: 1;
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  overflow: hidden;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.bp-log-item.threat {
+  color: #FFE4E1;
+  background: rgba(180, 18, 18, 0.65);
+  border-left: 3px solid #FF5252;
+  padding: 4px 7px;
+  font-weight: 800;
+}
+
+.bp-log-item.warn {
+  color: #FFF066;
+  font-weight: 700;
+}
+
+.bp-log-item.chkdsk {
+  color: #9EE8FF;
+  border-left: 2px solid #52C8FF;
+  padding-left: 7px;
+}
+
+.bp-log-item.done {
+  color: #7CFFB2;
+  background: rgba(14, 96, 52, 0.55);
+  border-left: 3px solid #7CFFB2;
+  padding: 4px 7px;
+  font-weight: 800;
+}
+
+.bp-mascot-col {
+  width: 282px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.bp-bubble {
+  position: static;
+  width: 100%;
+  font-family: "Tahoma", "PingFang SC", sans-serif;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+}
+
+.bp-bubble .bubble-body {
+  font-size: 13.5px;
+  line-height: 1.55;
+  padding: 9px 10px;
+  font-weight: 700;
+}
+
+.bp-bubble.mother-mode {
+  background: #FFF2F2;
+  border-color: #B71C1C;
+}
+
+.bp-bubble.mother-mode .bubble-hdr {
+  background: linear-gradient(180deg, #C62828 0%, #8E0000 100%);
+  color: #FFFFFF;
+}
+
+.bp-bubble.mother-mode .bubble-title {
+  color: #FFF59D;
+}
+
+.bp-bubble.corrupt-mode {
+  background: #1C0808;
+  border-color: #FF5252;
+  color: #FFCDD2;
+}
+
+.bp-bubble.corrupt-mode .bubble-body {
+  color: #FF8A80;
+  font-family: "Courier New", monospace;
+}
+
+.bp-cat-box {
+  position: relative;
+  width: 96px;
+  height: 96px;
+}
+
+.bp-cat-box.glitching img {
+  filter: contrast(1.35) saturate(1.3) drop-shadow(-3px 0 rgba(255, 45, 45, 0.78)) drop-shadow(3px 0 rgba(60, 215, 255, 0.78));
+}
+
+#bp-mascot-img {
+  width: 96px;
+  height: 96px;
+  image-rendering: pixelated;
+}
+
+.bp-cat-eyes {
+  position: absolute;
+  inset: 0;
+}
+
+.bp-cat-eyes .mascot-pupil:first-child {
+  left: 30%;
+  top: 39%;
+}
+
+.bp-cat-eyes .mascot-pupil:last-child {
+  left: 67%;
+  top: 39%;
+}
+
+/* XP Shutdown / BIOS Purge / Classic Boot Screen */
+#xp-boot-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 205;
+  background: #000000;
+}
+
+#xp-shutdown-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #5A7EDC;
+  font-family: "Tahoma", "PingFang SC", sans-serif;
+}
+
+.xps-bar-top, .xps-bar-bot {
+  height: 86px;
+  background: #00309C;
+}
+
+.xps-bar-top {
+  border-bottom: 3px solid #B5CEFF;
+}
+
+.xps-bar-bot {
+  border-top: 3px solid #E59700;
+}
+
+.xps-mid {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #FFFFFF;
+}
+
+.xps-logo-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 30px;
+}
+
+.xps-flag {
+  font-size: 36px;
+  color: #FFCA28;
+}
+
+.xps-brand sup {
+  color: #FF7043;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.xps-caption {
+  font-size: 20px;
+  font-weight: 800;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.xps-subtext {
+  font-size: 14px;
+  color: #DCE8FF;
+}
+
+#xp-bios-screen {
+  position: absolute;
+  inset: 0;
+  background: #000000;
+  color: #D2D8E0;
+  padding: 46px 56px;
+  font-family: "Lucida Console", "Courier New", monospace;
+  font-size: 14.5px;
+  line-height: 1.8;
+}
+
+.bios-head {
+  color: #FFFFFF;
+  font-weight: 700;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #444B57;
+  padding-bottom: 12px;
+}
+
+.bios-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bios-ok {
+  color: #7CFFB2;
+  font-weight: 800;
+}
+
+#xp-boot-screen {
+  position: absolute;
+  inset: 0;
+  background: #000000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 44px;
+  color: #FFFFFF;
+  font-family: "Tahoma", sans-serif;
+}
+
+.xpb-logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.xpb-flag {
+  width: 68px;
+  height: 68px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  transform: skewX(-10deg) rotate(-4deg);
+}
+
+.xf {
+  border-radius: 3px;
+}
+
+.xf-r { background: #F14F21; }
+.xf-g { background: #7EB900; }
+.xf-b { background: #00A3EE; }
+.xf-y { background: #FEB800; }
+
+.xpb-ms {
+  font-size: 16px;
+  color: #C7D0DC;
+  letter-spacing: 0.6px;
+}
+
+.xpb-win {
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.xpb-xp {
+  font-size: 24px;
+  color: #FF6D2E;
+  vertical-align: super;
+  margin-left: 3px;
+}
+
+.xpb-ed {
+  font-size: 17px;
+  color: #D2DCEB;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+.xpb-bar-frame {
+  width: 176px;
+  height: 18px;
+  border: 2px solid #8A96A8;
+  border-radius: 5px;
+  padding: 2px;
+  overflow: hidden;
+  background: #050810;
+}
+
+.xpb-blocks {
+  display: flex;
+  gap: 3px;
+  width: 42px;
+  height: 100%;
+}
+
+.xpb-blocks span {
+  flex: 1;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #98C2FF 0%, #2B6CE8 55%, #1A4FC4 100%);
+}
+
+.xpb-copy {
+  position: absolute;
+  bottom: 34px;
+  left: 44px;
+  font-size: 12px;
+  color: #8892A2;
+}
+
+/* My Computer Clean Hint */
+.mc-hidden-hint.mc-clean-hint {
+  background: #EBF8EE;
+  border-color: #74C688;
+  color: #165B28;
+  font-weight: 700;
+}
+
+/* Ep 06 Xiaonei Home Alert & Resale Twist Post */
+.xn-nav-alert {
+  background: #003A70;
+  padding: 1px 6px;
+  border-radius: 2px;
+  font-weight: 700;
+  color: #FFF59D;
+}
+
+.xn-nav-active {
+  background: #FFFFFF;
+  color: #004A8F;
+  padding: 1px 6px;
+  border-radius: 2px;
+  font-weight: 800;
+}
+
+.xn-badge {
+  display: inline-block;
+  background: #D32F2F;
+  color: #FFFFFF;
+  font-size: 10px;
+  padding: 0 5px;
+  border-radius: 8px;
+  margin-left: 2px;
+}
+
+.xn-alert-banner {
+  background: #FFF6E6;
+  border: 2px solid #E57322;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.xn-alert-banner.hover {
+  background: #FFEED4;
+  border-color: #C62828;
+  box-shadow: 0 2px 8px rgba(198, 40, 40, 0.2);
+}
+
+.xn-alert-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #B71C1C;
+}
+
+.xn-alert-body {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #262E38;
+}
+
+.xn-alert-link {
+  color: #004A8F;
+  text-decoration: underline;
+  font-weight: 800;
+}
+
+.xn-alert-cta {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #C62828;
+  text-align: right;
+}
+
+.xn-feed-item {
+  font-size: 11.5px;
+  line-height: 1.55;
+  padding: 5px 0;
+  border-top: 1px dashed #D3E0F0;
+  color: #2A384A;
+}
+
+.xn-time {
+  display: inline-block;
+  width: 78px;
+  color: #77879C;
+  font-size: 10.5px;
+}
+
+.xn-resale-vp {
+  display: flex;
+  flex-direction: column;
+  background: #EEF3F9;
+}
+
+.xn-crumb {
+  background: #E2ECF8;
+  border-bottom: 1px solid #BFD2EA;
+  padding: 4px 12px;
+  font-size: 11px;
+  color: #365278;
+}
+
+.xn-post-wrap {
+  flex: 1;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.xn-post-hdr {
+  background: #FFFFFF;
+  border: 1px solid #B8CEE8;
+  padding: 7px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.xn-post-tag {
+  background: #005EAC;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.xn-post-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #102A4A;
+  flex: 1;
+}
+
+.xn-post-time {
+  font-size: 11px;
+  font-weight: 700;
+  color: #B71C1C;
+  background: #FFEBEE;
+  border: 1px solid #EF9A9A;
+  padding: 1px 6px;
+  flex-shrink: 0;
+}
+
+.xn-post-grid {
+  display: flex;
+  gap: 10px;
+  background: #FFFFFF;
+  border: 1px solid #B8CEE8;
+  padding: 9px 10px;
+}
+
+.xn-post-left {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.xn-seller-box {
+  background: #FFF9E6;
+  border: 2px solid #D99B00;
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.xn-seller-box.shock {
+  background: #FFF0F0;
+  border-color: #C62828;
+  box-shadow: 0 0 0 2px rgba(198, 40, 40, 0.22);
+}
+
+.xn-seller-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.xn-seller-k {
+  font-size: 12px;
+  font-weight: 700;
+  color: #444444;
+}
+
+.xn-seller-name {
+  font-size: 17px;
+  font-weight: 900;
+  color: #B71C1C;
+  background: #FFEBEE;
+  padding: 0 5px;
+  border-radius: 2px;
+}
+
+.xn-seller-cert {
+  font-size: 11px;
+  color: #1D6E2E;
+  font-weight: 700;
+}
+
+.xn-seller-price {
+  font-size: 17px;
+  font-weight: 900;
+  color: #B71C1C;
+  letter-spacing: 0.5px;
+}
+
+.xn-seller-cond {
+  font-size: 11px;
+  color: #555555;
+}
+
+.xn-post-copy {
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #202C3A;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.xn-post-photo-col {
+  width: 228px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.xn-photo-frame {
+  position: relative;
+  width: 228px;
+  height: 171px;
+  border: 1px solid #8DA8C9;
+  background: #111111;
+  overflow: hidden;
+}
+
+.xn-resale-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.xn-crt-glint {
+  position: absolute;
+  right: 48px;
+  bottom: 52px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FF5252 0%, rgba(255, 0, 0, 0) 72%);
+  box-shadow: 0 0 10px #FF1744;
+}
+
+.xn-photo-cap {
+  font-size: 10.5px;
+  color: #5C6F88;
+  text-align: center;
+}
+
+.xn-replies {
+  flex: 1;
+  background: #FFFFFF;
+  border: 1px solid #B8CEE8;
+  padding: 7px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.xn-replies-hdr {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #004A8F;
+  border-bottom: 1px solid #DCE6F2;
+  padding-bottom: 3px;
+}
+
+.xn-reply-item {
+  background: #F6F9FD;
+  border: 1px solid #D5E2F2;
+  padding: 6px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.xn-reply-item.self-auto {
+  background: #FFF1F1;
+  border: 2px solid #C62828;
+}
+
+.xn-reply-meta {
+  font-size: 11px;
+  color: #233B59;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.xn-reply-dept {
+  color: #5E738E;
+}
+
+.xn-author-badge {
+  background: #C62828;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 2px;
+}
+
+.xn-reply-t {
+  margin-left: auto;
+  color: #6B7B90;
+}
+
+.xn-reply-t.auto-now {
+  color: #B71C1C;
+  font-weight: 800;
+}
+
+.xn-reply-txt {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #18222F;
+}

@@ -1,5 +1,36 @@
 # 开发记录
 
+## [2026-12-25 22:45] 交付原创《2007 · 650 块二手电脑与桌面“小满”》第 06 集大结局与全季收官
+
+- **需求/问题描述**：
+  > 延续《2007 · 650 块二手电脑与桌面“小满”》系列圣经与前五集生产工程，本地自主完成最终章第 06 集《23:30 不拔电源》的剧本编写、2007 旧主机实拍配图制作、XP 桌面模拟器向后兼容扩展、时间轴编排、高动态音轨合成、MP4 管道渲染及全季第 01–06 集收官验收。
+
+- **实际实现的功能与改动**：
+  - **剧本与时间轴**：编写 `千禧年/261210/plan/ep06_script.md` 六幕分镜剧本与 `原创_2007二手电脑怪谈/story/ep06_timeline.json`（顶层 JSON 数组，175 条事件，覆盖 `0.0s–245.0s` / `7350` 帧全部六幕，承接第 05 集 `2007-08-23 23:30` 自检窗口伏笔，完成 23:30 主动关机、0%–100% 蓝屏威胁与母亲口吻求饶硬扛、黑屏重启后桌面与小满及 `Z:\` 彻底消失，以及次日清晨校内网昨夜 23:31 二手转让帖署名 `林舒` 与 `650 元自提` 终局反转）；扩展 `scripts/validate_timeline.py` 同时校验第 01–06 集全季结构、单调性、核心剧情节点与 PNG 资源完整性。
+  - **第 06 集视觉素材**：调用内置 `image-generator` 生成 2007 年廉价拍照手机视角的大学城单间旧白色联想台式主机与 CRT 显示器实拍底图，编写 `scripts/generate_ep06_assets.mjs` 完成 4:3 无穿帮裁切、1.3MP CMOS 暗光调色颗粒与橙红日期戳 `2007 08 23` 压印，输出 `assets/images/ep06_resale_pc_photo.png`。
+  - **XP 桌面模拟器扩展**：向后兼容扩展 `studio/index.html`、`apps.js`、`engine.js`、`xp.css`，新增 `ep06_pre` 与重启清爽桌面 `ep06_clean`、经典 Windows XP 双栏开始菜单、桌面淡化与三按钮 `关闭计算机` 对话框、XP 正在关机/黑底 BIOS 清除验证/经典蓝块滚动开机启动层、专用 `Z_KERNEL_PURGE_ACTIVE` 0%–100% 清除蓝屏（字符块进度条、双色动态威胁与内核清除日志、小满像素撕裂褪色及 `妈妈 · 语音模拟 (99.4%)` 母亲口吻求饶气泡）、`mascot_state: "gone"` 同步隐藏桌宠与托盘小猫图标、`我的电脑` `Z:\` 清除校验态，以及校内网 `home_ep06` 未读提醒与 `resale_post` 昨夜二手转让帖详情页（红框高亮真名 `林舒`、`650 元自提`、2007 实拍配图与自动刷新 2 楼楼主回复）。
+  - **离线高动态声景与管道渲染**：扩展纯 Python 标准库脚本 `scripts/build_audio.py`（新增冷开场蓝屏求饶冲击、7200RPM 机械硬盘密集校验寻道声、99% 阶段耳鸣、100% 电源继电器断电重启咔哒与 BIOS 单声短蜂鸣、温暖明亮的 2007 风格大调开机和弦、点开转让帖冰冷坠落音），合成 `assets/audio/ep06_audio.wav`；扩展 `scripts/smoke_test_studio.mjs` 支持 `--episode ep06`，运行 `scripts/render_video.mjs --episode ep06` 导出 `output/ep06_final.mp4`（`26.06 MB`）与高清晰 4×3 验收拼图 `output/ep06_qa_sheet.jpg`（`1920×1080`）。
+  - **测试/验证**：
+    - `python3 原创_2007二手电脑怪谈/scripts/validate_timeline.py`（第 01–06 集全季）：退出码均为 `0`（192 / 195 / 198 / 185 / 185 / 175 条事件，全部引用 PNG 合法）。
+    - `node 原创_2007二手电脑怪谈/scripts/smoke_test_studio.mjs`（`ep01`–`ep06` 全季）：退出码均为 `0`（各 9 帧、0 `console.error`、0 未捕获异常、0 破图）；第 06 集只读视觉质检首轮定位 BSOD 镜头过近、关机拦截窗重叠、干净桌面取景偏右下及 2 处光标压字，全部修正后二次复检 9/9 全部 PASS。
+    - `assets/audio/ep06_audio.wav`：`ffprobe` 验证 `pcm_s16le`、`44100 Hz`、双声道、`245.000s`；`volumedetect` 验证全片 `mean_volume = -25.0 dB`、`max_volume = -1.2 dB`、结尾 4 秒 `-91.0 dB`。
+    - `output/ep06_final.mp4`：`ffprobe` 验证 `h264`、`yuv420p`、`960×720`（4:3）、`30 fps` + `aac`、`44100 Hz`、双声道、音画时长均为 `245.000s`（时长差 `0.000s`）；`volumedetect` 验证全片 `mean_volume = -25.0 dB`、`max_volume = -1.0 dB`、尾段 `241.0s+` 平均 `-74.2 dB`（`241.1s+` 纯静默 `-91.0 dB`）；`output/ep06_qa_sheet.jpg` 12 帧最终成片只读复核 12/12 全部 PASS；全季 `ep01_final.mp4` 至 `ep06_final.mp4` 及 6 张 `*_qa_sheet.jpg` 流规格全部齐备一致。
+
+- **涉及文件**：
+  - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`
+  - `千禧年/261210/plan/ep06_script.md`、`千禧年/261210/plan/progress.md`
+  - `docs/CHANGELOG.md`
+  - `原创_2007二手电脑怪谈/story/ep06_timeline.json`
+  - `原创_2007二手电脑怪谈/assets/images/ep06_resale_pc_photo.png`
+  - `原创_2007二手电脑怪谈/assets/audio/ep06_audio.wav`
+  - `原创_2007二手电脑怪谈/studio/index.html`、`apps.js`、`engine.js`、`xp.css`
+  - `原创_2007二手电脑怪谈/scripts/generate_ep06_assets.mjs`、`validate_timeline.py`、`smoke_test_studio.mjs`、`build_audio.py`
+  - `原创_2007二手电脑怪谈/output/ep06_final.mp4`、`output/ep06_qa_sheet.jpg`
+
+- **Git 提交**：待提交
+
+---
+
 ## [2026-12-25 22:18] 交付原创《2007 · 650 块二手电脑与桌面“小满”》第 05 集全流程工程与成片
 
 - **需求/问题描述**：

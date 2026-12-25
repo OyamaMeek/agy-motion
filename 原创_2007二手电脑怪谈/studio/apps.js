@@ -77,6 +77,24 @@
     { id: "minesweeper_exe", col: 2, row: 3, label: "扫雷", svg: iconMinesweeper() },
   ];
 
+  const DESKTOP_ICONS_EP06_PRE = [
+    ...DESKTOP_ICONS_EP05,
+    { id: "lab_diary_txt", col: 2, row: 4, label: "2005_实验室完整日记.txt", svg: iconNotepad() },
+  ];
+
+  const DESKTOP_ICONS_EP06_CLEAN = [
+    { id: "my_computer", col: 0, row: 0, label: "我的电脑", svg: iconComputer() },
+    { id: "recycle_bin", col: 0, row: 1, label: "回收站", dynamicRecycle: true },
+    { id: "oo2008", col: 0, row: 2, label: "OO2008", svg: iconOO() },
+    { id: "ie6", col: 0, row: 3, label: "Macrosoft IE", svg: iconIE() },
+    { id: "ttplayer", col: 0, row: 4, label: "千千聆听", svg: iconTTPlayer() },
+    { id: "kart", col: 0, row: 5, label: "跑跑卡丁车", svg: iconKart() },
+    { id: "audition", col: 0, row: 6, label: "劲舞团", svg: iconAudition() },
+
+    { id: "xiaonei_url", col: 1, row: 0, label: "校内网.url", svg: iconIE() },
+    { id: "admission_jpg", col: 1, row: 1, label: "大学录取通知书.jpg", svg: iconImageFile() },
+  ];
+
   const RECYCLE_FILES = [
     {
       id: "file_01",
@@ -321,15 +339,19 @@
     const o = opts || {};
     const profile = o.profile || "ep01";
     const baseList =
-      profile === "ep05"
-        ? DESKTOP_ICONS_EP05
-        : profile === "ep04"
-          ? DESKTOP_ICONS_EP04
-          : profile === "ep03"
-            ? DESKTOP_ICONS_EP03
-            : profile === "ep02"
-              ? DESKTOP_ICONS_EP02
-              : DESKTOP_ICONS_EP01;
+      profile === "ep06_clean"
+        ? DESKTOP_ICONS_EP06_CLEAN
+        : profile === "ep06_pre"
+          ? DESKTOP_ICONS_EP06_PRE
+          : profile === "ep05"
+            ? DESKTOP_ICONS_EP05
+            : profile === "ep04"
+              ? DESKTOP_ICONS_EP04
+              : profile === "ep03"
+                ? DESKTOP_ICONS_EP03
+                : profile === "ep02"
+                  ? DESKTOP_ICONS_EP02
+                  : DESKTOP_ICONS_EP01;
     const extras = Array.isArray(o.extraIcons) ? o.extraIcons : [];
     const recycleFull = o.recycleFull !== undefined ? o.recycleFull : true;
     const recycleFlash = Boolean(o.recycleFlash);
@@ -768,6 +790,159 @@
         <div class="ie-viewport" style="background:#FFFFFF;padding:18px;color:#666;">正在打开网页...</div>`;
     }
 
+    const xn = appData.xiaonei || {};
+    if (xn.view === "home_ep06") {
+      const hoverNotice = xn.hoverNotice ? " hover" : "";
+      return `
+        <div class="xp-menubar"><span>文件(F)</span><span>编辑(E)</span><span>查看(V)</span><span>收藏(A)</span><span>工具(T)</span><span>帮助(H)</span></div>
+        <div class="ie-toolbar">
+          <div class="ie-nav-btns"><span>⬅ 后退</span><span>➡ 前进</span><span>✖ 停止</span><span>⟳ 刷新</span><span>🏠 主页</span></div>
+          <div class="ie-addr-row">
+            <span>地址(D)</span>
+            <div class="ie-addr-input">${addr}</div>
+            <span class="ie-go-btn">转到</span>
+          </div>
+        </div>
+        <div class="ie-viewport">
+          <div class="xn-topbar">
+            <div class="xn-brand">
+              <span class="xn-logo">校内网 xiaonei.com</span>
+            </div>
+            <div class="xn-nav">
+              <span>首页</span>
+              <span>个人主页</span>
+              <span>同系新生</span>
+              <span class="xn-nav-alert">二手交易 <b class="xn-badge">1</b></span>
+              <span>相册</span>
+              <span>退出</span>
+            </div>
+          </div>
+          <div class="xn-layout">
+            <div class="xn-sidebar">
+              <div class="xn-realname-box">
+                <div class="xn-realname">林舒 <span style="font-size:11px;color:#1D7A32;">[实名认证]</span></div>
+                <div class="xn-univ-badge">北江大学 · 2007级新生</div>
+              </div>
+              <div class="xn-meta-list">
+                <div><b>院系：</b>计算机科学与技术</div>
+                <div><b>生源地：</b>北方省城 · 实验中学</div>
+                <div><b>生日：</b>1989 年 07 月 12 日</div>
+                <div><b>当前状态：</b>准大一待报到</div>
+                <div><b>今日来访：</b>陆沉、小丸子</div>
+              </div>
+            </div>
+            <div class="xn-main">
+              <div class="xn-alert-banner${hoverNotice}">
+                <div class="xn-alert-title">🔔 新交易提醒（1 条未读）</div>
+                <div class="xn-alert-body">
+                  你于 <b>昨天 23:31</b> 在【北江大学 · 校园二手交易版】发布的转让帖
+                  <span class="xn-alert-link">《【低价急转】九成新联想白色台式主机，650 元自提》</span>
+                  收到 <b>1 条新预约回复</b>（来自：陆沉 · 08:16）
+                </div>
+                <div class="xn-alert-cta">点击查看该转让帖详情 »</div>
+              </div>
+              <div class="xn-status-card">
+                <div class="xn-status-title">林舒 · 个人新鲜事</div>
+                <div class="xn-feed-item">
+                  <span class="xn-time">昨天 23:31</span>
+                  <b>林舒</b> 在校园二手交易版发布了转让帖：<b>《九成新联想白色台式主机，650 元自提》</b>
+                </div>
+                <div class="xn-feed-item">
+                  <span class="xn-time">08-18 23:20</span>
+                  <b>林舒</b> 更新状态：“终于有自己的电脑啦，赛博二楼 650 块淘的旧主机，下周报道！”
+                </div>
+              </div>
+              <div class="xn-feed-card">
+                <div><b>【北江大学 2007 级计算机系迎新公告】</b></div>
+                <div>报到倒计时 8 天！新生群已开放宿舍分配查询，请同学们保管好录取通知书与个人物品。</div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    if (xn.view === "resale_post") {
+      const shockCls = xn.highlightSeller ? " shock" : "";
+      const repCount = Number(xn.repliesVisible || 0);
+      const glitchOn = Boolean(xn.photoGlitch);
+      const pulse = glitchOn ? (0.45 + 0.55 * Math.abs(Math.sin((tSec || 0) * 18.0))).toFixed(2) : "0";
+      return `
+        <div class="xp-menubar"><span>文件(F)</span><span>编辑(E)</span><span>查看(V)</span><span>收藏(A)</span><span>工具(T)</span><span>帮助(H)</span></div>
+        <div class="ie-toolbar">
+          <div class="ie-nav-btns"><span>⬅ 后退</span><span>➡ 前进</span><span>✖ 停止</span><span>⟳ 刷新</span><span>🏠 主页</span></div>
+          <div class="ie-addr-row">
+            <span>地址(D)</span>
+            <div class="ie-addr-input">${addr}</div>
+            <span class="ie-go-btn">转到</span>
+          </div>
+        </div>
+        <div class="ie-viewport xn-resale-vp">
+          <div class="xn-topbar">
+            <div class="xn-brand">
+              <span class="xn-logo">校内网 xiaonei.com</span>
+            </div>
+            <div class="xn-nav">
+              <span>首页</span>
+              <span>个人主页</span>
+              <span class="xn-nav-active">校园二手交易版</span>
+              <span>同系新生</span>
+              <span>退出</span>
+            </div>
+          </div>
+          <div class="xn-crumb">校内网 &gt; 北江大学 &gt; 校园二手交易版 &gt; 帖子详情（发帖编号 #20070823-0650）</div>
+          <div class="xn-post-wrap">
+            <div class="xn-post-hdr">
+              <span class="xn-post-tag">二手电脑</span>
+              <span class="xn-post-title">【低价急转】九成新联想白色台式主机（附经典桌面助手小满），650 元自提</span>
+              <span class="xn-post-time">发布于：2007-08-23 23:31</span>
+            </div>
+            <div class="xn-post-grid">
+              <div class="xn-post-left">
+                <div class="xn-seller-box${shockCls}">
+                  <div class="xn-seller-row">
+                    <span class="xn-seller-k">卖家署名：</span>
+                    <span class="xn-seller-name">林舒</span>
+                    <span class="xn-seller-cert">北江大学 2007 级计算机系 · 实名认证</span>
+                  </div>
+                  <div class="xn-seller-row">
+                    <span class="xn-seller-k">转让价格：</span>
+                    <span class="xn-seller-price">650 元自提</span>
+                    <span class="xn-seller-cond">（仅限独居大一新生 · 现金交易不开票）</span>
+                  </div>
+                </div>
+                <div class="xn-post-copy">
+                  <div>旧板子娇气，650 卖你真没挣钱，按桌面《卖机叮嘱.txt》五条用能再撑三年：</div>
+                  <div>1. 千万别重装系统，也别格式化 D 盘；</div>
+                  <div>2. 每晚 23:30 之前必须关机，要是看见蓝屏直接拔插头，千万别盯着字看；</div>
+                  <div>3. 右下角桌面助手“小满”半夜醒了别慌，开音乐听两首歌它就睡回去；</div>
+                  <div>4. 大学城老式单间当面交机，今晚随时可来看机自提。</div>
+                </div>
+              </div>
+              <div class="xn-post-photo-col">
+                <div class="xn-photo-frame">
+                  <img class="xn-resale-img" src="../assets/images/ep06_resale_pc_photo.png" alt="650元自提二手电脑实拍" />
+                  ${glitchOn ? `<span class="xn-crt-glint" style="opacity:${pulse};"></span>` : ""}
+                </div>
+                <div class="xn-photo-cap">卖家实拍上传 · 2007-08-23 23:31</div>
+              </div>
+            </div>
+            <div class="xn-replies">
+              <div class="xn-replies-hdr">最新留言回复（共 ${repCount} 条）</div>
+              ${repCount >= 1 ? `
+                <div class="xn-reply-item">
+                  <div class="xn-reply-meta"><b>1楼 · 陆沉</b> <span class="xn-reply-dept">北江大学 2007 级新生</span> <span class="xn-reply-t">今天 08:16</span></div>
+                  <div class="xn-reply-txt">学姐你好！650 块太划算了，我刚好一个人租了单间，今晚就去自提！对了，你桌面上那只小橘猫助手还在吗？</div>
+                </div>` : ""}
+              ${repCount >= 2 ? `
+                <div class="xn-reply-item self-auto">
+                  <div class="xn-reply-meta"><b>2楼 · 林舒</b> <span class="xn-author-badge">楼主 · 实名认证</span> <span class="xn-reply-t auto-now">刚刚 (08:17) · 自动发送</span></div>
+                  <div class="xn-reply-txt">在的呀，按《卖机叮嘱》用就好，<b>650 元自提</b>，今晚等你来接它～</div>
+                </div>` : ""}
+            </div>
+          </div>
+        </div>`;
+    }
+
     return `
       <div class="xp-menubar"><span>文件(F)</span><span>编辑(E)</span><span>查看(V)</span><span>收藏(A)</span><span>工具(T)</span><span>帮助(H)</span></div>
       <div class="ie-toolbar">
@@ -1105,7 +1280,14 @@
       </div>`;
   }
 
-  function renderMyComputerBody() {
+  function renderMyComputerBody(appData) {
+    const cleanMode = Boolean(appData && appData.myComputer && appData.myComputer.hideZDrive);
+    const volLine = cleanMode
+      ? `<div style="color:#1D7A32;font-weight:700;">隐藏保留卷：未检测到（已清除）</div>`
+      : `<div style="color:#8B1D1D;">可见卷：C: / D: / E:</div>`;
+    const bottomHint = cleanMode
+      ? `<div class="mc-hidden-hint mc-clean-hint">✓ 磁盘卷表自检正常：仅存在本地磁盘 C: / D: 与光驱 E:，原隐藏保留卷（Z:）已彻底清除。</div>`
+      : `<div class="mc-hidden-hint">提示：常规视图中未列出隐藏保留卷（Z:），需通过命令行访问。</div>`;
     return `
       <div class="xp-menubar"><span>文件(F)</span><span>编辑(E)</span><span>查看(V)</span><span>收藏(A)</span><span>工具(T)</span><span>帮助(H)</span></div>
       <div class="ie-toolbar">
@@ -1132,7 +1314,7 @@
               <div><b>我的电脑</b></div>
               <div>系统文件夹</div>
               <div>物理磁盘：80 GB IDE</div>
-              <div style="color:#8B1D1D;">可见卷：C: / D: / E:</div>
+              ${volLine}
             </div>
           </div>
         </div>
@@ -1164,7 +1346,7 @@
               </div>
             </div>
           </div>
-          <div class="mc-hidden-hint">提示：常规视图中未列出隐藏保留卷（Z:），需通过命令行访问。</div>
+          ${bottomHint}
         </div>
       </div>`;
   }
@@ -1790,7 +1972,7 @@
       case "word_editor":
         return renderWordEditorBody(winState, appData, tSec);
       case "my_computer":
-        return renderMyComputerBody();
+        return renderMyComputerBody(appData);
       case "cmd_prompt":
         return renderCmdPromptBody(appData, tSec);
       case "folder_explorer":
