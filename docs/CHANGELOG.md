@@ -26,7 +26,7 @@
   - `原创_2007二手电脑怪谈/scripts/generate_ep02_assets.mjs`、`validate_timeline.py`、`smoke_test_studio.mjs`、`build_audio.py`、`render_video.mjs`
   - `原创_2007二手电脑怪谈/output/ep02_final.mp4`、`output/ep02_qa_sheet.jpg`
 
-- **Git 提交**：待提交
+- **Git 提交**：`77a7949 feat: build 2007 XiaoMan ep02 dual-cursor studio and render ep02`
 
 ---
 
