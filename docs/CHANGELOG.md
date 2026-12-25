@@ -26,7 +26,7 @@
   - `原创_2007二手电脑怪谈/scripts/generate_ep04_assets.mjs`、`validate_timeline.py`、`smoke_test_studio.mjs`、`build_audio.py`
   - `原创_2007二手电脑怪谈/output/ep04_final.mp4`、`output/ep04_qa_sheet.jpg`
 
-- **Git 提交**：待提交
+- **Git 提交**：`8c82f9d feat: build 2007 XiaoMan ep04 tieba video studio and render ep04`
 
 ---
 
