@@ -299,6 +299,109 @@ def make_clock_tick_thud():
     return buf
 
 
+def make_usb_connect():
+    # Classic two-note ascending Windows XP hardware insert chime ("ding-dong")
+    dur = 0.44
+    n = int(SAMPLE_RATE * dur)
+    buf = array.array("f", [0.0] * n)
+    for st, freq in ((0.0, 587.33), (0.115, 880.0)):
+        s0 = int(st * SAMPLE_RATE)
+        slen = int(0.28 * SAMPLE_RATE)
+        for k in range(slen):
+            if s0 + k >= n:
+                break
+            t = k / SAMPLE_RATE
+            env = min(1.0, t / 0.004) * math.exp(-t * 11.5)
+            sig = (
+                0.62 * math.sin(TWO_PI * freq * t)
+                + 0.26 * math.sin(TWO_PI * freq * 2.0 * t)
+                + 0.10 * math.sin(TWO_PI * freq * 3.0 * t)
+            )
+            buf[s0 + k] += sig * env * 0.52
+    return buf
+
+
+def make_cam_shutter(rng):
+    # Sharp two-stage vintage mechanical/digital camera shutter snap ("ka-cha")
+    dur = 0.24
+    n = int(SAMPLE_RATE * dur)
+    buf = array.array("f", [0.0] * n)
+    lp = 0.0
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        w = rng.uniform(-1.0, 1.0)
+        lp = lp * 0.48 + w * 0.52
+        hp = w - lp
+        c1 = math.exp(-((t - 0.012) ** 2) / 0.000045)
+        c2 = math.exp(-((t - 0.088) ** 2) / 0.000085)
+        metal = (
+            math.sin(TWO_PI * 2420.0 * t) * 0.34
+            + math.sin(TWO_PI * 4180.0 * t) * 0.24
+        ) * (c1 * 0.9 + c2 * 0.72)
+        thump = math.exp(-t * 95.0) * math.sin(TWO_PI * 195.0 * t) * 0.35
+        buf[i] = (hp * (0.95 * c1 + 0.82 * c2) + metal + thump) * 0.78
+    return buf
+
+
+def make_photo_switch_pulse(rng):
+    dur = 0.72
+    n = int(SAMPLE_RATE * dur)
+    buf = array.array("f", [0.0] * n)
+    lp = 0.0
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        atk = min(1.0, t / 0.015)
+        w = rng.uniform(-1.0, 1.0)
+        lp = lp * 0.72 + w * 0.28
+        hp = w - lp
+        sub = math.sin(TWO_PI * (58.0 - 12.0 * min(1.0, t / 0.5)) * t) * math.exp(-t * 4.2) * 0.56
+        hiss = hp * math.exp(-t * 9.0) * 0.16
+        tone = math.sin(TWO_PI * 462.0 * t) * math.exp(-t * 7.5) * 0.12
+        buf[i] = (sub + hiss + tone) * atk * 0.65
+    return buf
+
+
+def add_cold_open_cam_buzz(left, right, dur_sec, gain_amp, rng):
+    end_sample = min(len(left), int(round(min(3.98, dur_sec) * SAMPLE_RATE)))
+    usb_k = make_usb_connect()
+    mix_mono(left, right, usb_k, 0.04, gain=gain_amp * 0.78, pan=0.0, hard_cut_sample=end_sample)
+    for i in range(end_sample):
+        t = i / SAMPLE_RATE
+        atk = min(1.0, t / 0.02)
+        rise = 0.58 + 0.42 * (t / max(0.01, dur_sec))
+        hum = (
+            0.42 * math.sin(TWO_PI * 56.0 * t)
+            + 0.26 * math.sin(TWO_PI * 112.0 * t)
+            + 0.15 * math.sin(TWO_PI * 224.0 * t)
+        )
+        cmos_l = 0.26 * math.sin(TWO_PI * (3650.0 + 420.0 * t) * t)
+        cmos_r = 0.26 * math.sin(TWO_PI * (3663.0 + 420.0 * t) * t)
+        static = rng.uniform(-1.0, 1.0) * 0.09
+        left[i] += (hum + cmos_l + static) * atk * rise * gain_amp
+        right[i] += (hum + cmos_r - static) * atk * rise * gain_amp
+
+
+def add_scan_static(left, right, start_sec, dur_sec, gain_amp, hard_cut_sample, rng):
+    s0 = int(round(start_sec * SAMPLE_RATE))
+    s1 = min(hard_cut_sample, int(round((start_sec + dur_sec) * SAMPLE_RATE)))
+    if s0 >= s1:
+        return
+    span = max(1, s1 - s0)
+    lp_l = lp_r = 0.0
+    for idx in range(s0, s1):
+        t = (idx - s0) / SAMPLE_RATE
+        prog = (idx - s0) / span
+        env = min(1.0, t / 0.08) * max(0.0, 1.0 - max(0.0, prog - 0.82) / 0.18)
+        w1 = rng.uniform(-1.0, 1.0)
+        w2 = rng.uniform(-1.0, 1.0)
+        lp_l = 0.78 * lp_l + 0.22 * w1
+        lp_r = 0.78 * lp_r + 0.22 * w2
+        sweep = math.sin(TWO_PI * (240.0 + 680.0 * prog) * t) * 0.24
+        hum = math.sin(TWO_PI * 62.0 * t) * 0.35
+        left[idx] += ((w1 - lp_l) * 0.28 + sweep + hum) * env * gain_amp * 0.65
+        right[idx] += ((w2 - lp_r) * 0.28 + sweep * 0.96 + hum) * env * gain_amp * 0.65
+
+
 def add_cold_open_cursor_buzz(left, right, dur_sec, gain_amp, rng):
     end_sample = min(len(left), int(round(min(3.98, dur_sec) * SAMPLE_RATE)))
     for i in range(end_sample):
@@ -556,6 +659,9 @@ def main():
     ghost_sting_k = make_ghost_appear_sting(rng)
     recycle_drop_k = make_recycle_drop(rng)
     clock_thud_k = make_clock_tick_thud()
+    usb_connect_k = make_usb_connect()
+    cam_shutter_k = make_cam_shutter(rng)
+    photo_pulse_k = make_photo_switch_pulse(rng)
 
     drop_sec = 85.2
     for ev in events:
@@ -633,6 +739,23 @@ def main():
                 left, right, make_key_click(rng, heavy=True),
                 t + dur + 0.08, gain=db_to_amp(-10.5),
                 pan=0.12, hard_cut_sample=hard_cut_sample,
+            )
+
+        elif etype == "cmd_exec":
+            cmd_txt = ev.get("cmd") or ""
+            dur = float(ev.get("typeDur", 1.8))
+            n_keys = max(1, len(cmd_txt))
+            for ki in range(n_keys):
+                kt = t + (ki / n_keys) * dur + rng.uniform(-0.008, 0.008)
+                mix_mono(
+                    left, right, make_key_click(rng, heavy=False),
+                    kt, gain=db_to_amp(-12.2),
+                    pan=rng.uniform(-0.18, 0.18), hard_cut_sample=hard_cut_sample,
+                )
+            mix_mono(
+                left, right, make_key_click(rng, heavy=True),
+                t + dur + 0.04, gain=db_to_amp(-9.8),
+                pan=0.10, hard_cut_sample=hard_cut_sample,
             )
 
         elif etype == "word_select_all" and ev.get("selected"):
@@ -723,6 +846,16 @@ def main():
                 add_cold_open_buzz(left, right, float(ev.get("dur", 3.98)), gain_amp, rng)
             elif cue == "cold_open_cursor_buzz":
                 add_cold_open_cursor_buzz(left, right, float(ev.get("dur", 3.98)), gain_amp, rng)
+            elif cue == "cold_open_cam_buzz":
+                add_cold_open_cam_buzz(left, right, float(ev.get("dur", 3.98)), gain_amp, rng)
+            elif cue == "usb_connect":
+                mix_mono(left, right, usb_connect_k, t, gain=gain_amp, pan=0.18, hard_cut_sample=hard_cut_sample)
+            elif cue == "cam_shutter":
+                mix_mono(left, right, cam_shutter_k, t, gain=gain_amp, pan=0.0, hard_cut_sample=hard_cut_sample)
+            elif cue == "photo_switch_pulse":
+                mix_mono(left, right, photo_pulse_k, t, gain=gain_amp, pan=-0.08, hard_cut_sample=hard_cut_sample)
+            elif cue == "scan_static":
+                add_scan_static(left, right, t, float(ev.get("dur", 2.2)), gain_amp, hard_cut_sample, rng)
             elif cue == "oo_didi":
                 mix_mono(left, right, oo_didi_k, t, gain=gain_amp, pan=0.15, hard_cut_sample=hard_cut_sample)
             elif cue == "oo_fail":

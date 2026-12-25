@@ -1,0 +1,1631 @@
+[
+  {
+    "t": 0.0,
+    "type": "meta",
+    "episode": "ep03",
+    "title": "第 03 集《30 万像素摄像头相册》",
+    "width": 960,
+    "height": 720,
+    "fps": 30,
+    "duration": 245.0,
+    "assets": [
+      "assets/images/bg_summer_xp.png",
+      "assets/images/mascot_sleep.png",
+      "assets/images/mascot_stare.png",
+      "assets/images/owner01_chenhao_cam.png",
+      "assets/images/owner02_webcam.png",
+      "assets/images/owner03_liumei_cam.png",
+      "assets/images/owner04_sunlei_cam.png",
+      "assets/images/owner05_linshu_empty_chair.png"
+    ]
+  },
+  {
+    "t": 0.0,
+    "type": "desktop_profile",
+    "profile": "ep03",
+    "recycleFull": false
+  },
+  {
+    "t": 0.0,
+    "type": "wallpaper_set",
+    "src": "assets/images/bg_summer_xp.png"
+  },
+  {
+    "t": 0.0,
+    "type": "clock_set",
+    "time": "20:20"
+  },
+  {
+    "t": 0.0,
+    "type": "tray_mute",
+    "muted": true,
+    "bannerVisible": false
+  },
+  {
+    "t": 0.0,
+    "type": "tray_net",
+    "disconnected": true,
+    "bannerVisible": false
+  },
+  {
+    "t": 0.0,
+    "type": "mascot_state",
+    "state": "stare",
+    "src": "assets/images/mascot_stare.png",
+    "lookMode": "viewer",
+    "scale": 1.0,
+    "offsetX": 0,
+    "offsetY": 0
+  },
+  {
+    "t": 0.0,
+    "type": "win_open",
+    "id": "img_cold_open",
+    "app": "image_viewer",
+    "title": "05_20070820_2020_此刻.jpg - Windows 图片和传真查看器",
+    "x": 110,
+    "y": 36,
+    "w": 740,
+    "h": 588,
+    "src": "assets/images/owner05_linshu_empty_chair.png",
+    "caption": "05_20070820_2020_此刻.jpg (320×240 · 30万像素)",
+    "camMeta": "来源：Z_VIRTUAL_CAM ｜ 物理 USB 摄像头数量：0 ｜ Z:\\users\\05_林舒"
+  },
+  {
+    "t": 0.0,
+    "type": "cursor_move",
+    "x": -40,
+    "y": -40,
+    "dur": 0,
+    "ease": "instant"
+  },
+  {
+    "t": 0.0,
+    "type": "camera",
+    "zoom": 1.24,
+    "cx": 480,
+    "cy": 318,
+    "dur": 0,
+    "ease": "instant"
+  },
+  {
+    "t": 0.0,
+    "type": "audio_cue",
+    "cue": "cold_open_cam_buzz",
+    "dur": 3.98,
+    "gainDb": -5.2
+  },
+  {
+    "t": 0.15,
+    "type": "camera",
+    "zoom": 1.88,
+    "cx": 520,
+    "cy": 238,
+    "dur": 3.75,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 0.55,
+    "type": "shutter_flash",
+    "dur": 1.85,
+    "whiteDur": 0.28,
+    "label": "● REC · 320×240 · Z_VIRTUAL_CAM"
+  },
+  {
+    "t": 0.55,
+    "type": "audio_cue",
+    "cue": "cam_shutter",
+    "gainDb": -6.0
+  },
+  {
+    "t": 4.0,
+    "type": "win_close",
+    "id": "img_cold_open"
+  },
+  {
+    "t": 4.0,
+    "type": "camera",
+    "zoom": 1.0,
+    "cx": 480,
+    "cy": 360,
+    "dur": 0,
+    "ease": "instant"
+  },
+  {
+    "t": 4.0,
+    "type": "clock_set",
+    "time": "20:12"
+  },
+  {
+    "t": 4.0,
+    "type": "mascot_state",
+    "state": "sleep",
+    "src": "assets/images/mascot_sleep.png",
+    "lookMode": "cursor",
+    "scale": 1.0,
+    "offsetX": 0,
+    "offsetY": 0,
+    "glitch": 0
+  },
+  {
+    "t": 4.0,
+    "type": "cursor_move",
+    "x": 520,
+    "y": 350,
+    "dur": 0,
+    "ease": "instant"
+  },
+  {
+    "t": 4.5,
+    "type": "cursor_move",
+    "x": 892,
+    "y": 704,
+    "dur": 1.1,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 5.6,
+    "type": "tray_mute",
+    "muted": true,
+    "bannerVisible": true,
+    "label": "音量：已静音（麦克风已关闭）"
+  },
+  {
+    "t": 5.6,
+    "type": "audio_cue",
+    "cue": "xp_balloon_pop",
+    "gainDb": -13.0
+  },
+  {
+    "t": 5.8,
+    "type": "camera",
+    "zoom": 1.48,
+    "cx": 768,
+    "cy": 640,
+    "dur": 0.9,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 7.6,
+    "type": "tray_mute",
+    "muted": true,
+    "bannerVisible": false
+  },
+  {
+    "t": 7.7,
+    "type": "cursor_move",
+    "x": 880,
+    "y": 712,
+    "dur": 0.45,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 8.2,
+    "type": "tray_net",
+    "disconnected": true,
+    "bannerVisible": true,
+    "label": "本地连接：网络电缆被拔出（已物理断网）"
+  },
+  {
+    "t": 8.2,
+    "type": "audio_cue",
+    "cue": "xp_balloon_pop",
+    "gainDb": -13.0
+  },
+  {
+    "t": 10.6,
+    "type": "tray_net",
+    "disconnected": true,
+    "bannerVisible": false
+  },
+  {
+    "t": 10.7,
+    "type": "camera",
+    "zoom": 1.0,
+    "cx": 480,
+    "cy": 360,
+    "dur": 0.85,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 11.4,
+    "type": "cursor_move",
+    "x": 136,
+    "y": 310,
+    "dur": 0.95,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 12.4,
+    "type": "desktop_icon_select",
+    "id": "diary_doc"
+  },
+  {
+    "t": 12.5,
+    "type": "cursor_click",
+    "double": true
+  },
+  {
+    "t": 12.8,
+    "type": "win_open",
+    "id": "word_diary",
+    "app": "word_diary",
+    "title": "日记_2005.doc - Macrosoft Word",
+    "x": 152,
+    "y": 46,
+    "w": 664,
+    "h": 574
+  },
+  {
+    "t": 13.7,
+    "type": "word_select_all",
+    "selected": true
+  },
+  {
+    "t": 14.0,
+    "type": "camera",
+    "zoom": 1.72,
+    "cx": 488,
+    "cy": 430,
+    "dur": 1.1,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 20.6,
+    "type": "camera",
+    "zoom": 1.0,
+    "cx": 480,
+    "cy": 360,
+    "dur": 0.85,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 21.6,
+    "type": "cursor_move",
+    "x": 768,
+    "y": 58,
+    "dur": 0.65,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 22.3,
+    "type": "cursor_click",
+    "double": false
+  },
+  {
+    "t": 22.4,
+    "type": "win_minimize",
+    "id": "word_diary"
+  },
+  {
+    "t": 22.8,
+    "type": "cursor_move",
+    "x": 48,
+    "y": 46,
+    "dur": 0.9,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 23.7,
+    "type": "desktop_icon_select",
+    "id": "my_computer"
+  },
+  {
+    "t": 23.85,
+    "type": "cursor_click",
+    "double": true
+  },
+  {
+    "t": 24.1,
+    "type": "win_open",
+    "id": "my_computer",
+    "app": "my_computer",
+    "title": "我的电脑",
+    "x": 126,
+    "y": 56,
+    "w": 692,
+    "h": 512
+  },
+  {
+    "t": 25.0,
+    "type": "camera",
+    "zoom": 1.46,
+    "cx": 520,
+    "cy": 310,
+    "dur": 0.95,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 29.8,
+    "type": "camera",
+    "zoom": 1.0,
+    "cx": 480,
+    "cy": 360,
+    "dur": 0.75,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 30.8,
+    "type": "clock_set",
+    "time": "20:13"
+  },
+  {
+    "t": 30.8,
+    "type": "cursor_move",
+    "x": 38,
+    "y": 705,
+    "dur": 0.9,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 31.8,
+    "type": "cursor_click",
+    "double": false
+  },
+  {
+    "t": 32.3,
+    "type": "win_minimize",
+    "id": "my_computer"
+  },
+  {
+    "t": 32.5,
+    "type": "win_open",
+    "id": "cmd_win",
+    "app": "cmd_prompt",
+    "title": "C:\\WINDOWS\\system32\\cmd.exe",
+    "x": 140,
+    "y": 82,
+    "w": 680,
+    "h": 456
+  },
+  {
+    "t": 33.4,
+    "type": "camera",
+    "zoom": 1.36,
+    "cx": 480,
+    "cy": 310,
+    "dur": 0.85,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 34.4,
+    "type": "cmd_exec",
+    "reset": true,
+    "cmd": "dir /a Z:\\users",
+    "typeDur": 2.0,
+    "outputDelay": 0.18,
+    "output": [
+      { "text": " 驱动器 Z 中的卷是 Z_RESERVE", "dim": true },
+      { "text": " Z:\\users 的目录", "dim": true },
+      " ",
+      "2004-11-09  23:29    <DIR>          01_陈浩_2004",
+      "2005-06-14  23:28    <DIR>          02_周砚_2005",
+      "2006-09-02  23:30    <DIR>          03_刘梅_2006",
+      "2007-05-19  23:30    <DIR>          04_孙磊_2007",
+      { "text": "2007-08-18  23:21    <DIR>          05_林舒", "highlight": true },
+      { "text": "               0 个文件              0 字节", "dim": true },
+      { "text": "               5 个目录    142,848,000 可用字节", "dim": true },
+      " "
+    ]
+  },
+  {
+    "t": 36.6,
+    "type": "audio_cue",
+    "cue": "room_tone_drop",
+    "gainDb": -14.0
+  },
+  {
+    "t": 36.65,
+    "type": "audio_cue",
+    "cue": "photo_switch_pulse",
+    "gainDb": -12.5
+  },
+  {
+    "t": 43.2,
+    "type": "clock_set",
+    "time": "20:14"
+  },
+  {
+    "t": 43.6,
+    "type": "cmd_exec",
+    "cmd": "explorer Z:\\users",
+    "typeDur": 2.2,
+    "outputDelay": 0.15,
+    "output": [
+      { "text": "正在调用系统隐藏卷浏览窗口...", "dim": true }
+    ]
+  },
+  {
+    "t": 46.5,
+    "type": "camera",
+    "zoom": 1.0,
+    "cx": 480,
+    "cy": 360,
+    "dur": 0.8,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 47.4,
+    "type": "win_minimize",
+    "id": "cmd_win"
+  },
+  {
+    "t": 47.6,
+    "type": "explorer_set",
+    "path": "Z:\\users",
+    "viewMode": "folders",
+    "sideTitle": "保留隐藏分区 (Z:)",
+    "sideLines": [
+      "系统隐藏只读卷",
+      "用户槽位：5 / 5",
+      "!05 号槽位已激活"
+    ],
+    "statusLeft": "5 个对象",
+    "statusRight": "Z:\\users（隐藏保留卷）",
+    "items": [
+      { "id": "u01", "name": "01_陈浩_2004", "meta": "2004-11-09 23:29" },
+      { "id": "u02", "name": "02_周砚_2005", "meta": "2005-06-14 23:28" },
+      { "id": "u03", "name": "03_刘梅_2006", "meta": "2006-09-02 23:30" },
+      { "id": "u04", "name": "04_孙磊_2007", "meta": "2007-05-19 23:30" },
+      { "id": "u05", "name": "05_林舒", "meta": "2007-08-18 23:21", "danger": true }
+    ],
+    "selectedId": null,
+    "highlightId": "u05"
+  },
+  {
+    "t": 47.6,
+    "type": "win_open",
+    "id": "z_explorer",
+    "app": "folder_explorer",
+    "title": "Z:\\users",
+    "x": 112,
+    "y": 46,
+    "w": 732,
+    "h": 552
+  },
+  {
+    "t": 48.6,
+    "type": "camera",
+    "zoom": 1.36,
+    "cx": 545,
+    "cy": 290,
+    "dur": 0.9,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 51.6,
+    "type": "camera",
+    "zoom": 1.0,
+    "cx": 480,
+    "cy": 360,
+    "dur": 0.7,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 52.3,
+    "type": "cursor_move",
+    "x": 388,
+    "y": 195,
+    "dur": 0.8,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 53.1,
+    "type": "explorer_set",
+    "selectedId": "u01"
+  },
+  {
+    "t": 53.25,
+    "type": "cursor_click",
+    "double": true
+  },
+  {
+    "t": 53.55,
+    "type": "win_rename",
+    "id": "z_explorer",
+    "title": "Z:\\users\\01_陈浩_2004"
+  },
+  {
+    "t": 53.55,
+    "type": "explorer_set",
+    "path": "Z:\\users\\01_陈浩_2004",
+    "viewMode": "thumbs",
+    "sideTitle": "01_陈浩_2004",
+    "sideLines": [
+      "第 1 任机主归档",
+      "图像设备：30万像素",
+      "日期：2004-11-09"
+    ],
+    "statusLeft": "1 个对象 (148 KB)",
+    "statusRight": "Z:\\users\\01_陈浩_2004",
+    "items": [
+      { "id": "p01", "name": "01_2004_陈浩_照片.jpg", "meta": "2004-11-09 23:29 · 320×240", "src": "assets/images/owner01_chenhao_cam.png" }
+    ],
+    "selectedId": "p01",
+    "highlightId": null
+  },
+  {
+    "t": 54.4,
+    "type": "cursor_move",
+    "x": 425,
+    "y": 215,
+    "dur": 0.6,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 55.1,
+    "type": "cursor_click",
+    "double": true
+  },
+  {
+    "t": 55.35,
+    "type": "win_open",
+    "id": "img_01",
+    "app": "image_viewer",
+    "title": "01_2004_陈浩_照片.jpg - Windows 图片和传真查看器",
+    "x": 144,
+    "y": 46,
+    "w": 664,
+    "h": 548,
+    "src": "assets/images/owner01_chenhao_cam.png",
+    "caption": "01_2004_陈浩_照片.jpg (320×240 · 2004-11-09 23:29)",
+    "camMeta": "槽位 01 · 陈浩 ｜ 30万像素 CMOS 弱光抓拍 ｜ 背景窗玻璃反光异常"
+  },
+  {
+    "t": 55.4,
+    "type": "audio_cue",
+    "cue": "sub_bass_drone",
+    "dur": 76.0,
+    "gainDb": -21.5
+  },
+  {
+    "t": 55.45,
+    "type": "audio_cue",
+    "cue": "photo_switch_pulse",
+    "gainDb": -11.5
+  },
+  {
+    "t": 56.5,
+    "type": "camera",
+    "zoom": 1.38,
+    "cx": 476,
+    "cy": 292,
+    "dur": 1.4,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 59.0,
+    "type": "camera",
+    "zoom": 1.92,
+    "cx": 625,
+    "cy": 215,
+    "dur": 2.4,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 63.6,
+    "type": "camera",
+    "zoom": 1.0,
+    "cx": 480,
+    "cy": 360,
+    "dur": 0.75,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 64.5,
+    "type": "cursor_move",
+    "x": 796,
+    "y": 58,
+    "dur": 0.55,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 65.1,
+    "type": "cursor_click",
+    "double": false
+  },
+  {
+    "t": 65.2,
+    "type": "win_close",
+    "id": "img_01"
+  },
+  {
+    "t": 65.6,
+    "type": "clock_set",
+    "time": "20:15"
+  },
+  {
+    "t": 65.6,
+    "type": "win_rename",
+    "id": "z_explorer",
+    "title": "Z:\\users\\02_周砚_2005"
+  },
+  {
+    "t": 65.6,
+    "type": "explorer_set",
+    "path": "Z:\\users\\02_周砚_2005",
+    "viewMode": "thumbs",
+    "sideTitle": "02_周砚_2005",
+    "sideLines": [
+      "第 2 任机主归档",
+      "含 1 张抓拍与 1 份备注",
+      "!建议立即查看备注"
+    ],
+    "statusLeft": "2 个对象 (164 KB)",
+    "statusRight": "Z:\\users\\02_周砚_2005",
+    "items": [
+      { "id": "p02", "name": "02_2005_周砚_自检.jpg", "meta": "2005-06-14 23:28 · 320×240", "src": "assets/images/owner02_webcam.png" },
+      { "id": "n02", "name": "周砚_自检备注.txt", "meta": "2005-06-14 23:22 · 2 KB", "kind": "txt", "danger": true }
+    ],
+    "selectedId": "n02",
+    "highlightId": "n02"
+  },
+  {
+    "t": 66.5,
+    "type": "cursor_move",
+    "x": 668,
+    "y": 215,
+    "dur": 0.85,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 67.5,
+    "type": "cursor_click",
+    "double": true
+  },
+  {
+    "t": 67.8,
+    "type": "win_open",
+    "id": "note_zhouyan",
+    "app": "notepad_note",
+    "title": "周砚_自检备注.txt - 记事本",
+    "x": 166,
+    "y": 82,
+    "w": 626,
+    "h": 420,
+    "noteLines": [
+      "【2005年6月14日 23:22 · 周砚自检留档】",
+      "",
+      "1. 这台二手主机压根没插 USB 摄像头也能自己拍，抓拍照片直接写进 Z:\\users。",
+      "",
+      "2. 我把 01 号和我自己的照片摆在一起看了——背后暗玻璃反光里那个影子，每换一任机主都在往椅背前挪半步。",
+      "",
+      "3. 如果你在 Z:\\users 里看到 05 号文件夹已经写上你的真名，立刻查“设备管理器”确认摄像头，趁还没出图赶紧断电！",
+      "",
+      "4. 别一个人扛着。去本地电脑城贴吧搜“赛博二楼 B209”，老陈卖出去的绝对不止这一台机子。"
+    ]
+  },
+  {
+    "t": 68.7,
+    "type": "camera",
+    "zoom": 1.54,
+    "cx": 480,
+    "cy": 286,
+    "dur": 1.1,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 78.6,
+    "type": "camera",
+    "zoom": 1.0,
+    "cx": 480,
+    "cy": 360,
+    "dur": 0.8,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 79.5,
+    "type": "cursor_move",
+    "x": 780,
+    "y": 94,
+    "dur": 0.55,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 80.1,
+    "type": "cursor_click",
+    "double": false
+  },
+  {
+    "t": 80.2,
+    "type": "win_close",
+    "id": "note_zhouyan"
+  },
+  {
+    "t": 80.8,
+    "type": "clock_set",
+    "time": "20:16"
+  },
+  {
+    "t": 80.8,
+    "type": "win_rename",
+    "id": "z_explorer",
+    "title": "Z:\\users\\03_刘梅_2006"
+  },
+  {
+    "t": 80.8,
+    "type": "explorer_set",
+    "path": "Z:\\users\\03_刘梅_2006",
+    "viewMode": "thumbs",
+    "sideTitle": "03_刘梅_2006",
+    "sideLines": [
+      "第 3 任机主归档",
+      "图像设备：30万像素",
+      "日期：2006-09-02"
+    ],
+    "statusLeft": "1 个对象 (154 KB)",
+    "statusRight": "Z:\\users\\03_刘梅_2006",
+    "items": [
+      { "id": "p03", "name": "03_2006_刘梅.jpg", "meta": "2006-09-02 23:30 · 320×240", "src": "assets/images/owner03_liumei_cam.png" }
+    ],
+    "selectedId": "p03",
+    "highlightId": null
+  },
+  {
+    "t": 81.8,
+    "type": "cursor_move",
+    "x": 425,
+    "y": 215,
+    "dur": 0.65,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 82.5,
+    "type": "cursor_click",
+    "double": true
+  },
+  {
+    "t": 82.75,
+    "type": "win_open",
+    "id": "img_03",
+    "app": "image_viewer",
+    "title": "03_2006_刘梅.jpg - Windows 图片和传真查看器",
+    "x": 144,
+    "y": 46,
+    "w": 664,
+    "h": 548,
+    "src": "assets/images/owner03_liumei_cam.png",
+    "caption": "03_2006_刘梅.jpg (320×240 · 2006-09-02 23:30)",
+    "camMeta": "槽位 03 · 刘梅 ｜ 30万像素 CMOS 弱光抓拍 ｜ 玻璃反光人影距椅背约两步"
+  },
+  {
+    "t": 82.8,
+    "type": "audio_cue",
+    "cue": "photo_switch_pulse",
+    "gainDb": -10.5
+  },
+  {
+    "t": 83.8,
+    "type": "camera",
+    "zoom": 1.38,
+    "cx": 480,
+    "cy": 290,
+    "dur": 1.3,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 86.2,
+    "type": "camera",
+    "zoom": 1.9,
+    "cx": 360,
+    "cy": 215,
+    "dur": 2.4,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 91.2,
+    "type": "camera",
+    "zoom": 1.0,
+    "cx": 480,
+    "cy": 360,
+    "dur": 0.75,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 92.1,
+    "type": "cursor_move",
+    "x": 796,
+    "y": 58,
+    "dur": 0.5,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 92.65,
+    "type": "cursor_click",
+    "double": false
+  },
+  {
+    "t": 92.75,
+    "type": "win_close",
+    "id": "img_03"
+  },
+  {
+    "t": 93.2,
+    "type": "clock_set",
+    "time": "20:17"
+  },
+  {
+    "t": 93.2,
+    "type": "win_rename",
+    "id": "z_explorer",
+    "title": "Z:\\users\\04_孙磊_2007"
+  },
+  {
+    "t": 93.2,
+    "type": "explorer_set",
+    "path": "Z:\\users\\04_孙磊_2007",
+    "viewMode": "thumbs",
+    "sideTitle": "04_孙磊_2007",
+    "sideLines": [
+      "第 4 任机主归档",
+      "图像设备：30万像素",
+      "!日期：2007-05-19"
+    ],
+    "statusLeft": "1 个对象 (168 KB)",
+    "statusRight": "Z:\\users\\04_孙磊_2007",
+    "items": [
+      { "id": "p04", "name": "04_2007_孙磊.jpg", "meta": "2007-05-19 23:30 · 320×240", "src": "assets/images/owner04_sunlei_cam.png", "danger": true }
+    ],
+    "selectedId": "p04",
+    "highlightId": "p04"
+  },
+  {
+    "t": 94.1,
+    "type": "cursor_move",
+    "x": 425,
+    "y": 215,
+    "dur": 0.65,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 94.8,
+    "type": "cursor_click",
+    "double": true
+  },
+  {
+    "t": 95.05,
+    "type": "win_open",
+    "id": "img_04",
+    "app": "image_viewer",
+    "title": "04_2007_孙磊.jpg - Windows 图片和传真查看器",
+    "x": 144,
+    "y": 46,
+    "w": 664,
+    "h": 548,
+    "src": "assets/images/owner04_sunlei_cam.png",
+    "caption": "04_2007_孙磊.jpg (320×240 · 2007-05-19 23:30)",
+    "camMeta": "槽位 04 · 孙磊 ｜ 30万像素 CMOS 弱光抓拍 ｜ 反光黑影已贴近椅背肩头"
+  },
+  {
+    "t": 95.1,
+    "type": "audio_cue",
+    "cue": "photo_switch_pulse",
+    "gainDb": -9.0
+  },
+  {
+    "t": 96.2,
+    "type": "camera",
+    "zoom": 1.4,
+    "cx": 476,
+    "cy": 292,
+    "dur": 1.2,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 98.5,
+    "type": "camera",
+    "zoom": 1.95,
+    "cx": 585,
+    "cy": 212,
+    "dur": 2.4,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 104.2,
+    "type": "camera",
+    "zoom": 1.0,
+    "cx": 480,
+    "cy": 360,
+    "dur": 0.75,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 105.0,
+    "type": "cursor_move",
+    "x": 796,
+    "y": 58,
+    "dur": 0.5,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 105.55,
+    "type": "cursor_click",
+    "double": false
+  },
+  {
+    "t": 105.65,
+    "type": "win_close",
+    "id": "img_04"
+  },
+  {
+    "t": 106.0,
+    "type": "win_rename",
+    "id": "z_explorer",
+    "title": "Z:\\users\\前任归档相册 (2004–2007)"
+  },
+  {
+    "t": 106.0,
+    "type": "explorer_set",
+    "path": "Z:\\users\\前任归档相册 (01–04)",
+    "viewMode": "thumbs",
+    "sideTitle": "前任摄像头相册",
+    "sideLines": [
+      "缩略图时间顺序对照",
+      "2004 → 2005 → 2006 → 2007",
+      "!反光黑影逐任逼近"
+    ],
+    "statusLeft": "4 个图像对象 (30万像素相册)",
+    "statusRight": "Z:\\users（只读保留卷）",
+    "items": [
+      { "id": "g01", "name": "01_2004_陈浩_照片.jpg", "meta": "2004-11-09 23:29", "src": "assets/images/owner01_chenhao_cam.png" },
+      { "id": "g02", "name": "02_2005_周砚_自检.jpg", "meta": "2005-06-14 23:28", "src": "assets/images/owner02_webcam.png" },
+      { "id": "g03", "name": "03_2006_刘梅.jpg", "meta": "2006-09-02 23:30", "src": "assets/images/owner03_liumei_cam.png" },
+      { "id": "g04", "name": "04_2007_孙磊.jpg", "meta": "2007-05-19 23:30", "src": "assets/images/owner04_sunlei_cam.png", "danger": true }
+    ],
+    "selectedId": null,
+    "highlightId": "g04"
+  },
+  {
+    "t": 106.8,
+    "type": "camera",
+    "zoom": 1.2,
+    "cx": 478,
+    "cy": 322,
+    "dur": 1.0,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 113.0,
+    "type": "mascot_state",
+    "state": "awake_still",
+    "src": "assets/images/mascot_sleep.png",
+    "lookMode": "cursor"
+  },
+  {
+    "t": 113.8,
+    "type": "mascot_state",
+    "state": "stare",
+    "src": "assets/images/mascot_stare.png",
+    "lookMode": "cursor"
+  },
+  {
+    "t": 114.0,
+    "type": "camera",
+    "zoom": 2.08,
+    "cx": 878,
+    "cy": 635,
+    "dur": 0.85,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 117.1,
+    "type": "camera",
+    "zoom": 1.0,
+    "cx": 480,
+    "cy": 360,
+    "dur": 0.8,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 118.0,
+    "type": "clock_set",
+    "time": "20:18"
+  },
+  {
+    "t": 118.0,
+    "type": "win_rename",
+    "id": "z_explorer",
+    "title": "Z:\\users"
+  },
+  {
+    "t": 118.0,
+    "type": "explorer_set",
+    "path": "Z:\\users",
+    "viewMode": "folders",
+    "sideTitle": "保留隐藏分区 (Z:)",
+    "sideLines": [
+      "系统隐藏只读卷",
+      "用户槽位：5 / 5",
+      "!05 号槽位：林舒"
+    ],
+    "statusLeft": "5 个对象",
+    "statusRight": "Z:\\users",
+    "items": [
+      { "id": "u01", "name": "01_陈浩_2004", "meta": "2004-11-09 23:29" },
+      { "id": "u02", "name": "02_周砚_2005", "meta": "2005-06-14 23:28" },
+      { "id": "u03", "name": "03_刘梅_2006", "meta": "2006-09-02 23:30" },
+      { "id": "u04", "name": "04_孙磊_2007", "meta": "2007-05-19 23:30" },
+      { "id": "u05", "name": "05_林舒", "meta": "2007-08-18 23:21", "danger": true }
+    ],
+    "selectedId": null,
+    "highlightId": "u05"
+  },
+  {
+    "t": 119.2,
+    "type": "cursor_move",
+    "x": 556,
+    "y": 308,
+    "dur": 1.1,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 120.4,
+    "type": "explorer_set",
+    "selectedId": "u05"
+  },
+  {
+    "t": 120.8,
+    "type": "cursor_click",
+    "double": true
+  },
+  {
+    "t": 121.1,
+    "type": "win_close",
+    "id": "z_explorer"
+  },
+  {
+    "t": 121.1,
+    "type": "explorer_set",
+    "path": "Z:\\users\\05_林舒",
+    "viewMode": "empty_or_live",
+    "sideTitle": "05_林舒",
+    "sideLines": [
+      "第 5 任机主槽位",
+      "建档：2007-08-18 23:21",
+      "!等待首次图像采集"
+    ],
+    "statusLeft": "0 个对象",
+    "statusRight": "Z:\\users\\05_林舒",
+    "items": [],
+    "selectedId": null,
+    "highlightId": null
+  },
+  {
+    "t": 121.1,
+    "type": "win_open",
+    "id": "z_explorer",
+    "app": "folder_explorer",
+    "title": "Z:\\users\\05_林舒",
+    "x": 22,
+    "y": 48,
+    "w": 468,
+    "h": 530
+  },
+  {
+    "t": 122.4,
+    "type": "camera",
+    "zoom": 1.56,
+    "cx": 298,
+    "cy": 318,
+    "dur": 1.1,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 128.8,
+    "type": "camera",
+    "zoom": 1.0,
+    "cx": 480,
+    "cy": 360,
+    "dur": 0.85,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 130.5,
+    "type": "clock_set",
+    "time": "20:19"
+  },
+  {
+    "t": 130.5,
+    "type": "cursor_move",
+    "x": 42,
+    "y": 705,
+    "dur": 1.0,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 131.6,
+    "type": "cursor_click",
+    "double": false
+  },
+  {
+    "t": 132.1,
+    "type": "devmgr_set",
+    "ghostCam": false,
+    "selectedGhost": false
+  },
+  {
+    "t": 132.1,
+    "type": "win_open",
+    "id": "dev_mgr",
+    "app": "device_manager",
+    "title": "设备管理器",
+    "x": 502,
+    "y": 48,
+    "w": 436,
+    "h": 530
+  },
+  {
+    "t": 133.4,
+    "type": "cursor_move",
+    "x": 692,
+    "y": 388,
+    "dur": 1.1,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 134.8,
+    "type": "camera",
+    "zoom": 1.03,
+    "cx": 480,
+    "cy": 332,
+    "dur": 1.1,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 141.5,
+    "type": "camera",
+    "zoom": 1.26,
+    "cx": 720,
+    "cy": 315,
+    "dur": 1.4,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 146.5,
+    "type": "camera",
+    "zoom": 1.0,
+    "cx": 480,
+    "cy": 360,
+    "dur": 0.9,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 148.0,
+    "type": "cursor_move",
+    "x": 920,
+    "y": 60,
+    "dur": 1.2,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 150.2,
+    "type": "mascot_state",
+    "state": "stare",
+    "src": "assets/images/mascot_stare.png",
+    "lookMode": "cursor",
+    "scale": 1.08,
+    "dur": 0.6,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 151.0,
+    "type": "mascot_bubble",
+    "visible": true,
+    "text": "不用插摄像头，我也能拍得很清楚。",
+    "urgent": true,
+    "giant": false
+  },
+  {
+    "t": 151.0,
+    "type": "audio_cue",
+    "cue": "mascot_alert",
+    "gainDb": -8.2
+  },
+  {
+    "t": 151.6,
+    "type": "cursor_move",
+    "x": 852,
+    "y": 140,
+    "dur": 0.45,
+    "ease": "outCubic"
+  },
+  {
+    "t": 157.8,
+    "type": "mascot_bubble",
+    "visible": true,
+    "text": "咔嚓。",
+    "urgent": true,
+    "giant": false
+  },
+  {
+    "t": 157.8,
+    "type": "audio_cue",
+    "cue": "mascot_alert",
+    "gainDb": -7.8
+  },
+  {
+    "t": 161.2,
+    "type": "mascot_bubble",
+    "visible": false
+  },
+  {
+    "t": 162.4,
+    "type": "audio_cue",
+    "cue": "usb_connect",
+    "gainDb": -5.5
+  },
+  {
+    "t": 163.2,
+    "type": "clock_set",
+    "time": "20:20"
+  },
+  {
+    "t": 163.2,
+    "type": "devmgr_set",
+    "ghostCam": true,
+    "selectedGhost": true,
+    "scanFlashDur": 1.8
+  },
+  {
+    "t": 163.5,
+    "type": "tray_hw_balloon",
+    "visible": true,
+    "title": "发现新硬件",
+    "text": "USB 30万像素摄像头 (Z_VIRTUAL_CAM)\n已安装并可以使用（无需物理连线）",
+    "urgent": true
+  },
+  {
+    "t": 163.5,
+    "type": "audio_cue",
+    "cue": "xp_balloon_pop",
+    "gainDb": -9.5
+  },
+  {
+    "t": 164.0,
+    "type": "camera",
+    "zoom": 1.12,
+    "cx": 555,
+    "cy": 392,
+    "dur": 0.85,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 169.0,
+    "type": "tray_hw_balloon",
+    "visible": false
+  },
+  {
+    "t": 169.0,
+    "type": "camera",
+    "zoom": 1.0,
+    "cx": 480,
+    "cy": 360,
+    "dur": 0.7,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 170.2,
+    "type": "shutter_flash",
+    "dur": 1.2,
+    "whiteDur": 0.3,
+    "label": "● CAPTURE · 320×240 · Z_VIRTUAL_CAM"
+  },
+  {
+    "t": 170.2,
+    "type": "audio_cue",
+    "cue": "cam_shutter",
+    "gainDb": -4.0
+  },
+  {
+    "t": 170.25,
+    "type": "audio_cue",
+    "cue": "sub_bass_drone",
+    "dur": 71.0,
+    "gainDb": -13.2
+  },
+  {
+    "t": 171.0,
+    "type": "explorer_set",
+    "path": "Z:\\users\\05_林舒",
+    "viewMode": "empty_or_live",
+    "sideTitle": "05_林舒",
+    "sideLines": [
+      "第 5 任机主槽位",
+      "最新采集：20:20:18",
+      "!已写入 1 张弱光抓拍"
+    ],
+    "statusLeft": "1 个对象 (196 KB)",
+    "statusRight": "Z:\\users\\05_林舒",
+    "items": [
+      {
+        "id": "live05",
+        "name": "05_20070820_2020_此刻.jpg",
+        "meta": "2007-08-20 20:20 · 320×240 · Z_VIRTUAL_CAM",
+        "badge": "NEW · 未连接物理摄像头",
+        "src": "assets/images/owner05_linshu_empty_chair.png"
+      }
+    ],
+    "selectedId": "live05",
+    "highlightId": "live05",
+    "flashDur": 2.2
+  },
+  {
+    "t": 171.2,
+    "type": "cursor_move",
+    "x": 165,
+    "y": 140,
+    "dur": 0.55,
+    "ease": "outCubic"
+  },
+  {
+    "t": 171.4,
+    "type": "camera",
+    "zoom": 1.62,
+    "cx": 272,
+    "cy": 258,
+    "dur": 0.85,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 176.2,
+    "type": "camera",
+    "zoom": 1.0,
+    "cx": 480,
+    "cy": 360,
+    "dur": 0.65,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 177.2,
+    "type": "win_open",
+    "id": "img_live_05",
+    "app": "image_viewer",
+    "title": "05_20070820_2020_此刻.jpg - Windows 图片和传真查看器",
+    "x": 112,
+    "y": 34,
+    "w": 736,
+    "h": 584,
+    "src": "assets/images/owner05_linshu_empty_chair.png",
+    "caption": "05_20070820_2020_此刻.jpg (320×240 · 2007-08-20 20:20:18)",
+    "camMeta": "320×240 (30万像素 CMOS) ｜ 拍摄设备：Z_VIRTUAL_CAM ｜ 物理 USB 摄像头：未连接"
+  },
+  {
+    "t": 177.2,
+    "type": "img_reveal",
+    "id": "img_live_05",
+    "dur": 2.0
+  },
+  {
+    "t": 177.2,
+    "type": "audio_cue",
+    "cue": "ghost_appear_sting",
+    "gainDb": -7.5
+  },
+  {
+    "t": 177.25,
+    "type": "audio_cue",
+    "cue": "scan_static",
+    "dur": 2.4,
+    "gainDb": -9.5
+  },
+  {
+    "t": 180.4,
+    "type": "camera",
+    "zoom": 1.22,
+    "cx": 480,
+    "cy": 320,
+    "dur": 2.4,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 190.5,
+    "type": "camera",
+    "zoom": 1.72,
+    "cx": 480,
+    "cy": 352,
+    "dur": 6.5,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 193.5,
+    "type": "audio_cue",
+    "cue": "clock_tick_thud",
+    "gainDb": -10.5
+  },
+  {
+    "t": 197.5,
+    "type": "audio_cue",
+    "cue": "clock_tick_thud",
+    "gainDb": -9.8
+  },
+  {
+    "t": 201.5,
+    "type": "audio_cue",
+    "cue": "clock_tick_thud",
+    "gainDb": -9.0
+  },
+  {
+    "t": 202.0,
+    "type": "camera",
+    "zoom": 2.15,
+    "cx": 530,
+    "cy": 205,
+    "dur": 7.5,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 215.5,
+    "type": "clock_set",
+    "time": "20:21"
+  },
+  {
+    "t": 215.5,
+    "type": "camera",
+    "zoom": 1.0,
+    "cx": 480,
+    "cy": 360,
+    "dur": 0.75,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 216.6,
+    "type": "cursor_hijack",
+    "tryX": 832,
+    "tryY": 48,
+    "snapX": 480,
+    "snapY": 332,
+    "tryDur": 0.55,
+    "snapDur": 0.16
+  },
+  {
+    "t": 219.2,
+    "type": "cursor_hijack",
+    "tryX": 38,
+    "tryY": 705,
+    "snapX": 480,
+    "snapY": 332,
+    "tryDur": 0.62,
+    "snapDur": 0.15
+  },
+  {
+    "t": 221.8,
+    "type": "mascot_state",
+    "state": "stare",
+    "src": "assets/images/mascot_stare.png",
+    "lookMode": "viewer",
+    "scale": 1.5,
+    "pupilScale": 1.24,
+    "glitch": 0.45,
+    "dur": 1.3,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 221.8,
+    "type": "audio_cue",
+    "cue": "mascot_crawl_rumble",
+    "dur": 19.2,
+    "gainDb": -8.5
+  },
+  {
+    "t": 223.8,
+    "type": "mascot_bubble",
+    "visible": true,
+    "text": "拍好了，清不清楚？",
+    "urgent": true,
+    "giant": true
+  },
+  {
+    "t": 223.8,
+    "type": "audio_cue",
+    "cue": "mascot_alert",
+    "gainDb": -6.2
+  },
+  {
+    "t": 228.0,
+    "type": "error_popup",
+    "id": "ep3_err1",
+    "x": 38,
+    "y": 115,
+    "title": "Z:\\users\\05_林舒",
+    "text": "05 号槽位弱光抓拍已归档（物理 USB 摄像头：未连接）"
+  },
+  {
+    "t": 228.0,
+    "type": "audio_cue",
+    "cue": "xp_critical_stop",
+    "gainDb": -5.5
+  },
+  {
+    "t": 229.8,
+    "type": "error_popup",
+    "id": "ep3_err2",
+    "x": 74,
+    "y": 232,
+    "title": "前景目标校验异常",
+    "text": "当前椅面检测有效人体数量：0"
+  },
+  {
+    "t": 229.8,
+    "type": "audio_cue",
+    "cue": "xp_critical_stop",
+    "gainDb": -4.6
+  },
+  {
+    "t": 230.8,
+    "type": "mascot_state",
+    "state": "stare",
+    "src": "assets/images/mascot_stare.png",
+    "lookMode": "viewer",
+    "scale": 1.72,
+    "pupilScale": 1.35,
+    "glitch": 0.78,
+    "dur": 1.1,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 230.8,
+    "type": "mascot_bubble",
+    "visible": true,
+    "text": "椅子怎么空了呀，林舒？\n那现在抓着鼠标的是谁？",
+    "urgent": true,
+    "giant": true
+  },
+  {
+    "t": 230.8,
+    "type": "audio_cue",
+    "cue": "mascot_alert",
+    "gainDb": -5.0
+  },
+  {
+    "t": 231.4,
+    "type": "error_popup",
+    "id": "ep3_err3",
+    "x": 110,
+    "y": 350,
+    "title": "保留分区同步日志",
+    "text": "检测到同批次主机在线：B209_NO.07（极速漂移07）"
+  },
+  {
+    "t": 231.4,
+    "type": "audio_cue",
+    "cue": "xp_critical_stop",
+    "gainDb": -3.8
+  },
+  {
+    "t": 235.6,
+    "type": "audio_cue",
+    "cue": "bsod_ear_ring",
+    "gainDb": -2.0
+  },
+  {
+    "t": 236.2,
+    "type": "shutter_flash",
+    "dur": 0.65,
+    "whiteDur": 0.22,
+    "label": "● ARCHIVED · 05_林舒 · 椅面人数：0"
+  },
+  {
+    "t": 236.2,
+    "type": "audio_cue",
+    "cue": "cam_shutter",
+    "gainDb": -3.5
+  },
+  {
+    "t": 236.6,
+    "type": "camera",
+    "zoom": 2.38,
+    "cx": 525,
+    "cy": 228,
+    "dur": 4.2,
+    "ease": "inOutQuad"
+  },
+  {
+    "t": 241.0,
+    "type": "blackout",
+    "visible": true
+  },
+  {
+    "t": 245.0,
+    "type": "end"
+  }
+]

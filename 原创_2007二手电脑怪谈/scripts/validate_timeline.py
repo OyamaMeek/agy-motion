@@ -18,6 +18,13 @@ ALLOWED_TYPES = {
     "mascot_bubble",
     "tray_record",
     "tray_mute",
+    "tray_net",
+    "tray_hw_balloon",
+    "shutter_flash",
+    "cmd_exec",
+    "explorer_set",
+    "devmgr_set",
+    "img_reveal",
     "recovery_dialog",
     "word_save_dialog",
     "cursor_move",
@@ -107,7 +114,12 @@ def main():
 
     episode = meta.get("episode")
     if not episode:
-        episode = "ep02" if "ep02" in timeline_path.name else "ep01"
+        if "ep03" in timeline_path.name:
+            episode = "ep03"
+        elif "ep02" in timeline_path.name:
+            episode = "ep02"
+        else:
+            episode = "ep01"
 
     last_t = -1.0
     referenced_images = set(meta.get("assets", []))
@@ -143,6 +155,22 @@ def main():
     ep2_mascot_half_screen_crawl = False
     ep2_mascot_2151_bubble = False
 
+    # Ep 03 milestone flags
+    ep3_cold_open_shutter = False
+    ep3_net_disconnected = False
+    ep3_my_computer = False
+    ep3_cmd_dir_z = False
+    ep3_prev_owners_seen = set()
+    ep3_zhouyan_note = False
+    ep3_four_thumbs = False
+    ep3_empty_05 = False
+    ep3_devmgr_zero = False
+    ep3_devmgr_ghost = False
+    ep3_shutter_live = False
+    ep3_live_05_viewer = False
+    ep3_mascot_empty_chair_bubble = False
+    ep3_b209_foreshadow = False
+
     has_recovery_dlg = False
     has_tray_muted = False
 
@@ -170,6 +198,11 @@ def main():
             val = ev.get(key)
             if isinstance(val, str) and val.startswith("assets/"):
                 referenced_images.add(val)
+        if ev_type == "explorer_set":
+            for it in ev.get("items", []) or []:
+                s = it.get("src")
+                if isinstance(s, str) and s.startswith("assets/"):
+                    referenced_images.add(s)
 
         if ev_type == "bsod_set" and ev.get("visible"):
             if ev.get("mode") == "cold_open" and t < 4.0:
@@ -189,6 +222,42 @@ def main():
             ep2_shot_2331 = True
         elif ev_type == "win_open" and ev.get("id") == "img_future_2151":
             ep2_viewer_future_2151 = True
+        elif ev_type == "win_open":
+            wid = ev.get("id")
+            if wid == "my_computer":
+                ep3_my_computer = True
+            elif wid == "note_zhouyan":
+                ep3_zhouyan_note = True
+            elif wid == "img_live_05":
+                ep3_live_05_viewer = True
+            elif wid in ("img_01", "img_03", "img_04"):
+                ep3_prev_owners_seen.add(wid)
+        elif ev_type == "tray_net" and ev.get("disconnected"):
+            ep3_net_disconnected = True
+        elif ev_type == "cmd_exec" and "Z:\\users" in str(ev.get("cmd", "")):
+            ep3_cmd_dir_z = True
+        elif ev_type == "shutter_flash":
+            if t < 4.0:
+                ep3_cold_open_shutter = True
+            elif t >= 165.0:
+                ep3_shutter_live = True
+        elif ev_type == "explorer_set":
+            items = ev.get("items")
+            path_str = str(ev.get("path", ""))
+            if ev.get("viewMode") == "thumbs" and isinstance(items, list) and len(items) == 4:
+                ep3_four_thumbs = True
+                for it in items:
+                    if "owner02_webcam" in str(it.get("src", "")):
+                        ep3_prev_owners_seen.add("img_02")
+            if "05_林舒" in path_str and ev.get("viewMode") == "empty_or_live" and isinstance(items, list) and len(items) == 0:
+                ep3_empty_05 = True
+        elif ev_type == "devmgr_set":
+            if ev.get("ghostCam") is False:
+                ep3_devmgr_zero = True
+            elif ev.get("ghostCam") is True:
+                ep3_devmgr_ghost = True
+        elif ev_type == "error_popup" and "B209" in str(ev.get("text", "")):
+            ep3_b209_foreshadow = True
         elif ev_type == "mascot_state":
             if ev.get("state") == "awake_still":
                 has_mascot_stop_zzz = True
@@ -230,6 +299,8 @@ def main():
                 has_mascot_realname = True
             if "21:51" in txt and t >= 228.0:
                 ep2_mascot_2151_bubble = True
+            if "椅子" in txt and "林舒" in txt and t >= 228.0:
+                ep3_mascot_empty_chair_bubble = True
         elif ev_type == "blackout" and ev.get("visible") and 240.5 <= t <= 241.5:
             has_blackout_cut = True
 
@@ -238,7 +309,25 @@ def main():
     if events[-1].get("type") != "end" or abs(events[-1]["t"] - duration) > 1e-6:
         fail("末条事件必须为 type='end' 且时间戳等于 meta.duration。")
 
-    if episode == "ep02":
+    if episode == "ep03":
+        required_checks = [
+            (ep3_cold_open_shutter, "缺少第 03 集第一幕 0–4s 弱光抓拍冷开场与快门闪光"),
+            (ep3_net_disconnected and has_tray_muted, "缺少第二幕断网红叉与静音开机状态"),
+            (ep3_my_computer and ep3_cmd_dir_z, "缺少第二幕我的电脑排查与 CMD 访问 Z:\\users 命令"),
+            (len(ep3_prev_owners_seen) >= 4, f"缺少 4 位前任机主摄像头照（当前仅覆盖 {sorted(ep3_prev_owners_seen)}）"),
+            (ep3_zhouyan_note, "缺少第三幕周砚自检备注记事本线索"),
+            (ep3_four_thumbs, "缺少第三幕 4 张前任照片缩略图并排对照"),
+            (ep3_empty_05, "缺少第四幕 Z:\\users\\05_林舒 空文件夹展示"),
+            (ep3_devmgr_zero, "缺少第四幕设备管理器确认物理摄像头数量为 0"),
+            (ep3_devmgr_ghost, "缺少第五幕设备管理器凭空注入虚拟摄像头 Z_VIRTUAL_CAM"),
+            (ep3_shutter_live, "缺少第五幕凭空快门曝光闪光事件"),
+            (ep3_live_05_viewer, "缺少第五幕自行弹开弱光空椅背抓拍查看器"),
+            (has_cursor_hijack, "缺少第六幕鼠标劫持弹回事件"),
+            (ep3_mascot_empty_chair_bubble, "缺少第六幕小满“椅子怎么空了”终局气泡"),
+            (ep3_b209_foreshadow, "缺少第六幕 B209 同批次主机伏笔弹窗"),
+            (has_blackout_cut, "缺少第六幕 241.0s 硬切黑屏死寂事件"),
+        ]
+    elif episode == "ep02":
         required_checks = [
             (ep2_cold_open_ghost, "缺少第 02 集第一幕 0–4s 双光标冷开场"),
             (ep2_recovery_and_mute, "缺少第二幕异常断电恢复窗或托盘静音校验"),

@@ -29,6 +29,12 @@
     trayRecIcon: document.getElementById("tray-rec-icon"),
     trayMuteBanner: document.getElementById("tray-mute-banner"),
     trayMuteText: document.getElementById("tray-mute-text"),
+    trayNetX: document.getElementById("tray-net-x"),
+    trayNetBanner: document.getElementById("tray-net-banner"),
+    trayNetText: document.getElementById("tray-net-text"),
+    trayHwBalloon: document.getElementById("tray-hw-balloon"),
+    trayHwTitle: document.getElementById("tray-hw-title"),
+    trayHwText: document.getElementById("tray-hw-text"),
     trayVolIcon: document.getElementById("tray-vol-icon"),
     trayClock: document.getElementById("tray-clock"),
     recoveryDialog: document.getElementById("recovery-dialog"),
@@ -39,6 +45,9 @@
     bsodMascot: document.getElementById("bsod-mascot"),
     bsodMascotImg: document.getElementById("bsod-mascot-img"),
     bsodBubbleText: document.getElementById("bsod-bubble-text"),
+    shutterLayer: document.getElementById("shutter-flash-layer"),
+    shutterWhite: document.getElementById("shutter-flash-white"),
+    shutterVfLabel: document.getElementById("shutter-vf-label"),
     hijackLine: document.getElementById("hijack-line"),
     hijackRing: document.getElementById("hijack-ring"),
     cursorLayer: document.getElementById("cursor-layer"),
@@ -105,6 +114,24 @@
       ttpStartT: 0,
       trayRec: { visible: false, label: "正在录音 (Wave Out Mix)..." },
       trayMute: { muted: false, bannerVisible: false, label: "音量：已静音（麦克风已关闭）" },
+      trayNet: { disconnected: false, bannerVisible: false, label: "本地连接：网络电缆被拔出" },
+      trayHwBalloon: { visible: false, title: "发现新硬件", text: "", urgent: false },
+      shutter: { active: false, whiteAlpha: 0, label: "● REC · 320×240 · Z_VIRTUAL_CAM" },
+      cmd: { lines: [], activeInput: "", showPrompt: true },
+      explorer: {
+        path: "Z:\\users",
+        viewMode: "folders",
+        sideTitle: "保留隐藏分区 (Z:)",
+        sideLines: ["系统只读保留卷", "共 5 个用户槽位"],
+        statusLeft: "5 个对象",
+        statusRight: "Z:\\users",
+        items: [],
+        selectedId: null,
+        highlightId: null,
+        flashUntil: -1,
+      },
+      devMgr: { ghostCam: false, scanFlashUntil: -1, selectedGhost: false },
+      imgReveal: {},
       recoveryDialog: { visible: false, hoverBtn: "", pressedBtn: "" },
       wordSaveDialog: { visible: false, filename: "求助记录_0819.doc", hoverBtn: "", pressedBtn: "" },
       wordAllSelected: false,
@@ -294,6 +321,89 @@
           state.trayMute.bannerVisible = Boolean(ev.bannerVisible);
           if (ev.label) state.trayMute.label = ev.label;
           break;
+        case "tray_net":
+          state.trayNet.disconnected = Boolean(ev.disconnected);
+          state.trayNet.bannerVisible = Boolean(ev.bannerVisible);
+          if (ev.label) state.trayNet.label = ev.label;
+          break;
+        case "tray_hw_balloon":
+          state.trayHwBalloon = {
+            visible: Boolean(ev.visible),
+            title: ev.title || "发现新硬件",
+            text: ev.text || "",
+            urgent: Boolean(ev.urgent),
+          };
+          break;
+        case "shutter_flash": {
+          const dur = Math.max(0.05, Number(ev.dur || 0.7));
+          const dt = t - ev.t;
+          if (dt >= 0 && dt <= dur) {
+            const whitePeak = ev.whiteDur !== undefined ? Number(ev.whiteDur) : 0.28;
+            let wa = 0;
+            if (dt <= 0.05) wa = (dt / 0.05) * 0.92;
+            else if (dt <= whitePeak) wa = 0.92 * (1 - (dt - 0.05) / Math.max(0.02, whitePeak - 0.05));
+            state.shutter = {
+              active: true,
+              whiteAlpha: Math.max(0, Math.min(1, wa)),
+              label: ev.label || "● REC · 320×240 · Z_VIRTUAL_CAM",
+            };
+          }
+          break;
+        }
+        case "cmd_exec": {
+          if (ev.reset) {
+            state.cmd.lines = [];
+            state.cmd.activeInput = "";
+          }
+          const cmdStr = String(ev.cmd || "");
+          const typeDur = Math.max(0.05, Number(ev.typeDur || 1.1));
+          const outDelay = Math.max(0.0, Number(ev.outputDelay !== undefined ? ev.outputDelay : 0.16));
+          const dt = t - ev.t;
+          if (dt < typeDur) {
+            const count = Math.max(0, Math.min(cmdStr.length, Math.floor((dt / typeDur) * cmdStr.length) + 1));
+            state.cmd.activeInput = cmdStr.slice(0, count);
+            state.cmd.showPrompt = true;
+          } else {
+            state.cmd.lines.push("C:\\Documents and Settings\\Administrator>" + cmdStr);
+            state.cmd.activeInput = "";
+            if (dt >= typeDur + outDelay && Array.isArray(ev.output)) {
+              for (const ln of ev.output) {
+                state.cmd.lines.push(ln);
+              }
+            }
+            state.cmd.showPrompt = ev.hidePrompt ? false : true;
+          }
+          break;
+        }
+        case "explorer_set": {
+          if (ev.path !== undefined) state.explorer.path = ev.path;
+          if (ev.viewMode !== undefined) state.explorer.viewMode = ev.viewMode;
+          if (ev.sideTitle !== undefined) state.explorer.sideTitle = ev.sideTitle;
+          if (ev.sideLines !== undefined) state.explorer.sideLines = ev.sideLines.slice();
+          if (ev.statusLeft !== undefined) state.explorer.statusLeft = ev.statusLeft;
+          if (ev.statusRight !== undefined) state.explorer.statusRight = ev.statusRight;
+          if (ev.items !== undefined) state.explorer.items = ev.items.slice();
+          if (ev.selectedId !== undefined) state.explorer.selectedId = ev.selectedId;
+          if (ev.highlightId !== undefined) state.explorer.highlightId = ev.highlightId;
+          if (ev.flashDur) state.explorer.flashUntil = ev.t + Number(ev.flashDur);
+          break;
+        }
+        case "devmgr_set": {
+          if (ev.ghostCam !== undefined) state.devMgr.ghostCam = Boolean(ev.ghostCam);
+          if (ev.selectedGhost !== undefined) state.devMgr.selectedGhost = Boolean(ev.selectedGhost);
+          if (ev.scanFlashDur) state.devMgr.scanFlashUntil = ev.t + Number(ev.scanFlashDur);
+          break;
+        }
+        case "img_reveal": {
+          const dur = Math.max(0.05, Number(ev.dur || 1.0));
+          const dt = t - ev.t;
+          if (dt >= 0 && dt < dur) {
+            state.imgReveal[ev.id] = { active: true, progress: Math.max(0, Math.min(1, dt / dur)) };
+          } else if (dt >= dur) {
+            state.imgReveal[ev.id] = { active: false, progress: 1 };
+          }
+          break;
+        }
         case "recovery_dialog":
           state.recoveryDialog = {
             visible: Boolean(ev.visible),
@@ -326,6 +436,9 @@
             h: ev.h,
             src: ev.src || "",
             caption: ev.caption || "",
+            camMeta: ev.camMeta || "",
+            noteText: ev.noteText || "",
+            noteLines: ev.noteLines || null,
             peerName: ev.peerName,
             peerId: ev.peerId,
             peerSig: ev.peerSig,
@@ -915,6 +1028,25 @@
     dom.trayMuteBanner.classList.toggle("hidden", !state.trayMute.bannerVisible);
     if (state.trayMute.bannerVisible) {
       dom.trayMuteText.textContent = state.trayMute.label;
+    }
+
+    dom.trayNetX.classList.toggle("hidden", !state.trayNet.disconnected);
+    dom.trayNetBanner.classList.toggle("hidden", !state.trayNet.bannerVisible);
+    if (state.trayNet.bannerVisible) {
+      dom.trayNetText.textContent = state.trayNet.label;
+    }
+
+    dom.trayHwBalloon.classList.toggle("hidden", !state.trayHwBalloon.visible);
+    if (state.trayHwBalloon.visible) {
+      dom.trayHwBalloon.classList.toggle("urgent", state.trayHwBalloon.urgent);
+      dom.trayHwTitle.textContent = state.trayHwBalloon.title;
+      dom.trayHwText.innerHTML = window.StudioApps.escapeHtml(state.trayHwBalloon.text).replace(/\n/g, "<br/>");
+    }
+
+    dom.shutterLayer.classList.toggle("hidden", !state.shutter.active);
+    if (state.shutter.active) {
+      dom.shutterWhite.style.opacity = state.shutter.whiteAlpha.toFixed(3);
+      dom.shutterVfLabel.textContent = state.shutter.label;
     }
 
     dom.recoveryDialog.classList.toggle("hidden", !state.recoveryDialog.visible);

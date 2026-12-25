@@ -19,9 +19,9 @@ function parseArgs(argv) {
 }
 
 const { episode } = parseArgs(process.argv);
-const outDir = path.join(projectRoot, ".tmp", episode === "ep02" ? "smoke_ep02" : "smoke");
+const outDir = path.join(projectRoot, ".tmp", episode === "ep01" ? "smoke" : `smoke_${episode}`);
 const chromeDir = path.join(projectRoot, ".tmp", `chrome-smoke-${episode}-${process.pid}`);
-const timelineRel = episode === "ep02" ? "../story/ep02_timeline.json" : "../story/ep01_timeline.json";
+const timelineRel = `../story/${episode}_timeline.json`;
 
 fs.mkdirSync(outDir, { recursive: true });
 fs.mkdirSync(chromeDir, { recursive: true });
@@ -60,7 +60,19 @@ const SHOTS_EP02 = [
   { name: "09_3m54s_live_2151_crawl.png", t: 234.0 },
 ];
 
-const SHOTS = episode === "ep02" ? SHOTS_EP02 : SHOTS_EP01;
+const SHOTS_EP03 = [
+  { name: "01_0m01s_cold_open_shutter.png", t: 1.2 },
+  { name: "02_0m09s_offline_muted_tray.png", t: 9.2 },
+  { name: "03_0m39s_cmd_dir_z_users.png", t: 39.0 },
+  { name: "04_1m13s_zhouyan_cam_note.png", t: 73.0 },
+  { name: "05_1m50s_four_owners_gallery.png", t: 110.0 },
+  { name: "06_2m19s_empty_05_and_devmgr.png", t: 139.0 },
+  { name: "07_2m46s_ghost_virtual_cam.png", t: 166.0 },
+  { name: "08_2m58s_live_scan_reveal.png", t: 178.4 },
+  { name: "09_3m53s_empty_chair_finale.png", t: 233.0 },
+];
+
+const SHOTS = episode === "ep03" ? SHOTS_EP03 : episode === "ep02" ? SHOTS_EP02 : SHOTS_EP01;
 
 function createStaticServer(rootDir) {
   return http.createServer((req, res) => {

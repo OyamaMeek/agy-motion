@@ -1726,7 +1726,7 @@ body.render-mode #preview-bar {
 
 #tray-mute-banner {
   position: absolute;
-  right: 54px;
+  right: 126px;
   bottom: 33px;
   background: #FFFFE1;
   border: 1px solid #222222;
@@ -1740,6 +1740,7 @@ body.render-mode #preview-bar {
   font-weight: 700;
   white-space: nowrap;
   box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.35);
+  z-index: 158;
 }
 
 .oo-avatar.offline {
@@ -1971,4 +1972,683 @@ body.render-mode #preview-bar {
 #time-label {
   font-family: monospace;
   font-size: 12px;
+}
+
+/* ===== Episode 03: Network Disconnect, Hardware Balloon, Shutter Flash & New XP Apps ===== */
+#tray-net-icon {
+  position: relative;
+}
+
+.net-x-badge {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #D92020;
+  border: 1px solid #FFFFFF;
+  color: #FFFFFF;
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 9px;
+  text-align: center;
+}
+
+#tray-net-banner {
+  position: absolute;
+  right: 126px;
+  bottom: 33px;
+  background: #FFFFE1;
+  border: 1px solid #222222;
+  border-radius: 4px;
+  padding: 4px 9px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #111111;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.35);
+  z-index: 158;
+}
+
+.net-err-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #D92020;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+#tray-hw-balloon {
+  position: absolute;
+  right: 132px;
+  bottom: 38px;
+  width: 256px;
+  background: #FFFFE1;
+  border: 1px solid #1E1E1E;
+  border-radius: 6px;
+  padding: 7px 9px 8px 9px;
+  box-shadow: 3px 4px 12px rgba(0, 0, 0, 0.48);
+  color: #111111;
+  z-index: 158;
+}
+
+#tray-hw-balloon.urgent {
+  background: #FFF3B0;
+  border: 1.5px solid #9E1414;
+}
+
+.hw-balloon-hdr {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #0B2560;
+  margin-bottom: 4px;
+}
+
+#tray-hw-balloon.urgent .hw-balloon-hdr {
+  color: #8E1111;
+}
+
+.hw-balloon-ico {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #1B68D6;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#tray-hw-balloon.urgent .hw-balloon-ico {
+  background: #C91D1D;
+}
+
+.hw-balloon-close {
+  margin-left: auto;
+  color: #666666;
+  font-weight: 700;
+}
+
+.hw-balloon-body {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #1A1A1A;
+}
+
+.hw-balloon-tail {
+  position: absolute;
+  right: 14px;
+  bottom: -9px;
+  width: 0;
+  height: 0;
+  border-left: 9px solid transparent;
+  border-top: 9px solid #1E1E1E;
+}
+
+#shutter-flash-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 156;
+  pointer-events: none;
+}
+
+#shutter-flash-white {
+  position: absolute;
+  inset: 0;
+  background: #F4FAFF;
+  opacity: 0;
+}
+
+#shutter-vf {
+  position: absolute;
+  inset: 18px;
+}
+
+.vf-corner {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-color: rgba(235, 32, 32, 0.92);
+  border-style: solid;
+  border-width: 0;
+  filter: drop-shadow(0 0 4px rgba(255, 30, 30, 0.7));
+}
+
+.vf-tl { top: 0; left: 0; border-top-width: 3px; border-left-width: 3px; }
+.vf-tr { top: 0; right: 0; border-top-width: 3px; border-right-width: 3px; }
+.vf-bl { bottom: 0; left: 0; border-bottom-width: 3px; border-left-width: 3px; }
+.vf-br { bottom: 0; right: 0; border-bottom-width: 3px; border-right-width: 3px; }
+
+#shutter-vf-label {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  padding: 2px 7px;
+  background: rgba(12, 16, 18, 0.72);
+  border: 1px solid rgba(240, 42, 42, 0.85);
+  color: #FF4848;
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.imgview-canvas {
+  position: relative;
+}
+
+.img-scan-mask {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(6, 12, 10, 0.97) 0px,
+    rgba(6, 12, 10, 0.97) 2px,
+    rgba(16, 30, 24, 0.97) 2px,
+    rgba(16, 30, 24, 0.97) 4px
+  );
+  z-index: 4;
+}
+
+.img-scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #72FF9C;
+  box-shadow: 0 0 10px rgba(114, 255, 156, 0.95);
+  z-index: 5;
+}
+
+.img-scan-tag {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  padding: 2px 8px;
+  background: rgba(0, 14, 8, 0.86);
+  border: 1px solid #35A85C;
+  color: #8CF5AD;
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  z-index: 6;
+}
+
+.imgview-meta-strip {
+  background: #1C2430;
+  color: #D8E6F5;
+  border-top: 1px solid #3D4E66;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-family: "Courier New", "PingFang SC", sans-serif;
+  letter-spacing: 0.2px;
+}
+
+.notepad-note-body {
+  font-size: 14px;
+  line-height: 1.85;
+  color: #151515;
+  padding: 14px 16px;
+}
+
+/* My Computer */
+.mc-content {
+  flex: 1;
+  background: #FFFFFF;
+  padding: 12px 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mc-section-hdr {
+  font-size: 12px;
+  font-weight: 700;
+  color: #163E8A;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #9CB9E8;
+}
+
+.mc-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 4px 2px 6px 2px;
+}
+
+.mc-item {
+  width: 210px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 6px;
+  border-radius: 3px;
+}
+
+.mc-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.mc-sub {
+  font-size: 10.5px;
+  color: #5A6475;
+  margin-top: 2px;
+}
+
+.mc-hidden-hint {
+  margin-top: auto;
+  padding: 6px 10px;
+  background: #FFF9E6;
+  border: 1px solid #DEC172;
+  color: #6B4A00;
+  font-size: 11px;
+}
+
+/* XP Command Prompt (cmd.exe) */
+.cmd-root {
+  flex: 1;
+  background: #000000;
+  color: #DCDCDC;
+  font-family: "Courier New", "Menlo", "PingFang SC", monospace;
+  font-size: 12.5px;
+  line-height: 1.38;
+  padding: 10px 12px;
+  overflow: hidden;
+  white-space: normal;
+}
+
+.cmd-line {
+  min-height: 17px;
+  white-space: pre-wrap;
+}
+
+.cmd-line.cmd-hi {
+  color: #FF8A8A;
+  font-weight: 700;
+  background: rgba(180, 20, 20, 0.24);
+  padding: 0 3px;
+  display: inline-block;
+}
+
+.cmd-line.cmd-dim {
+  color: #9AA2AC;
+}
+
+.cmd-caret {
+  display: inline-block;
+  margin-left: 1px;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.cmd-caret.off {
+  opacity: 0.1;
+}
+
+/* Hidden Z:\users Folder Explorer & Thumbnail Gallery */
+.exp-right-pane {
+  flex: 1;
+  background: #FFFFFF;
+  padding: 12px 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.exp-side-warn {
+  color: #A61515;
+  font-weight: 700;
+}
+
+.exp-folders-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-content: start;
+}
+
+.exp-folder-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 10px 6px 8px 6px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+}
+
+.exp-folder-card.selected {
+  background: #D8E8FC;
+  border-color: #316AC5;
+}
+
+.exp-folder-card.danger-card {
+  background: #FFF0F0;
+  border: 1px solid #D94545;
+}
+
+.exp-folder-card.danger-card.selected {
+  background: #FFD8D8;
+  border: 1.5px solid #B81414;
+}
+
+.exp-folder-name {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #111111;
+  word-break: break-all;
+}
+
+.exp-folder-card.danger-card .exp-folder-name {
+  color: #9E1010;
+}
+
+.exp-folder-meta {
+  margin-top: 2px;
+  font-size: 10px;
+  color: #5E6878;
+}
+
+.exp-thumbs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-content: start;
+}
+
+.exp-thumbs-grid.grid-4 {
+  gap: 10px;
+}
+
+.exp-thumb-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px;
+  border: 1px solid #D0D7E2;
+  background: #FAFBFD;
+  border-radius: 2px;
+}
+
+.exp-thumb-card.selected {
+  background: #DCEBFF;
+  border: 1.5px solid #316AC5;
+}
+
+.exp-thumb-card.danger-card {
+  background: #FFF1F1;
+  border: 1.5px solid #CC2929;
+}
+
+.exp-thumb-frame {
+  width: 100%;
+  height: 150px;
+  background: #0D1114;
+  border: 1px solid #7E8B9E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.exp-thumbs-grid.grid-4 .exp-thumb-frame {
+  height: 146px;
+}
+
+.exp-thumb-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.exp-thumb-txt {
+  width: 100%;
+  height: 100%;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #365787;
+}
+
+.exp-thumb-name {
+  margin-top: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #141414;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.exp-thumb-sub {
+  margin-top: 1px;
+  font-size: 10px;
+  color: #606B7D;
+}
+
+.exp-empty-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #6B7280;
+  text-align: center;
+}
+
+.exp-empty-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #4B5563;
+}
+
+.exp-empty-sub {
+  font-size: 11px;
+  color: #7D8594;
+}
+
+.exp-live-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exp-live-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  background: #FFF1F1;
+  border: 1.5px solid #CF2424;
+  border-radius: 3px;
+}
+
+.exp-live-item.selected {
+  background: #FFE0E0;
+}
+
+.exp-live-item.live-flash {
+  background: #FF4D4D;
+  color: #FFFFFF;
+}
+
+.exp-live-thumb {
+  width: 96px;
+  height: 72px;
+  min-width: 96px;
+  background: #0D1114;
+  border: 1px solid #802020;
+  overflow: hidden;
+}
+
+.exp-live-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.exp-live-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.exp-live-name {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #8F0D0D;
+  word-break: break-all;
+}
+
+.exp-live-item.live-flash .exp-live-name,
+.exp-live-item.live-flash .exp-live-meta {
+  color: #FFFFFF;
+}
+
+.exp-live-meta {
+  font-size: 10.5px;
+  color: #4D2A2A;
+}
+
+.exp-live-badge {
+  align-self: flex-start;
+  padding: 1px 6px;
+  background: #C41818;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 2px;
+}
+
+/* XP Device Manager */
+.dm-toolbar {
+  height: 24px;
+  background: #ECE9D8;
+  border-bottom: 1px solid #ACA899;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: #222222;
+}
+
+.dm-tree {
+  flex: 1;
+  background: #FFFFFF;
+  padding: 8px 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11.5px;
+  color: #161616;
+}
+
+.dm-node {
+  padding: 2px 5px;
+  border-radius: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dm-root {
+  font-weight: 700;
+}
+
+.dm-cat {
+  padding-left: 14px;
+  font-weight: 700;
+  color: #1B3054;
+}
+
+.dm-leaf {
+  padding-left: 34px;
+  color: #2C3440;
+}
+
+.dm-ghost-cat {
+  background: #FFF0F0;
+  color: #A81010;
+  border-left: 3px solid #D41C1C;
+}
+
+.dm-ghost-leaf {
+  background: #FFE5E5;
+  color: #8C0909;
+  font-weight: 700;
+  border: 1px solid #D93025;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dm-ghost-leaf.selected {
+  background: #C91D1D;
+  color: #FFFFFF;
+}
+
+.dm-flash {
+  background: #FF3B30 !important;
+  color: #FFFFFF !important;
+}
+
+.dm-warn-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+  border-radius: 50%;
+  background: #FFC400;
+  border: 1px solid #6B4D00;
+  color: #1A1100;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.dm-footer-banner {
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  border-top: 1px solid #B5B5B5;
+}
+
+.dm-footer-banner.safe {
+  background: #EAF6EC;
+  color: #145A28;
+}
+
+.dm-footer-banner.danger {
+  background: #FCE4E4;
+  color: #9E1010;
 }

@@ -42,17 +42,13 @@ function parseArgs(argv) {
     else if (k === "--quality" && argv[i + 1]) opts.quality = Number(argv[++i]);
   }
   if (!opts.timeline) {
-    opts.timeline = opts.episode === "ep02" ? "../story/ep02_timeline.json" : "../story/ep01_timeline.json";
+    opts.timeline = `../story/${opts.episode}_timeline.json`;
   }
   if (!opts.audio) {
-    opts.audio = opts.episode === "ep02"
-      ? path.join(projectRoot, "assets", "audio", "ep02_audio.wav")
-      : defaultAudio;
+    opts.audio = path.join(projectRoot, "assets", "audio", `${opts.episode}_audio.wav`);
   }
   if (!opts.output) {
-    opts.output = opts.episode === "ep02"
-      ? path.join(projectRoot, "output", "ep02_final.mp4")
-      : defaultOutput;
+    opts.output = path.join(projectRoot, "output", `${opts.episode}_final.mp4`);
   }
   return opts;
 }

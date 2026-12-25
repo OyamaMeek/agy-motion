@@ -1,5 +1,36 @@
 # 开发记录
 
+## [2026-12-25 21:28] 交付原创《2007 · 650 块二手电脑与桌面“小满”》第 03 集全流程工程与成片
+
+- **需求/问题描述**：
+  > 延续《2007 · 650 块二手电脑与桌面“小满”》系列大纲与前两集生产工程，本地自主完成第 03 集《30 万像素摄像头相册》的剧本编写、30 万像素弱光抓拍素材生成与后处理、XP 桌面模拟器向后兼容扩展、时间轴编排、高动态音轨合成、MP4 管道渲染与全量验收。
+
+- **实际实现的功能与改动**：
+  - **剧本与时间轴**：编写 `千禧年/261210/plan/ep03_script.md` 六幕分镜剧本与 `原创_2007二手电脑怪谈/story/ep03_timeline.json`（顶层 JSON 数组，198 条事件，覆盖 `0.0s–245.0s` / `7350` 帧全部六幕，无缝承接第 02 集强存文档与 USB 总线伏笔，并埋入第 04 集 `赛博二楼 B209` / `B209_NO.07（极速漂移07）` 线索）；扩展 `scripts/validate_timeline.py` 同时校验第 01/02/03 集结构、单调性、核心剧情节点与 PNG 资源完整性。
+  - **30 万像素弱光抓拍素材**：调用内置 `image-generator` 生成前任机主陈浩（2004）、刘梅（2006）、孙磊（2007）及林舒空椅背单间（2007）4 张底图，并编写 `scripts/postprocess_ep03_cams.mjs` 完成 4:3 无穿帮裁切、左桌现代杂物局部木纹融补、`320×240` 低清 CMOS 暗部颗粒降采样与精准日期时间戳压印，输出 `owner01_chenhao_cam.png`、`owner03_liumei_cam.png`、`owner04_sunlei_cam.png` 与 `owner05_linshu_empty_chair.png`（复用第 01 集 `owner02_webcam.png`）。
+  - **XP 桌面模拟器扩展**：向后兼容扩展 `studio/index.html`、`xp.css`、`apps.js`、`engine.js`，新增 `ep03` 桌面布局、系统托盘断网红叉与新硬件气泡、`我的电脑`（隐藏 `Z:` 盘）、XP 黑框 `CMD` 命令行逐字输入与目录回显、`Z:\users` 隐藏卷资源管理器（支持文件夹、4 任前任 2×2 完整 4:3 缩略图对照、`05_林舒` 空文件夹突变高亮）、`周砚_自检备注.txt` 通用记事本、`设备管理器`（0 物理摄像头突变为红字 `USB 30万像素摄像头 (Z_VIRTUAL_CAM)`）、舞台级 `shutter_flash` 冷白快门闪光与红色四角取景框，以及弱光抓拍由上至下逐行扫描显影。
+  - **离线高动态声景与管道渲染**：扩展纯 Python 标准库脚本 `scripts/build_audio.py`（新增 XP 硬件接入叮咚、双层复古快门咔嚓、冷开场电磁啸叫、切换脉冲与逐行扫描静电），合成 `assets/audio/ep03_audio.wav`；扩展 `scripts/smoke_test_studio.mjs` 与通用化 `scripts/render_video.mjs` 支持 `--episode ep03`，导出 `output/ep03_final.mp4`（`42.27 MB`）与 4×3 验收拼图 `output/ep03_qa_sheet.jpg`。
+  - **测试/验证**：
+    - `python3 原创_2007二手电脑怪谈/scripts/validate_timeline.py`（Ep 01/02 回归及 Ep 03）：退出码均为 `0`（192 / 195 / 198 条事件，全部引用 PNG 合法）。
+    - `node 原创_2007二手电脑怪谈/scripts/smoke_test_studio.mjs`（`ep01`、`ep02`、`ep03`）：退出码均为 `0`（各 9 帧、0 `console.error`、0 未捕获异常、0 破图）；首轮只读视觉核验定位 7 项细节（`#shutter-flash-layer` 随镜头缩放移出画面、托盘气泡与小满重叠、CMD 空行、缩略图裁剪头顶反光、`owner05` 左桌暗斑及 5 处特写景别），全部修复后二次复检 13/13 全部 PASS。
+    - `assets/audio/ep03_audio.wav`：`ffprobe` 验证 `pcm_s16le`、`44100 Hz`、双声道、`245.000s`；`volumedetect` 验证全片 `mean_volume = -26.2 dB`、`max_volume = -1.2 dB`、结尾 4 秒 `-91.0 dB`。
+    - `output/ep03_final.mp4`：`ffprobe` 验证 `h264`、`yuv420p`、`960×720`（4:3）、`30 fps` + `aac`、`44100 Hz`、双声道、音画时长均为 `245.000s`（时长差 `0.000s`）；`volumedetect` 验证全片 `mean_volume = -26.2 dB`、`max_volume = -1.1 dB`、尾段 `241.0s+` 平均 `-72.5 dB`（`241.1s+` 纯静默 `-91.0 dB`）；`output/ep03_qa_sheet.jpg` 12 帧最终成片只读复核 12/12 全部 PASS。
+
+- **涉及文件**：
+  - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`
+  - `千禧年/261210/plan/ep03_script.md`、`千禧年/261210/plan/progress.md`
+  - `docs/CHANGELOG.md`
+  - `原创_2007二手电脑怪谈/story/ep03_timeline.json`
+  - `原创_2007二手电脑怪谈/assets/images/owner01_chenhao_cam.png`、`owner03_liumei_cam.png`、`owner04_sunlei_cam.png`、`owner05_linshu_empty_chair.png`
+  - `原创_2007二手电脑怪谈/assets/audio/ep03_audio.wav`
+  - `原创_2007二手电脑怪谈/studio/index.html`、`xp.css`、`engine.js`
+  - `原创_2007二手电脑怪谈/scripts/postprocess_ep03_cams.mjs`、`validate_timeline.py`、`smoke_test_studio.mjs`、`build_audio.py`、`render_video.mjs`
+  - `原创_2007二手电脑怪谈/output/ep03_final.mp4`、`output/ep03_qa_sheet.jpg`
+
+- **Git 提交**：待提交
+
+---
+
 ## [2026-12-25 21:08] 交付原创《2007 · 650 块二手电脑与桌面“小满”》第 02 集全流程工程与成片
 
 - **需求/问题描述**：

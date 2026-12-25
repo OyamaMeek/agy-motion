@@ -4,7 +4,14 @@
 
 ## 当前状态
 
-- 阶段：第 01 集《650 块的联想旧主机》与第 02 集《Word 里的第二个光标》均已执行完毕并通过结构、视觉、响度与 MP4 流规格全量验收，成片 `ep01_final.mp4`、`ep02_final.mp4` 及对应 12 帧验收拼图已全部交付。
+- 阶段：第 01 集《650 块的联想旧主机》、第 02 集《Word 里的第二个光标》与第 03 集《30 万像素摄像头相册》均已执行完毕并通过结构、视觉、响度与 MP4 流规格全量验收，成片 `ep01_final.mp4`、`ep02_final.mp4`、`ep03_final.mp4` 及对应 12 帧验收拼图已全部交付。
+
+## 第 03 集《30 万像素摄像头相册》执行清单
+
+- [x] **剧本与时间轴**：编写 [ep03_script.md](ep03_script.md) 与 `原创_2007二手电脑怪谈/story/ep03_timeline.json`（198 条单调事件、`245.0s` / `7350` 帧），扩展 `scripts/validate_timeline.py` 通过第 01/02/03 集全量校验（退出码 `0`）
+- [x] **视觉素材与模拟器扩展**：调用 `image-generator` 生成 4 张 2004–2007 弱光摄像头底图并通过 `scripts/postprocess_ep03_cams.mjs` 完成 4:3 无穿帮裁切、桌面杂物修补、320×240 CMOS 暗光降采样与日期时间戳压印，输出 `owner01_chenhao_cam.png`、`owner03_liumei_cam.png`、`owner04_sunlei_cam.png` 与 `owner05_linshu_empty_chair.png`（复用第 01 集 `owner02_webcam.png`）；向后兼容扩展 `studio/` 支持 `ep03` 桌面、断网红叉与新硬件气泡、`我的电脑`、`CMD` 命令行、`Z:\users` 隐藏卷资源管理器与 4 任前任 2×2 缩略图对照、`设备管理器` 零摄像头/虚拟摄像头突变、全屏快门取景框闪光与弱光图片逐行扫描显影，经无头 Chrome 冒烟测试（第 01/02/03 集均 0 报错、0 破图）及两轮只读视觉核验 13/13 全部 PASS
+- [x] **离线声景合成**：扩展 `scripts/build_audio.py`（新增 XP 硬件插入叮咚、复古快门咔嚓、冷开场电磁啸叫、切换脉冲与逐行扫描静电），合成 `assets/audio/ep03_audio.wav`（`pcm_s16le`、`44100 Hz` 双声道、`245.000s`，全片 `mean_volume = -26.2 dB`、`max_volume = -1.2 dB`、结尾 4 秒 `-91.0 dB`）
+- [x] **管道渲染与成片验收**：通用化 `scripts/render_video.mjs` 支持 `--episode ep03`，导出 `output/ep03_final.mp4`（`42.27 MB`，`h264`/`yuv420p`/`960×720`/`30 fps` + `aac`/`44100 Hz`/双声道，音画时长均为 `245.000s`，全片 `mean_volume = -26.2 dB`、`max_volume = -1.1 dB`、尾段 `241.0s+` 平均 `-72.5 dB` / `241.1s+` 纯静默 `-91.0 dB`），抽取 12 帧拼图 `output/ep03_qa_sheet.jpg` 经只读复核 12/12 全部 PASS
 
 ## 第 02 集《Word 里的第二个光标》执行清单
 
