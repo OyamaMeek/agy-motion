@@ -1,5 +1,36 @@
 # 开发记录
 
+## [2026-12-25 22:18] 交付原创《2007 · 650 块二手电脑与桌面“小满”》第 05 集全流程工程与成片
+
+- **需求/问题描述**：
+  > 延续《2007 · 650 块二手电脑与桌面“小满”》系列大纲与前四集生产工程，本地自主完成第 05 集《扫雷存档里的 2005 录音》的剧本编写、2003 机房原型档案照生成与后处理、XP 桌面模拟器向后兼容扩展、时间轴编排、高动态音轨合成、MP4 管道渲染与全量验收。
+
+- **实际实现的功能与改动**：
+  - **剧本与时间轴**：编写 `千禧年/261210/plan/ep05_script.md` 六幕分镜剧本与 `原创_2007二手电脑怪谈/story/ep05_timeline.json`（顶层 JSON 数组，185 条事件，覆盖 `0.0s–245.0s` / `7350` 帧全部六幕，承接第 04 集 `02_周砚` 扫雷高分加密归档伏笔，完整揭晓高校废弃“桌面行为克隆插件”起源并埋入第 06 集 `2007-08-23 23:30` 不拔电源自检倒计时）；扩展 `scripts/validate_timeline.py` 同时校验第 01–05 集结构、单调性、核心剧情节点与 PNG 资源完整性。
+  - **第 05 集视觉素材**：调用内置 `image-generator` 生成 2003 年北江大学 404 计算机机房夜间旧式 CRT 显示器与像素橘猫原型界面底图，编写 `scripts/generate_ep05_assets.mjs` 完成 4:3 裁切、2003 2MP CCD 质感调校、橙红日期戳 `2003 11 04` 与褪色红色档案销毁印章压印，输出 `assets/images/ep05_lab404_photo.png`。
+  - **XP 桌面模拟器扩展**：向后兼容扩展 `studio/apps.js`、`engine.js`、`xp.css`，新增 `ep05` 桌面布局（含 `B209_NO07_Z盘截图.jpg` 与经典 XP `扫雷` 图标）、`folder_explorer` 支持 RAR/WAV 文件图标、经典 Windows XP `扫雷`（9×9 立体雷区、数码管计时与《扫雷英雄榜》弹窗及 `05`/`06`/`14`/`2330` 密码线索高亮）、2007 风格 `WinRAR 3.70`（加密归档列表、`输入密码` 弹窗逐位明文输入 `0506142330` 与绿色解压进度条）、支持 `notepad_scroll` 平滑滚动与重点红框高亮的 `2005_实验室完整日记.txt`、托盘取消静音蓝色提示横幅，以及 Windows XP `录音机 (声纹波形检视)`（确定性 SVG 实时双段波形：前半段亮绿 2005 急促键盘波在 `00:13.0` 红色覆写接缝无缝切换为暗红平滑哼唱波形、实时声纹比对日志与 `强制单曲循环 / 100% 音量锁定` 状态）。
+  - **离线高动态声景与管道渲染**：扩展纯 Python 标准库脚本 `scripts/build_audio.py`（新增冷开场波形剪接哼唱、WinRAR 密码敲击与读盘解压、2005 周砚急促键盘与呼吸录音、`00:13.0` 数字磁带覆写撕裂声以及纯 Python 共振峰合成的第 01 集《仲夏夜微风》女生哼唱与降调循环畸变），合成 `assets/audio/ep05_audio.wav`；扩展 `scripts/smoke_test_studio.mjs` 支持 `--episode ep05`，运行 `scripts/render_video.mjs --episode ep05` 导出 `output/ep05_final.mp4`（`40.39 MB`）与 4×3 验收拼图 `output/ep05_qa_sheet.jpg`。
+  - **测试/验证**：
+    - `python3 原创_2007二手电脑怪谈/scripts/validate_timeline.py`（Ep 01–04 回归及 Ep 05）：退出码均为 `0`（192 / 195 / 198 / 185 / 185 条事件，全部引用 PNG 合法）。
+    - `node 原创_2007二手电脑怪谈/scripts/smoke_test_studio.mjs`（`ep01`、`ep02`、`ep03`、`ep04`、`ep05`）：退出码均为 `0`（各 9 帧、0 `console.error`、0 未捕获异常、0 破图）；只读视觉质检首轮定位记事本顶部多余留白与滚动裁底、`08` 帧镜头裁边、`09` 帧弹窗遮挡日志及 2 处细节，全部修复后复检 10/10 及第 03 集回归全部 PASS。
+    - `assets/audio/ep05_audio.wav`：`ffprobe` 验证 `pcm_s16le`、`44100 Hz`、双声道、`245.000s`；`volumedetect` 验证全片 `mean_volume = -24.9 dB`、`max_volume = -1.2 dB`、结尾 4 秒 `-91.0 dB`。
+    - `output/ep05_final.mp4`：`ffprobe` 验证 `h264`、`yuv420p`、`960×720`（4:3）、`30 fps` + `aac`、`44100 Hz`、双声道、音画时长均为 `245.000s`（时长差 `0.000s`）；`volumedetect` 验证全片 `mean_volume = -25.0 dB`、`max_volume = -1.1 dB`、尾段 `241.0s+` 平均 `-74.7 dB`（`241.1s+` 纯静默 `-91.0 dB`）；`output/ep05_qa_sheet.jpg` 12 帧最终成片只读复核 12/12 全部 PASS。
+
+- **涉及文件**：
+  - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`
+  - `千禧年/261210/plan/ep05_script.md`、`千禧年/261210/plan/progress.md`
+  - `docs/CHANGELOG.md`
+  - `原创_2007二手电脑怪谈/story/ep05_timeline.json`
+  - `原创_2007二手电脑怪谈/assets/images/ep05_lab404_photo.png`
+  - `原创_2007二手电脑怪谈/assets/audio/ep05_audio.wav`
+  - `原创_2007二手电脑怪谈/studio/apps.js`、`engine.js`、`xp.css`
+  - `原创_2007二手电脑怪谈/scripts/generate_ep05_assets.mjs`、`validate_timeline.py`、`smoke_test_studio.mjs`、`build_audio.py`
+  - `原创_2007二手电脑怪谈/output/ep05_final.mp4`、`output/ep05_qa_sheet.jpg`
+
+- **Git 提交**：待提交
+
+---
+
 ## [2026-12-25 21:56] 交付原创《2007 · 650 块二手电脑与桌面“小满”》第 04 集全流程工程与成片
 
 - **需求/问题描述**：

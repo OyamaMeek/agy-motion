@@ -71,6 +71,12 @@
     { id: "note_zhouyan_txt", col: 2, row: 1, label: "周砚_自检备注.txt", svg: iconNotepad() },
   ];
 
+  const DESKTOP_ICONS_EP05 = [
+    ...DESKTOP_ICONS_EP04,
+    { id: "azhe_zdrive_jpg", col: 2, row: 2, label: "B209_NO07_Z盘截图.jpg", svg: iconImageFile() },
+    { id: "minesweeper_exe", col: 2, row: 3, label: "扫雷", svg: iconMinesweeper() },
+  ];
+
   const RECYCLE_FILES = [
     {
       id: "file_01",
@@ -229,6 +235,38 @@
     </svg>`;
   }
 
+  function iconMinesweeper() {
+    return `<svg width="32" height="32" viewBox="0 0 32 32">
+      <rect x="3" y="3" width="26" height="26" fill="#C6C6C6" stroke="#7A7A7A" stroke-width="1.5"/>
+      <polyline points="4,28 4,4 28,4" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+      <line x1="16" y1="6" x2="16" y2="26" stroke="#111111" stroke-width="2.2"/>
+      <line x1="6" y1="16" x2="26" y2="16" stroke="#111111" stroke-width="2.2"/>
+      <line x1="9" y1="9" x2="23" y2="23" stroke="#111111" stroke-width="2"/>
+      <line x1="23" y1="9" x2="9" y2="23" stroke="#111111" stroke-width="2"/>
+      <circle cx="16" cy="16" r="7" fill="#161616"/>
+      <rect x="12.5" y="12.5" width="3" height="3" fill="#FFFFFF"/>
+    </svg>`;
+  }
+
+  function iconWinRAR() {
+    return `<svg width="32" height="32" viewBox="0 0 32 32">
+      <rect x="5" y="4" width="22" height="7" rx="1.5" fill="#9E2A8B" stroke="#4D1143" stroke-width="1.2"/>
+      <rect x="5" y="12" width="22" height="7" rx="1.5" fill="#1E6FD9" stroke="#0F3A75" stroke-width="1.2"/>
+      <rect x="5" y="20" width="22" height="7" rx="1.5" fill="#2A9D49" stroke="#145626" stroke-width="1.2"/>
+      <rect x="13" y="3" width="6" height="26" fill="#C7962E" stroke="#6E4E0B" stroke-width="1"/>
+      <rect x="14.2" y="13.5" width="3.6" height="4" fill="#FFF3B0" stroke="#6E4E0B" stroke-width="0.8"/>
+    </svg>`;
+  }
+
+  function iconWavFile() {
+    return `<svg width="32" height="32" viewBox="0 0 32 32">
+      <rect x="5" y="3" width="22" height="26" rx="1.5" fill="#FFFFFF" stroke="#4B6C94" stroke-width="1.5"/>
+      <polygon points="9,14 13,14 17,10 17,22 13,18 9,18" fill="#1B6EC2"/>
+      <path d="M19.5 12.5 Q22.5 16 19.5 19.5" fill="none" stroke="#1EA84B" stroke-width="1.8"/>
+      <path d="M22 10 Q26 16 22 22" fill="none" stroke="#1EA84B" stroke-width="1.6"/>
+    </svg>`;
+  }
+
   function escapeHtml(str) {
     return String(str || "")
       .replace(/&/g, "&amp;")
@@ -244,6 +282,12 @@
         return iconImageFile();
       case "notepad":
         return iconNotepad();
+      case "rar":
+        return iconWinRAR();
+      case "wav":
+        return iconWavFile();
+      case "minesweeper":
+        return iconMinesweeper();
       default:
         return iconWordDoc();
     }
@@ -277,13 +321,15 @@
     const o = opts || {};
     const profile = o.profile || "ep01";
     const baseList =
-      profile === "ep04"
-        ? DESKTOP_ICONS_EP04
-        : profile === "ep03"
-          ? DESKTOP_ICONS_EP03
-          : profile === "ep02"
-            ? DESKTOP_ICONS_EP02
-            : DESKTOP_ICONS_EP01;
+      profile === "ep05"
+        ? DESKTOP_ICONS_EP05
+        : profile === "ep04"
+          ? DESKTOP_ICONS_EP04
+          : profile === "ep03"
+            ? DESKTOP_ICONS_EP03
+            : profile === "ep02"
+              ? DESKTOP_ICONS_EP02
+              : DESKTOP_ICONS_EP01;
     const extras = Array.isArray(o.extraIcons) ? o.extraIcons : [];
     const recycleFull = o.recycleFull !== undefined ? o.recycleFull : true;
     const recycleFlash = Boolean(o.recycleFlash);
@@ -1019,18 +1065,40 @@
   }
 
   function renderNotepadNoteBody(winState) {
-    const raw = Array.isArray(winState.noteLines) ? winState.noteLines.join("\n") : String(winState.noteText || "");
-    const html = escapeHtml(raw).replace(/\n/g, "<br/>");
+    const scrollTop = Number(winState.scrollTop || 0);
+    const maxScroll = Number(winState.maxScroll || 420);
+    const ratio = Math.max(0, Math.min(1, scrollTop / Math.max(1, maxScroll)));
+    const thumbTop = Math.round(ratio * 240);
+    const lines = Array.isArray(winState.noteLines)
+      ? winState.noteLines
+      : String(winState.noteText || "").split("\n");
+    const html = lines
+      .map((ln) => {
+        const s = String(ln || "");
+        if (s.startsWith("!!")) {
+          return `<div class="note-danger-line">${escapeHtml(s.slice(2))}</div>`;
+        }
+        if (s.startsWith("【")) {
+          return `<div class="note-section-hdr">${escapeHtml(s)}</div>`;
+        }
+        if (!s.trim()) {
+          return `<div class="note-gap">&nbsp;</div>`;
+        }
+        return `<div class="note-line">${escapeHtml(s)}</div>`;
+      })
+      .join("");
     return `
       <div class="xp-menubar">
         <span>文件(F)</span><span>编辑(E)</span><span>格式(O)</span><span>查看(V)</span><span>帮助(H)</span>
       </div>
       <div class="notepad-wrap">
-        <div class="notepad-content notepad-note-body">${html}</div>
+        <div class="notepad-content notepad-note-body">
+          <div style="transform: translateY(-${scrollTop.toFixed(1)}px);">${html}</div>
+        </div>
         <div class="xp-vscroll">
           <div class="xp-scroll-btn">▲</div>
           <div class="xp-scroll-track">
-            <div class="xp-scroll-thumb" style="top:2px;height:120px;"></div>
+            <div class="xp-scroll-thumb" style="top:${thumbTop}px;height:78px;"></div>
           </div>
           <div class="xp-scroll-btn">▼</div>
         </div>
@@ -1184,7 +1252,11 @@
           const media =
             it.kind === "txt"
               ? `<div class="exp-thumb-txt">${iconNotepad()}<span>TXT 文档</span></div>`
-              : `<img src="../${escapeHtml(it.src)}" alt="${escapeHtml(it.name)}" />`;
+              : it.kind === "rar"
+                ? `<div class="exp-thumb-txt exp-thumb-rar">${iconWinRAR()}<span>WinRAR 加密归档</span></div>`
+                : it.kind === "wav"
+                  ? `<div class="exp-thumb-txt exp-thumb-wav">${iconWavFile()}<span>WAV 录音</span></div>`
+                  : `<img src="../${escapeHtml(it.src)}" alt="${escapeHtml(it.name)}" />`;
           return `<div class="${cls}">
             <div class="exp-thumb-frame">${media}</div>
             <div class="exp-thumb-name">${escapeHtml(it.name)}</div>
@@ -1297,6 +1369,404 @@
       ${bannerHtml}`;
   }
 
+  function renderMinesweeperBody(appData) {
+    const ms = appData.minesweeper || {
+      menuOpen: false,
+      menuHover: "",
+      scoresOpen: false,
+      highlightStep: 0,
+      smiley: "normal",
+      minesLeft: "010",
+      timer: "000",
+    };
+
+    const boardLayout = [
+      ["0", "0", "1", "F", "1", "0", "0", "1", "U"],
+      ["0", "0", "1", "1", "1", "0", "1", "2", "U"],
+      ["0", "1", "1", "1", "0", "0", "1", "F", "U"],
+      ["1", "2", "F", "1", "0", "1", "2", "2", "U"],
+      ["U", "2", "1", "1", "0", "1", "F", "1", "0"],
+      ["U", "2", "1", "1", "1", "1", "1", "1", "0"],
+      ["U", "U", "F", "2", "F", "1", "0", "0", "0"],
+      ["U", "U", "3", "U", "2", "1", "0", "0", "0"],
+      ["U", "U", "U", "U", "U", "1", "0", "0", "0"],
+    ];
+
+    let cellsHtml = "";
+    for (let r = 0; r < 9; r++) {
+      for (let c = 0; c < 9; c++) {
+        const v = boardLayout[r][c];
+        if (v === "U") {
+          cellsHtml += `<div class="ms-cell closed"></div>`;
+        } else if (v === "F") {
+          cellsHtml += `<div class="ms-cell closed flag">🚩</div>`;
+        } else if (v === "0") {
+          cellsHtml += `<div class="ms-cell open"></div>`;
+        } else {
+          cellsHtml += `<div class="ms-cell open n${v}">${v}</div>`;
+        }
+      }
+    }
+
+    const menuHtml = ms.menuOpen
+      ? `<div class="ms-dropdown">
+          <div class="ms-dd-item">开局(<u>N</u>)<span>F2</span></div>
+          <div class="ms-dd-sep"></div>
+          <div class="ms-dd-item">✓ 初级(<u>B</u>)</div>
+          <div class="ms-dd-item">中级(<u>I</u>)</div>
+          <div class="ms-dd-item">高级(<u>E</u>)</div>
+          <div class="ms-dd-sep"></div>
+          <div class="ms-dd-item${ms.menuHover === "scores" ? " active" : ""}">扫雷英雄榜(<u>T</u>)...</div>
+          <div class="ms-dd-sep"></div>
+          <div class="ms-dd-item">退出(<u>X</u>)</div>
+        </div>`
+      : "";
+
+    const hi = Number(ms.highlightStep || 0);
+    const scoresModalHtml = ms.scoresOpen
+      ? `<div class="ms-scores-backdrop">
+          <div class="ms-scores-modal">
+            <div class="xp-titlebar ms-sub-tb">
+              <div class="xp-title-left"><span class="xp-title-text">扫雷英雄榜</span></div>
+              <div class="xp-win-btns"><span class="xp-ctl xp-close">×</span></div>
+            </div>
+            <div class="ms-scores-body">
+              <div class="ms-score-row${hi >= 1 ? " hi-row" : ""}">
+                <span class="ms-lvl">初级：</span>
+                <span class="ms-sec${hi >= 1 ? " hi-digit" : ""}">05 秒</span>
+                <span class="ms-player">02_周砚</span>
+              </div>
+              <div class="ms-score-row${hi >= 2 ? " hi-row" : ""}">
+                <span class="ms-lvl">中级：</span>
+                <span class="ms-sec${hi >= 2 ? " hi-digit" : ""}">06 秒</span>
+                <span class="ms-player">北江404机房</span>
+              </div>
+              <div class="ms-score-row${hi >= 3 ? " hi-row" : ""}">
+                <span class="ms-lvl">高级：</span>
+                <span class="ms-sec${hi >= 3 ? " hi-digit" : ""}">14 秒</span>
+                <span class="ms-player"><span class="${hi >= 4 ? "hi-time" : ""}">2330</span>别拔电</span>
+              </div>
+              <div class="ms-scores-foot">
+                <span class="xp-dlg-btn">重新计分(<u>R</u>)</span>
+                <span class="xp-dlg-btn hover-target">确定</span>
+              </div>
+            </div>
+          </div>
+        </div>`
+      : "";
+
+    const faceChar = ms.smiley === "stare" ? "😐" : "🙂";
+
+    return `
+      <div class="xp-menubar ms-menubar">
+        <span class="${ms.menuOpen ? "ms-menu-active" : ""}">游戏(<u>G</u>)</span>
+        <span>帮助(<u>H</u>)</span>
+      </div>
+      <div class="ms-root">
+        ${menuHtml}
+        <div class="ms-bevel-outer">
+          <div class="ms-hud">
+            <div class="ms-led">${escapeHtml(ms.minesLeft || "010")}</div>
+            <div class="ms-face">${faceChar}</div>
+            <div class="ms-led">${escapeHtml(ms.timer || "000")}</div>
+          </div>
+          <div class="ms-grid">${cellsHtml}</div>
+        </div>
+        ${scoresModalHtml}
+      </div>`;
+  }
+
+  function renderWinRarBody(appData, tSec) {
+    const wr = appData.winrar || {
+      decrypted: false,
+      selectedId: null,
+      extractHover: false,
+      pwdDialogOpen: false,
+      pwdText: "",
+      pwdTyped: "",
+      pwdPressedOk: false,
+      extractOpen: false,
+      extractPct: 0,
+      extractFile: "",
+    };
+
+    const lockMark = wr.decrypted ? "" : " *";
+    const statusBadge = wr.decrypted ? "已解密" : "已加密";
+    const rows = [
+      { id: "parent", ico: "📁", name: "..", size: "", packed: "", kind: "上级目录", date: "" },
+      { id: "diary", ico: "📝", name: `2005_实验室完整日记.txt${lockMark}`, size: "18,420", packed: "7,112", kind: `文本文档 (${statusBadge})`, date: "2005-06-14 23:24" },
+      { id: "photo", ico: "🖼", name: `2003_北江404机房原型.jpg${lockMark}`, size: "252,190", packed: "246,018", kind: `JPEG 图像 (${statusBadge})`, date: "2003-11-04 16:40" },
+      { id: "wav", ico: "🔊", name: `2005_0614_最后备份.wav${lockMark}`, size: "1,212,416", packed: "984,320", kind: `波形声音 (${statusBadge})`, date: "2005-06-14 23:28" },
+    ];
+
+    const rowsHtml = rows
+      .map((r) => {
+        const sel = r.id === wr.selectedId ? " selected" : "";
+        const hiWav = wr.decrypted && r.id === "wav" ? " wav-ready" : "";
+        return `<div class="wr-row${sel}${hiWav}">
+          <span class="wr-col-name">${r.ico} ${escapeHtml(r.name)}</span>
+          <span class="wr-col-num">${escapeHtml(r.size)}</span>
+          <span class="wr-col-num">${escapeHtml(r.packed)}</span>
+          <span class="wr-col-type">${escapeHtml(r.kind)}</span>
+          <span class="wr-col-date">${escapeHtml(r.date)}</span>
+        </div>`;
+      })
+      .join("");
+
+    let modalHtml = "";
+    if (wr.pwdDialogOpen) {
+      modalHtml = `<div class="wr-modal-wrap">
+        <div class="wr-modal">
+          <div class="xp-titlebar ms-sub-tb">
+            <div class="xp-title-left"><span class="xp-title-text">输入密码</span></div>
+            <div class="xp-win-btns"><span class="xp-ctl xp-close">×</span></div>
+          </div>
+          <div class="wr-modal-body">
+            <div class="wr-pwd-top">
+              <div class="wr-key-ico">🔑</div>
+              <div class="wr-pwd-prompt">为加密文件 <b>2005_周砚_加密.rar</b> 输入密码：</div>
+            </div>
+            <div class="wr-pwd-input">${escapeHtml(wr.pwdTyped || "")}<span class="typing-caret"></span></div>
+            <div class="wr-pwd-opts">
+              <span>☑ 显示密码(<u>S</u>)</span>
+              <span style="color:#5B6E84;">算法：AES-128</span>
+            </div>
+            <div class="wr-modal-foot">
+              <span class="xp-dlg-btn${wr.pwdPressedOk ? " auto-pressed" : " hover-target"}">确定</span>
+              <span class="xp-dlg-btn">取消</span>
+              <span class="xp-dlg-btn">帮助</span>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    } else if (wr.extractOpen) {
+      const pct = Math.max(0, Math.min(100, Math.round(wr.extractPct || 0)));
+      const curFile = wr.extractFile || (pct < 34 ? "2005_实验室完整日记.txt" : pct < 68 ? "2003_北江404机房原型.jpg" : "2005_0614_最后备份.wav");
+      modalHtml = `<div class="wr-modal-wrap">
+        <div class="wr-modal">
+          <div class="xp-titlebar ms-sub-tb">
+            <div class="xp-title-left"><span class="xp-title-text">正在从 2005_周砚_加密.rar 解压</span></div>
+            <div class="xp-win-btns"><span class="xp-ctl xp-close">×</span></div>
+          </div>
+          <div class="wr-modal-body">
+            <div class="wr-ext-line"><b>密码校验通过</b> · 目标目录：Z:\\users\\02_周砚_2005\\已解压\\</div>
+            <div class="wr-ext-line">正在提取：<b>${escapeHtml(curFile)}</b></div>
+            <div class="wr-prog-track"><div class="wr-prog-fill" style="width:${pct}%;"></div></div>
+            <div class="wr-ext-meta"><span>总进度：${pct}%</span><span>${pct >= 100 ? "CRC32 校验全部通过 ✓" : "正在解密数据块..."}</span></div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    const statusLeft = wr.decrypted
+      ? "已解密：共 3 个文件（1,448 KB）· 全部可读取"
+      : "已加密归档（* 表示需要密码）· 共 3 个文件";
+
+    return `
+      <div class="xp-menubar">
+        <span>文件(F)</span><span>命令(C)</span><span>工具(T)</span><span>收藏夹(S)</span><span>选项(O)</span><span>帮助(H)</span>
+      </div>
+      <div class="wr-toolbar">
+        <span class="wr-tbtn"><b>＋</b><span>添加</span></span>
+        <span class="wr-tbtn${wr.extractHover ? " hover" : ""}"><b>📂</b><span>解压到</span></span>
+        <span class="wr-tbtn"><b>✓</b><span>测试</span></span>
+        <span class="wr-tbtn"><b>👁</b><span>查看</span></span>
+        <span class="wr-tbtn"><b>✖</b><span>删除</span></span>
+        <span class="wr-tbtn"><b>🔍</b><span>查找</span></span>
+        <span class="wr-tbtn"><b>ℹ</b><span>信息</span></span>
+      </div>
+      <div class="wr-pathbar">
+        <span class="wr-path-ico">${iconWinRAR()}</span>
+        <div class="wr-path-input">Z:\\users\\02_周砚_2005\\2005_周砚_加密.rar${wr.decrypted ? "\\已解压" : ""}</div>
+      </div>
+      <div class="wr-table-wrap">
+        <div class="wr-table-hdr">
+          <span class="wr-col-name">名称</span>
+          <span class="wr-col-num">大小</span>
+          <span class="wr-col-num">压缩后</span>
+          <span class="wr-col-type">类型</span>
+          <span class="wr-col-date">修改时间</span>
+        </div>
+        <div class="wr-rows">${rowsHtml}</div>
+        ${modalHtml}
+      </div>
+      <div class="word-statusbar">
+        <span>${escapeHtml(statusLeft)}</span>
+        <span>WinRAR 3.70</span>
+      </div>`;
+  }
+
+  function renderWavPlayerBody(appData, tSec) {
+    const wp = appData.wavPlayer || {
+      playing: false,
+      pos: 0,
+      duration: 26.0,
+      spliceAt: 13.0,
+      loopLocked: false,
+      stopHover: false,
+      playHover: false,
+    };
+
+    const dur = Math.max(1, Number(wp.duration || 26.0));
+    const spliceAt = Number(wp.spliceAt || 13.0);
+    const pos = Math.max(0, Math.min(dur, Number(wp.pos || 0)));
+    const pastSplice = pos >= spliceAt - 0.05 || wp.loopLocked;
+
+    const W = 540;
+    const H = 148;
+    const midY = H / 2;
+    const spliceX = (spliceAt / dur) * W;
+    const playX = (pos / dur) * W;
+
+    // Deterministic live oscilloscope waveform:
+    // [0..spliceAt]: sharp spiky 2005 mechanical keyboard bursts (bright green)
+    // [spliceAt..dur]: smooth eerie undulating female humming curve tracing C5-E5-G5-E5-D5-B4-C5 (crimson)
+    const greenPts = [];
+    const redPts = [];
+    const redPts2 = [];
+    const samples = 216;
+
+    for (let i = 0; i <= samples; i++) {
+      const frac = i / samples;
+      const sec = frac * dur;
+      const x = frac * W;
+      if (x > playX + 1.5 && !wp.loopLocked) break;
+
+      if (sec < spliceAt) {
+        // Spiky irregular typing transients
+        const burst = Math.sin(sec * 2.15) > -0.35 ? 1.0 : 0.25;
+        const spike = Math.pow(Math.abs(Math.sin(sec * 27.3 + Math.sin(sec * 7.1))), 4.5);
+        const chatter = Math.sin(sec * 64.0) * 0.45 + Math.cos(sec * 103.0) * 0.35;
+        const amp = (4.5 + 48.0 * spike * burst + 9.0 * Math.abs(chatter) * burst) * (sec > 10.5 ? 1.18 : 1.0);
+        const sign = i % 2 === 0 ? 1 : -1;
+        const y = midY + sign * Math.min(62, amp);
+        greenPts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+      } else {
+        // Smooth melodic vocal humming envelope tracing the 7 notes of 仲夏夜微风
+        const rel = sec - spliceAt;
+        const notePhase = (rel % 9.5) / 9.5;
+        const contour =
+          0.55 +
+          0.35 * Math.sin(notePhase * Math.PI * 2.0) +
+          0.18 * Math.sin(notePhase * Math.PI * 6.0);
+        const vib = Math.sin(rel * 11.5 + tSec * (wp.loopLocked ? 7.0 : 3.2)) * 22.0 * contour;
+        const carrier = Math.sin(rel * 28.0 + tSec * 4.5) * 16.0 * contour;
+        const boost = wp.loopLocked ? 1.28 : 1.0;
+        const y1 = midY + (vib + carrier) * boost;
+        const y2 = midY - (vib * 0.78 - carrier * 0.65) * boost;
+        redPts.push(`${x.toFixed(1)},${Math.max(10, Math.min(H - 10, y1)).toFixed(1)}`);
+        redPts2.push(`${x.toFixed(1)},${Math.max(10, Math.min(H - 10, y2)).toFixed(1)}`);
+      }
+    }
+
+    const mm = String(Math.floor(pos / 60)).padStart(2, "0");
+    const ss = (pos % 60).toFixed(1).padStart(4, "0");
+    const pctSlider = ((pos / dur) * 100).toFixed(2);
+
+    const badgeCls = wp.loopLocked ? "wp-badge locked" : pastSplice ? "wp-badge danger" : "wp-badge ok";
+    const badgeText = wp.loopLocked
+      ? "🔁 强制单曲循环 · 音量锁定 100%"
+      : pastSplice
+        ? "⚠ 段 02 · 声纹覆写拼接"
+        : "● 段 01 · 2005 原始录音";
+
+    const logs = [];
+    if (pos >= 0.4 || wp.loopLocked) {
+      logs.push({ cls: "ok", txt: "[00:01] 原始音轨确认：2005-06-14 23:28:41 · 录制人：02_周砚" });
+    }
+    if (pos >= 4.2 || wp.loopLocked) {
+      logs.push({ cls: "ok", txt: "[00:05] 声学特征：急促机械键盘敲击（9.2 次/秒）· 呼吸紊乱" });
+    }
+    if (pos >= 9.6 || wp.loopLocked) {
+      logs.push({ cls: "warn", txt: "[00:10] 异常：23:28:52 声卡 Wave Out Mix 混音通道被强行接管" });
+    }
+    if (pos >= 12.9 || wp.loopLocked) {
+      logs.push({ cls: "danger", txt: "[00:13] ⚠ 致命异常：检测到无缝声纹覆写拼接！2005 尾段录音已替换" });
+    }
+    if (pos >= 14.8 || wp.loopLocked) {
+      logs.push({ cls: "danger", txt: "[00:15] 旋律匹配：《仲夏夜微风》(C5-E5-G5-E5-D5-B4-C5)" });
+    }
+    if (pos >= 16.0 || wp.loopLocked) {
+      logs.push({ cls: "critical", txt: "[00:18] 声纹比对 99.4% 匹配：05_林舒（听歌时轻声哼唱样本）" });
+    }
+    if (pos >= 20.5 || wp.loopLocked) {
+      logs.push({ cls: "critical", txt: "[00:22] 行为克隆度 100%：实名 ✓ ｜ 笔迹 ✓ ｜ 影像 ✓ ｜ 声纹 ✓" });
+    }
+    if (wp.loopLocked) {
+      logs.push({ cls: "locked", txt: "[锁定] 停止指令已被 Z:\\xiao_man.sys 拦截 · 强制循环哼唱样本（100% 音量）" });
+    }
+
+    const visibleLogs = logs.slice(-5);
+    const logsHtml = visibleLogs
+      .map((l) => `<div class="wp-log-ln ${l.cls}">${escapeHtml(l.txt)}</div>`)
+      .join("");
+
+    const spliceLineSvg = pastSplice
+      ? `<line x1="${spliceX.toFixed(1)}" y1="0" x2="${spliceX.toFixed(1)}" y2="${H}" stroke="#FF2A2A" stroke-width="2.2" stroke-dasharray="4,2" />`
+      : "";
+    const spliceBadgeSvg = pastSplice
+      ? `<rect x="${(spliceX - 48).toFixed(1)}" y="5" width="96" height="17" rx="2" fill="rgba(168,12,12,0.92)" stroke="#FF8585" stroke-width="1"/>
+         <text x="${spliceX.toFixed(1)}" y="17" text-anchor="middle" font-size="10" font-weight="bold" fill="#FFF3C4">⚠ 覆写点 00:13.0</text>`
+      : "";
+
+    const redGlowBg = pastSplice
+      ? `<rect x="${spliceX.toFixed(1)}" y="0" width="${(W - spliceX).toFixed(1)}" height="${H}" fill="rgba(145,10,18,${wp.loopLocked ? "0.26" : "0.16"})" />`
+      : "";
+
+    const playheadColor = pastSplice ? "#FF6E6E" : "#D6FF6E";
+
+    return `
+      <div class="xp-menubar">
+        <span>文件(F)</span><span>编辑(E)</span><span>效果(S)</span><span>声纹分析(V)</span><span>帮助(H)</span>
+      </div>
+      <div class="wp-root${wp.loopLocked ? " loop-locked" : ""}">
+        <div class="wp-topmeta">
+          <div class="wp-file-info"><b>2005_0614_最后备份.wav</b> ｜ 44.1kHz 16-bit 立体声</div>
+          <div class="${badgeCls}">${badgeText}</div>
+        </div>
+        <div class="wp-scope-box${pastSplice ? " danger" : ""}">
+          <svg class="wp-scope-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+            <rect x="0" y="0" width="${W}" height="${H}" fill="#070C09" />
+            <line x1="0" y1="${midY}" x2="${W}" y2="${midY}" stroke="#173824" stroke-width="1" />
+            <line x1="0" y1="${midY - 36}" x2="${W}" y2="${midY - 36}" stroke="#0F2618" stroke-width="1" />
+            <line x1="0" y1="${midY + 36}" x2="${W}" y2="${midY + 36}" stroke="#0F2618" stroke-width="1" />
+            <line x1="135" y1="0" x2="135" y2="${H}" stroke="#0F2618" stroke-width="1" />
+            <line x1="270" y1="0" x2="270" y2="${H}" stroke="#1A3525" stroke-width="1" />
+            <line x1="405" y1="0" x2="405" y2="${H}" stroke="#0F2618" stroke-width="1" />
+            ${redGlowBg}
+            ${greenPts.length > 1 ? `<polyline points="${greenPts.join(" ")}" fill="none" stroke="#2DFF78" stroke-width="1.65" />` : ""}
+            ${redPts2.length > 1 ? `<polyline points="${redPts2.join(" ")}" fill="none" stroke="rgba(255,130,90,0.58)" stroke-width="1.5" />` : ""}
+            ${redPts.length > 1 ? `<polyline points="${redPts.join(" ")}" fill="none" stroke="#FF3B4E" stroke-width="2.2" />` : ""}
+            ${spliceLineSvg}
+            <line x1="${playX.toFixed(1)}" y1="0" x2="${playX.toFixed(1)}" y2="${H}" stroke="${playheadColor}" stroke-width="1.8" />
+            <circle cx="${playX.toFixed(1)}" cy="${midY}" r="3.5" fill="${playheadColor}" />
+            ${spliceBadgeSvg}
+          </svg>
+          <div class="wp-scope-lbl left">00:00.0 · 2005 键盘原始音轨</div>
+          <div class="wp-scope-lbl right${pastSplice ? " danger" : ""}">${pastSplice ? "00:13.0 → 00:26.0 · 05_林舒 哼唱覆写" : "00:26.0"}</div>
+        </div>
+        <div class="wp-timeline-row">
+          <span class="wp-time-box">位置：${mm}:${ss}</span>
+          <div class="wp-slider-track">
+            <div class="wp-slider-fill${pastSplice ? " danger" : ""}" style="width:${pctSlider}%;"></div>
+            <div class="wp-slider-thumb" style="left:${pctSlider}%;"></div>
+          </div>
+          <span class="wp-time-box">长度：00:26.0</span>
+        </div>
+        <div class="wp-controls">
+          <span class="wp-ctl-btn">|◀</span>
+          <span class="wp-ctl-btn${wp.playing ? " active" : ""}${wp.playHover ? " hover" : ""}">▶ 播放</span>
+          <span class="wp-ctl-btn${wp.stopHover ? " hover" : ""}${wp.loopLocked ? " disabled-lock" : ""}">■ 停止</span>
+          <span class="wp-ctl-btn">▶|</span>
+          <span class="wp-ctl-btn${wp.loopLocked ? " loop-on" : ""}">🔁 ${wp.loopLocked ? "循环已锁定" : "循环"}</span>
+          <span class="wp-vol-tag${wp.loopLocked ? " danger" : ""}">🔊 ${wp.loopLocked ? "100% [已锁定]" : "75%"}</span>
+        </div>
+        <div class="wp-log-box">
+          <div class="wp-log-hdr">实时声纹检视日志（Realtek AC'97 · 44.1kHz）</div>
+          <div class="wp-log-body">${logsHtml || `<div class="wp-log-ln ok">等待播放音频流...</div>`}</div>
+        </div>
+      </div>`;
+  }
   function renderWindowBody(winState, appData, cursor, tSec) {
     switch (winState.app) {
       case "notepad_rules":
@@ -1327,6 +1797,12 @@
         return renderFolderExplorerBody(appData, tSec);
       case "device_manager":
         return renderDeviceManagerBody(appData, tSec);
+      case "minesweeper":
+        return renderMinesweeperBody(appData);
+      case "winrar":
+        return renderWinRarBody(appData, tSec);
+      case "wav_player":
+        return renderWavPlayerBody(appData, tSec);
       default:
         return `<div style="padding:12px;">${escapeHtml(winState.title)}</div>`;
     }
@@ -1359,6 +1835,12 @@
         return "📁";
       case "device_manager":
         return "⚙";
+      case "minesweeper":
+        return "💣";
+      case "winrar":
+        return "📚";
+      case "wav_player":
+        return "🔊";
       default:
         return "🗔";
     }

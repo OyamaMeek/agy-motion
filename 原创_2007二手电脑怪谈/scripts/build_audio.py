@@ -475,6 +475,238 @@ def make_oo_didi_creepy():
     return buf
 
 
+def make_wav_splice_tear(rng):
+    # Sharp digital tape-splice snap + brief 180ms buffer crunch right at 00:13.0
+    dur = 0.42
+    n = int(SAMPLE_RATE * dur)
+    buf = array.array("f", [0.0] * n)
+    lp = 0.0
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        w = rng.uniform(-1.0, 1.0)
+        lp = lp * 0.45 + w * 0.55
+        hp = w - lp
+        snap = math.exp(-t * 90.0) * (hp * 0.92 + math.sin(TWO_PI * 2950.0 * t) * 0.45)
+        crunch = (1.0 if int(t * 36.0) % 2 == 0 else 0.2) * math.exp(-t * 14.0) * math.sin(TWO_PI * 420.0 * t) * 0.35
+        thump = math.exp(-t * 18.0) * math.sin(TWO_PI * (96.0 - 44.0 * min(1.0, t / 0.25)) * t) * 0.55
+        buf[i] = (snap + crunch + thump) * 0.78
+    return buf
+
+
+def add_winrar_extract(left, right, start_sec, dur_sec, gain_amp, hard_cut_sample, rng):
+    # Vintage 2007 IDE hard-drive seek flutter + subtle extraction progress clicks
+    s0 = int(round(start_sec * SAMPLE_RATE))
+    s1 = min(hard_cut_sample, int(round((start_sec + dur_sec) * SAMPLE_RATE)))
+    if s0 >= s1:
+        return
+    n_ticks = max(4, int(dur_sec * 11.0))
+    for k in range(n_ticks):
+        kt = start_sec + (k / n_ticks) * dur_sec + rng.uniform(-0.012, 0.012)
+        mix_mono(
+            left, right, make_key_click(rng, heavy=False),
+            kt, gain=gain_amp * 0.28, pan=rng.uniform(-0.15, 0.15), hard_cut_sample=hard_cut_sample,
+        )
+    lp = 0.0
+    for idx in range(s0, s1):
+        t = (idx - s0) / SAMPLE_RATE
+        env = min(1.0, t / 0.15) * min(1.0, max(0.0, (dur_sec - t) / 0.20))
+        w = rng.uniform(-1.0, 1.0)
+        lp = 0.85 * lp + 0.15 * w
+        whir = 0.24 * math.sin(TWO_PI * (148.0 + 18.0 * math.sin(TWO_PI * 2.5 * t)) * t)
+        val = (whir + lp * 0.22) * env * gain_amp * 0.38
+        left[idx] += val
+        right[idx] += val * 0.96
+
+
+def add_zhouyan_recording(left, right, start_sec, dur_sec, gain_amp, hard_cut_sample, rng):
+    # 00:00 -> 00:13.0: Authentic 2005 cheap mic recording of Zhou Yan's panicked mechanical keyboard bursts + shallow breath + tape hiss + PC relay click
+    s0 = int(round(start_sec * SAMPLE_RATE))
+    s1 = min(hard_cut_sample, int(round((start_sec + dur_sec) * SAMPLE_RATE)))
+    if s0 >= s1:
+        return
+    # Room mic tape hiss + 50Hz mains hum + nervous shallow breath swells
+    lp = 0.0
+    bp = 0.0
+    for idx in range(s0, s1):
+        t = (idx - s0) / SAMPLE_RATE
+        env = min(1.0, t / 0.06)
+        w = rng.uniform(-1.0, 1.0)
+        lp = 0.72 * lp + 0.28 * w
+        bp = 0.88 * bp + 0.12 * (w - lp)
+        breath = 0.5 + 0.5 * math.sin(TWO_PI * 0.48 * t)
+        breath_noise = bp * (0.14 + 0.18 * (breath ** 2))
+        mains = 0.16 * math.sin(TWO_PI * 50.0 * t) + 0.09 * math.sin(TWO_PI * 150.0 * t)
+        hiss = (w - lp) * 0.08
+        val = (breath_noise + mains + hiss) * env * gain_amp * 0.52
+        left[idx] += val
+        right[idx] += val * 0.94
+
+    # Rapid anxious 2005 keyboard bursts (~9 keys/sec in clusters, accelerating near 10s-13s)
+    kt = 0.28
+    while kt < dur_sec - 0.14:
+        # Occasional brief panicked pause around 4.1s and 8.2s
+        if 4.05 <= kt <= 4.55 or 8.15 <= kt <= 8.55:
+            kt += 0.22
+            continue
+        is_heavy = (rng.random() < 0.16)
+        k = make_key_click(rng, heavy=is_heavy)
+        urgency = 0.85 if kt < 9.5 else 1.12
+        mix_mono(
+            left, right, k,
+            start_sec + kt, gain=gain_amp * 0.82 * urgency,
+            pan=rng.uniform(-0.14, 0.14), hard_cut_sample=hard_cut_sample,
+        )
+        step = rng.uniform(0.082, 0.135) if kt < 9.5 else rng.uniform(0.068, 0.105)
+        kt += step
+
+    # Faint PC relay / Wave Out Mix hijack click around 10.6s
+    if dur_sec >= 11.2:
+        mix_mono(
+            left, right, make_hijack_snap(rng),
+            start_sec + 10.65, gain=gain_amp * 0.42, pan=-0.06, hard_cut_sample=hard_cut_sample,
+        )
+
+
+def render_hum_phrase_buffer(dur_sec, pitch_scale, detune_drift, eerie_level, rng):
+    # Pure-Python acoustic vocal-formant female humming of Ep 01's exact《仲夏夜微风》melody:
+    # C4(261.63) -> E4(329.63) -> G4(392.00) -> E4(329.63) -> D4(293.66) -> B3(246.94) -> C4(261.63)
+    # Closed-mouth female hum ("mmm") uses warm nasal formants (F1 ~310Hz, F2 ~1150Hz, soft F3 ~2550Hz),
+    # smooth portamento pitch glides, gentle 5.4Hz vocal vibrato, and intimate breath air.
+    n = int(round(dur_sec * SAMPLE_RATE))
+    buf = array.array("f", [0.0] * n)
+    # 7-note melody pattern (repeats cleanly if dur_sec > 7.4s)
+    base_phrase = [
+        (0.18, 0.92, 261.63),  # C4
+        (1.10, 0.92, 329.63),  # E4
+        (2.02, 1.08, 392.00),  # G4
+        (3.10, 0.98, 329.63),  # E4
+        (4.08, 0.98, 293.66),  # D4
+        (5.06, 1.06, 246.94),  # B3
+        (6.12, 1.38, 261.63),  # C4
+    ]
+    phrase_len = 7.75
+    notes = []
+    rep = 0
+    while rep * phrase_len < dur_sec:
+        off = rep * phrase_len
+        for st, nd, fr in base_phrase:
+            if off + st < dur_sec:
+                notes.append((off + st, min(nd, dur_sec - (off + st)), fr))
+        rep += 1
+
+    phase1 = 0.0
+    phase2 = 0.0
+    cur_f = base_phrase[0][2] * pitch_scale
+    lp_air = 0.0
+    lp_air2 = 0.0
+
+    # Pre-index note boundaries for O(N) sample synthesis
+    ni = 0
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        while ni + 1 < len(notes) and t >= notes[ni + 1][0]:
+            ni += 1
+        st, nd, target_raw = notes[ni]
+        local_t = t - st
+        in_note = (0.0 <= local_t <= nd)
+
+        drift = 1.0 - detune_drift * (t / max(0.1, dur_sec))
+        target_f = target_raw * pitch_scale * drift
+        # Smooth ~45ms human portamento glide
+        cur_f += (target_f - cur_f) * 0.0011
+
+        # Gentle vocal vibrato swelling after note onset
+        vib_depth = 0.0065 * min(1.0, max(0.0, local_t / 0.22))
+        vib = 1.0 + vib_depth * math.sin(TWO_PI * (5.35 - 0.6 * eerie_level) * t)
+        f0 = cur_f * vib
+
+        # Note phrasing envelope (soft attack, sustained hum, gentle breath taper)
+        if in_note:
+            atk = min(1.0, local_t / 0.095)
+            rel = min(1.0, max(0.0, (nd - local_t) / 0.14))
+            note_env = (atk ** 0.85) * (rel ** 0.9) * (0.86 + 0.14 * math.sin(math.pi * min(1.0, local_t / max(0.05, nd))))
+        else:
+            note_env = 0.0
+
+        phase1 += TWO_PI * f0 / SAMPLE_RATE
+        if phase1 > TWO_PI:
+            phase1 -= TWO_PI
+
+        # Closed-mouth female hum spectral balance (fundamental + 2nd + nasal 3rd/4th formant weighting)
+        h1 = 0.72 * math.sin(phase1)
+        h2 = 0.26 * math.sin(phase1 * 2.0 + 0.35)
+        h3 = 0.11 * math.sin(phase1 * 3.0 + 0.8)
+        h4 = 0.075 * math.sin(phase1 * 4.0 + 0.2)
+        h5 = 0.032 * math.sin(phase1 * 5.0)
+        voice = (h1 + h2 + h3 + h4 + h5) * note_env
+
+        # Optional eerie detuned ghost-double voice in distorted/climax sections
+        ghost = 0.0
+        if eerie_level > 0.01:
+            phase2 += TWO_PI * (f0 * (0.986 - 0.012 * eerie_level)) / SAMPLE_RATE
+            if phase2 > TWO_PI:
+                phase2 -= TWO_PI
+            ghost = (0.48 * math.sin(phase2) + 0.22 * math.sin(phase2 * 2.0)) * note_env * (0.34 * eerie_level)
+
+        # Soft intimate breath + 2007 electret mic floor
+        w = rng.uniform(-1.0, 1.0)
+        lp_air = 0.82 * lp_air + 0.18 * w
+        lp_air2 = 0.94 * lp_air2 + 0.06 * lp_air
+        breath = (lp_air - lp_air2) * (0.14 * note_env + 0.035)
+        mic_hum = 0.025 * math.sin(TWO_PI * 100.0 * t)
+
+        raw = voice + ghost + breath + mic_hum
+        # Subtle warm analog saturation (cheap 2007 AC'97 mic preamp)
+        buf[i] = math.tanh(raw * 1.25) * 0.72
+
+    # Add ghostly room delay echo when eerie_level > 0
+    if eerie_level > 0.01:
+        d1 = int(0.24 * SAMPLE_RATE)
+        d2 = int(0.51 * SAMPLE_RATE)
+        echo_g1 = 0.28 * eerie_level
+        echo_g2 = 0.16 * eerie_level
+        for i in range(d1, n):
+            buf[i] += buf[i - d1] * echo_g1
+            if i >= d2:
+                buf[i] += buf[i - d2] * echo_g2
+    return buf
+
+
+def add_linshu_hum(left, right, start_sec, dur_sec, gain_amp, hard_cut_sample, rng, mode="normal"):
+    if mode == "normal":
+        pitch_scale, drift, eerie = 1.0, 0.008, 0.08
+    elif mode == "distorted":
+        pitch_scale, drift, eerie = 0.985, 0.035, 0.58
+    else:
+        pitch_scale, drift, eerie = 0.96, 0.055, 0.95
+    buf = render_hum_phrase_buffer(dur_sec, pitch_scale, drift, eerie, rng)
+    s0 = int(round(start_sec * SAMPLE_RATE))
+    end = min(hard_cut_sample, s0 + len(buf))
+    delay_r = int(0.014 * SAMPLE_RATE) if mode != "normal" else int(0.005 * SAMPLE_RATE)
+    for idx in range(max(0, s0), end):
+        bi = idx - s0
+        vl = buf[bi]
+        vr = buf[bi - delay_r] if bi >= delay_r else buf[bi]
+        left[idx] += vl * gain_amp
+        right[idx] += vr * gain_amp
+
+
+def add_cold_open_wav_splice(left, right, dur_sec, gain_amp, rng):
+    # 0.0s -> 0.40s frantic 2005 keyboard -> 0.40s sharp splice tear -> 0.45s -> 3.96s eerie female hum + rising whine -> hard cut
+    end_sample = min(len(left), int(round(min(3.98, dur_sec) * SAMPLE_RATE)))
+    for kt in (0.04, 0.12, 0.20, 0.29, 0.36):
+        mix_mono(left, right, make_key_click(rng, heavy=(kt > 0.32)), kt, gain=gain_amp * 0.72, pan=-0.08, hard_cut_sample=end_sample)
+    mix_mono(left, right, make_wav_splice_tear(rng), 0.39, gain=gain_amp * 0.85, pan=0.0, hard_cut_sample=end_sample)
+    add_linshu_hum(left, right, 0.46, max(0.5, dur_sec - 0.46), gain_amp * 0.96, end_sample, rng, mode="distorted")
+    for i in range(int(0.42 * SAMPLE_RATE), end_sample):
+        t = i / SAMPLE_RATE
+        prog = (t - 0.42) / max(0.1, dur_sec - 0.42)
+        whine = 0.18 * (0.4 + 0.6 * prog) * math.sin(TWO_PI * (3480.0 + 480.0 * prog) * t)
+        sub = 0.28 * math.sin(TWO_PI * 56.0 * t)
+        left[i] += (whine + sub) * gain_amp * 0.65
+        right[i] += (whine * 0.96 + sub) * gain_amp * 0.65
+
+
 def add_cold_open_video_freeze(left, right, dur_sec, gain_amp, rng):
     end_sample = min(len(left), int(round(min(3.98, dur_sec) * SAMPLE_RATE)))
     tear_k = make_video_glitch_tear(rng)
@@ -803,6 +1035,7 @@ def main():
     oo_video_ring_k = make_oo_video_ring()
     video_glitch_k = make_video_glitch_tear(rng)
     oo_didi_creepy_k = make_oo_didi_creepy()
+    wav_splice_k = make_wav_splice_tear(rng)
 
     drop_sec = 85.2
     for ev in events:
@@ -899,6 +1132,18 @@ def main():
                 pan=0.10, hard_cut_sample=hard_cut_sample,
             )
 
+        elif etype == "winrar_set" and ev.get("pwdText") and float(ev.get("pwdTypeDur", 0)) > 0:
+            pwd_txt = str(ev.get("pwdText"))
+            dur = float(ev.get("pwdTypeDur", 2.4))
+            n_keys = max(1, len(pwd_txt))
+            for ki in range(n_keys):
+                kt = t + (ki / n_keys) * dur + rng.uniform(-0.008, 0.008)
+                mix_mono(
+                    left, right, make_key_click(rng, heavy=False),
+                    kt, gain=db_to_amp(-11.5),
+                    pan=rng.uniform(-0.15, 0.15), hard_cut_sample=hard_cut_sample,
+                )
+
         elif etype == "word_select_all" and ev.get("selected"):
             # Ctrl+A two-key chord press right at reveal
             mix_mono(left, right, make_key_click(rng, heavy=True), t - 0.03, gain=db_to_amp(-10.5), pan=-0.2, hard_cut_sample=hard_cut_sample)
@@ -991,6 +1236,20 @@ def main():
                 add_cold_open_cam_buzz(left, right, float(ev.get("dur", 3.98)), gain_amp, rng)
             elif cue == "cold_open_video_freeze":
                 add_cold_open_video_freeze(left, right, float(ev.get("dur", 3.98)), gain_amp, rng)
+            elif cue == "cold_open_wav_splice":
+                add_cold_open_wav_splice(left, right, float(ev.get("dur", 3.98)), gain_amp, rng)
+            elif cue == "winrar_extract":
+                add_winrar_extract(left, right, t, float(ev.get("dur", 3.4)), gain_amp, hard_cut_sample, rng)
+            elif cue == "ep05_zhouyan_recording":
+                add_zhouyan_recording(left, right, t, float(ev.get("dur", 13.0)), gain_amp, hard_cut_sample, rng)
+            elif cue == "wav_splice_tear":
+                mix_mono(left, right, wav_splice_k, t, gain=gain_amp, pan=0.0, hard_cut_sample=hard_cut_sample)
+            elif cue == "ep05_linshu_hum_normal":
+                add_linshu_hum(left, right, t, float(ev.get("dur", 14.5)), gain_amp, hard_cut_sample, rng, mode="normal")
+            elif cue == "ep05_linshu_hum_distorted":
+                add_linshu_hum(left, right, t, float(ev.get("dur", 19.5)), gain_amp, hard_cut_sample, rng, mode="distorted")
+            elif cue == "ep05_linshu_hum_climax":
+                add_linshu_hum(left, right, t, float(ev.get("dur", 28.0)), gain_amp, hard_cut_sample, rng, mode="climax")
             elif cue == "telecom_dead_tone":
                 mix_mono(left, right, telecom_dead_k, t, gain=gain_amp, pan=0.0, hard_cut_sample=hard_cut_sample)
             elif cue == "oo_file_recv":

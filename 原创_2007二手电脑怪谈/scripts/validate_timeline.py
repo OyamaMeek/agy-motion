@@ -46,6 +46,9 @@ ALLOWED_TYPES = {
     "tieba_set",
     "oo_video_set",
     "oo_typing_set",
+    "minesweeper_set",
+    "winrar_set",
+    "wav_player_set",
     "recycle_set_files",
     "recycle_select",
     "recycle_context",
@@ -117,7 +120,9 @@ def main():
 
     episode = meta.get("episode")
     if not episode:
-        if "ep04" in timeline_path.name:
+        if "ep05" in timeline_path.name:
+            episode = "ep05"
+        elif "ep04" in timeline_path.name:
             episode = "ep04"
         elif "ep03" in timeline_path.name:
             episode = "ep03"
@@ -191,6 +196,20 @@ def main():
     ep4_mascot_finale_bubble = False
     ep4_ep05_minesweeper_hook = False
 
+    # Ep 05 milestone flags
+    ep5_cold_open_wav = False
+    ep5_offline_muted = False
+    ep5_pwd_hint = False
+    ep5_minesweeper_scores = False
+    ep5_winrar_decrypt = False
+    ep5_lab404_photo = False
+    ep5_lab_diary_scroll = False
+    ep5_unmute_audio = False
+    ep5_wav_splice_play = False
+    ep5_wav_loop_lock = False
+    ep5_mascot_finale_bubble = False
+    ep5_ep06_2330_hook = False
+
     has_recovery_dlg = False
     has_tray_muted = False
     has_net_connected = False
@@ -255,6 +274,10 @@ def main():
                 ep3_live_05_viewer = True
             elif wid == "img_azhe_zdrive":
                 has_azhe_zdrive_viewer = True
+            elif wid == "note_pwd_hint":
+                ep5_pwd_hint = True
+            elif wid == "img_lab404":
+                ep5_lab404_photo = True
             elif wid in ("img_01", "img_03", "img_04"):
                 ep3_prev_owners_seen.add(wid)
         elif ev_type == "tray_net":
@@ -309,6 +332,24 @@ def main():
                 ep3_b209_foreshadow = True
             if "扫雷" in str(ev.get("text", "")):
                 ep4_ep05_minesweeper_hook = True
+            if "23:30" in str(ev.get("text", "")) and "切断电源" in str(ev.get("text", "")):
+                ep5_ep06_2330_hook = True
+        elif ev_type == "minesweeper_set":
+            if ev.get("scoresOpen") or int(ev.get("highlightStep", 0)) >= 3:
+                ep5_minesweeper_scores = True
+        elif ev_type == "winrar_set":
+            if ev.get("decrypted"):
+                ep5_winrar_decrypt = True
+        elif ev_type == "notepad_scroll":
+            if ev.get("id") == "note_lab_diary" and float(ev.get("scrollTop", 0)) >= 350:
+                ep5_lab_diary_scroll = True
+        elif ev_type == "wav_player_set":
+            if ev.get("playing") and t < 4.0:
+                ep5_cold_open_wav = True
+            if ev.get("playing") and t >= 160.0:
+                ep5_wav_splice_play = True
+            if ev.get("loopLocked"):
+                ep5_wav_loop_lock = True
         elif ev_type == "mascot_state":
             if ev.get("state") == "awake_still":
                 has_mascot_stop_zzz = True
@@ -323,8 +364,11 @@ def main():
                 ep2_recycle_future_2151 = True
         elif ev_type == "tray_record" and ev.get("visible"):
             has_tray_record = True
-        elif ev_type == "tray_mute" and ev.get("muted"):
-            has_tray_muted = True
+        elif ev_type == "tray_mute":
+            if ev.get("muted"):
+                has_tray_muted = True
+            elif ev.get("bannerVisible") and t >= 140.0:
+                ep5_unmute_audio = True
         elif ev_type == "recovery_dialog" and ev.get("visible"):
             has_recovery_dlg = True
         elif ev_type == "oo_msg":
@@ -359,17 +403,39 @@ def main():
                 ep3_mascot_empty_chair_bubble = True
             if "凉快" in txt and "林舒" in txt and t >= 225.0:
                 ep4_mascot_finale_bubble = True
+            if "23:30" in txt and "电源" in txt and t >= 225.0:
+                ep5_mascot_finale_bubble = True
         elif ev_type == "blackout" and ev.get("visible") and 240.5 <= t <= 241.5:
             has_blackout_cut = True
 
     ep2_recovery_and_mute = has_recovery_dlg and has_tray_muted
     ep4_net_connected_muted = has_net_connected and has_tray_muted
     ep4_dual_zdrive_compare = has_local_cmd_z and has_azhe_zdrive_viewer
+    ep5_offline_muted = ep3_net_disconnected and has_tray_muted
 
     if events[-1].get("type") != "end" or abs(events[-1]["t"] - duration) > 1e-6:
         fail("末条事件必须为 type='end' 且时间戳等于 meta.duration。")
 
-    if episode == "ep04":
+    if episode == "ep05":
+        required_checks = [
+            (ep5_cold_open_wav, "缺少第 05 集第一幕 0–4s 录音机波形剪接冷开场"),
+            (ep5_offline_muted, "缺少第二幕断网与静音开机状态"),
+            (ep5_pwd_hint, "缺少第二幕 Z:\\users\\02_周砚_2005 密码提示记事本线索"),
+            (ep5_minesweeper_scores, "缺少第三幕打开 XP《扫雷》与《扫雷英雄榜》破译密码"),
+            (ep5_winrar_decrypt, "缺少第三幕通过 WinRAR 输入密码解压 2005_周砚_加密.rar"),
+            (has_mascot_stop_zzz, "缺少第三幕解压瞬间小满 Zzz 骤停暗线事件"),
+            (ep5_lab404_photo, "缺少第四幕查看 2003 北江 404 机房原型档案照"),
+            (ep5_lab_diary_scroll, "缺少第四幕完整滚动阅读 2005 实验室实验日记"),
+            (ep5_unmute_audio, "缺少第五幕被迫取消静音以播放录音事件"),
+            (ep5_wav_splice_play, "缺少第五幕播放 2005_0614_最后备份.wav 触发中段声纹覆写"),
+            (has_mascot_stare, "缺少第五幕小满睁眼盯屏幕事件"),
+            (ep5_wav_loop_lock, "缺少第六幕录音机强制单曲循环锁定事件"),
+            (has_cursor_hijack, "缺少第六幕鼠标劫持弹回事件"),
+            (ep5_mascot_finale_bubble, "缺少第六幕小满明晚 23:30 终局气泡"),
+            (ep5_ep06_2330_hook, "缺少第六幕衔接第 06 集 23:30 不拔电源倒计时弹窗"),
+            (has_blackout_cut, "缺少第六幕 241.0s 硬切黑屏死寂事件"),
+        ]
+    elif episode == "ep04":
         required_checks = [
             (ep4_cold_open_frozen, "缺少第 04 集第一幕 0–4s OO 冻结视频冷开场"),
             (ep4_net_connected_muted, "缺少第二幕重新联网与托盘静音开机状态"),

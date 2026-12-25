@@ -3520,3 +3520,755 @@ body.render-mode #preview-bar {
   flex: 1;
   text-align: center;
 }
+
+/* Ep 05 Extensions: Unmuted Tray Banner, Scrollable Diary Note, XP Minesweeper, WinRAR 3.70 & WAV Waveform Recorder */
+#tray-mute-banner.unmuted-banner {
+  background: #EAF6FF;
+  border-color: #2B7CD3;
+  color: #0D3B73;
+}
+
+.notepad-note-body {
+  white-space: normal;
+}
+
+.note-section-hdr {
+  font-weight: 800;
+  color: #0C3A78;
+  margin-top: 4px;
+  margin-bottom: 2px;
+}
+
+.note-line {
+  margin-bottom: 2px;
+}
+
+.note-gap {
+  height: 8px;
+}
+
+.note-danger-line {
+  font-weight: 800;
+  color: #9C0B0B;
+  background: #FFF1F1;
+  border-left: 3px solid #C62828;
+  padding: 3px 7px;
+  margin: 4px 0;
+}
+
+.exp-thumb-rar {
+  background: #F6F1FC !important;
+  color: #4D1970 !important;
+}
+
+.exp-thumb-wav {
+  background: #EEF8F2 !important;
+  color: #155930 !important;
+}
+
+/* Classic Windows XP Minesweeper */
+.ms-menubar .ms-menu-active {
+  background: #316AC5;
+  color: #FFFFFF;
+  padding: 1px 5px;
+}
+
+.ms-root {
+  flex: 1;
+  position: relative;
+  background: #C0C0C0;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ms-bevel-outer {
+  background: #C0C0C0;
+  border-top: 3px solid #FFFFFF;
+  border-left: 3px solid #FFFFFF;
+  border-right: 3px solid #808080;
+  border-bottom: 3px solid #808080;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ms-hud {
+  background: #C0C0C0;
+  border-top: 2px solid #808080;
+  border-left: 2px solid #808080;
+  border-right: 2px solid #FFFFFF;
+  border-bottom: 2px solid #FFFFFF;
+  padding: 5px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ms-led {
+  width: 58px;
+  height: 30px;
+  background: #080000;
+  border-top: 1px solid #808080;
+  border-left: 1px solid #808080;
+  border-right: 1px solid #FFFFFF;
+  border-bottom: 1px solid #FFFFFF;
+  color: #FF1E1E;
+  font-family: "Courier New", monospace;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 0 0 6px rgba(255, 25, 25, 0.75);
+}
+
+.ms-face {
+  width: 32px;
+  height: 32px;
+  background: #C0C0C0;
+  border-top: 2px solid #FFFFFF;
+  border-left: 2px solid #FFFFFF;
+  border-right: 2px solid #808080;
+  border-bottom: 2px solid #808080;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.ms-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 25px);
+  grid-template-rows: repeat(9, 25px);
+  border-top: 3px solid #808080;
+  border-left: 3px solid #808080;
+  border-right: 3px solid #FFFFFF;
+  border-bottom: 3px solid #FFFFFF;
+  background: #BDBDBD;
+}
+
+.ms-cell {
+  width: 25px;
+  height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Tahoma", sans-serif;
+  font-weight: 900;
+  font-size: 14px;
+}
+
+.ms-cell.closed {
+  background: #C6C6C6;
+  border-top: 2px solid #FFFFFF;
+  border-left: 2px solid #FFFFFF;
+  border-right: 2px solid #7B7B7B;
+  border-bottom: 2px solid #7B7B7B;
+}
+
+.ms-cell.flag {
+  font-size: 13px;
+}
+
+.ms-cell.open {
+  background: #BDBDBD;
+  border-right: 1px solid #8E8E8E;
+  border-bottom: 1px solid #8E8E8E;
+}
+
+.ms-cell.n1 { color: #0000FF; }
+.ms-cell.n2 { color: #008000; }
+.ms-cell.n3 { color: #FF0000; }
+
+.ms-dropdown {
+  position: absolute;
+  left: 4px;
+  top: 0;
+  width: 146px;
+  background: #FFFFFF;
+  border: 1px solid #7F9DB9;
+  box-shadow: 2px 3px 7px rgba(0, 0, 0, 0.32);
+  padding: 2px;
+  z-index: 15;
+}
+
+.ms-dd-item {
+  padding: 4px 10px;
+  font-size: 11.5px;
+  color: #111111;
+  display: flex;
+  justify-content: space-between;
+}
+
+.ms-dd-item.active {
+  background: #316AC5;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.ms-dd-sep {
+  height: 1px;
+  background: #D4D0C8;
+  margin: 2px 4px;
+}
+
+.ms-scores-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 25;
+}
+
+.ms-scores-modal {
+  width: 264px;
+  background: #ECE9D8;
+  border: 2px solid #0055EA;
+  border-top-width: 0;
+  border-radius: 6px 6px 2px 2px;
+  box-shadow: 3px 6px 14px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.ms-sub-tb {
+  height: 24px;
+  min-height: 24px;
+}
+
+.ms-scores-body {
+  padding: 12px 14px 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ms-score-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 6px;
+  border-radius: 2px;
+  font-size: 13px;
+  color: #111111;
+}
+
+.ms-score-row.hi-row {
+  background: #FFF4CC;
+  outline: 1px solid #D99600;
+}
+
+.ms-lvl {
+  width: 44px;
+  font-weight: 700;
+  color: #333333;
+}
+
+.ms-sec {
+  width: 54px;
+  font-family: "Courier New", monospace;
+  font-weight: 800;
+  font-size: 14px;
+  color: #1B3B78;
+}
+
+.ms-sec.hi-digit {
+  color: #B71C1C;
+  background: #FFE082;
+  padding: 0 3px;
+  border-radius: 2px;
+}
+
+.ms-player {
+  flex: 1;
+  font-weight: 700;
+  color: #1E1E1E;
+}
+
+.hi-time {
+  color: #FFFFFF;
+  background: #C62828;
+  padding: 0 4px;
+  border-radius: 2px;
+}
+
+.ms-scores-foot {
+  margin-top: 6px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Classic 2007 WinRAR 3.70 */
+.wr-toolbar {
+  height: 44px;
+  min-height: 44px;
+  background: linear-gradient(180deg, #F7F6F0 0%, #E5E1D2 100%);
+  border-bottom: 1px solid #BDB8A6;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  gap: 6px;
+}
+
+.wr-tbtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  height: 36px;
+  padding: 2px 6px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-size: 10.5px;
+  color: #1C1C1C;
+  gap: 1px;
+}
+
+.wr-tbtn b {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.wr-tbtn.hover {
+  background: #DCEBFC;
+  border-color: #316AC5;
+}
+
+.wr-pathbar {
+  height: 26px;
+  min-height: 26px;
+  background: #ECE9D8;
+  border-bottom: 1px solid #C4C0B2;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wr-path-ico svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.wr-path-input {
+  flex: 1;
+  height: 20px;
+  background: #FFFFFF;
+  border: 1px solid #7F9DB9;
+  padding: 0 6px;
+  display: flex;
+  align-items: center;
+  font-family: "Tahoma", sans-serif;
+  font-size: 11.5px;
+  color: #111111;
+}
+
+.wr-table-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.wr-table-hdr,
+.wr-row {
+  display: grid;
+  grid-template-columns: 224px 72px 72px 134px 118px;
+  align-items: center;
+  padding: 0 8px;
+}
+
+.wr-table-hdr {
+  height: 22px;
+  background: #ECE9D8;
+  border-bottom: 1px solid #ACA899;
+  font-size: 11px;
+  color: #333333;
+  font-weight: 700;
+}
+
+.wr-rows {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.wr-row {
+  height: 26px;
+  font-size: 12px;
+  color: #111111;
+  border-bottom: 1px solid #F3F3F3;
+}
+
+.wr-row.selected {
+  background: #316AC5;
+  color: #FFFFFF;
+}
+
+.wr-row.wav-ready {
+  background: #FFF9E6;
+  font-weight: 700;
+}
+
+.wr-row.wav-ready.selected {
+  background: #316AC5;
+  color: #FFFFFF;
+}
+
+.wr-col-num {
+  text-align: right;
+  padding-right: 10px;
+  font-family: "Tahoma", monospace;
+  font-size: 11px;
+}
+
+.wr-col-type,
+.wr-col-date {
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wr-modal-wrap {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+.wr-modal {
+  width: 368px;
+  background: #ECE9D8;
+  border: 2px solid #0055EA;
+  border-top-width: 0;
+  border-radius: 6px 6px 2px 2px;
+  box-shadow: 3px 6px 16px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.wr-modal-body {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 12px;
+  color: #111111;
+}
+
+.wr-pwd-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wr-key-ico {
+  font-size: 22px;
+}
+
+.wr-pwd-input {
+  height: 26px;
+  background: #FFFFFF;
+  border: 1px solid #5B89BA;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  font-family: "Courier New", monospace;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #0E376E;
+}
+
+.wr-pwd-opts {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+}
+
+.wr-modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.wr-ext-line {
+  font-size: 11.5px;
+  color: #1D2A38;
+}
+
+.wr-prog-track {
+  height: 18px;
+  background: #FFFFFF;
+  border: 1px solid #7F9DB9;
+  padding: 2px;
+}
+
+.wr-prog-fill {
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    #28B84B 0px,
+    #28B84B 10px,
+    #1E9E3D 10px,
+    #1E9E3D 12px
+  );
+}
+
+.wr-ext-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #205D2E;
+  font-weight: 700;
+}
+
+/* Windows XP Sound Recorder & Voiceprint Waveform Analyzer */
+.wp-root {
+  flex: 1;
+  min-height: 0;
+  background: #ECE9D8;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.wp-root.loop-locked {
+  background: #F4E6E6;
+}
+
+.wp-topmeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: #1F2D3D;
+}
+
+.wp-badge {
+  padding: 2px 8px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.wp-badge.ok {
+  background: #E2F5E8;
+  border: 1px solid #359E56;
+  color: #135E2A;
+}
+
+.wp-badge.danger {
+  background: #FFE4E4;
+  border: 1px solid #D32F2F;
+  color: #A40E0E;
+}
+
+.wp-badge.locked {
+  background: #B71C1C;
+  border: 1px solid #750A0A;
+  color: #FFF4C2;
+}
+
+.wp-scope-box {
+  position: relative;
+  height: 152px;
+  flex-shrink: 0;
+  background: #070C09;
+  border-top: 2px solid #7F7C73;
+  border-left: 2px solid #7F7C73;
+  border-right: 2px solid #FFFFFF;
+  border-bottom: 2px solid #FFFFFF;
+  overflow: hidden;
+}
+
+.wp-scope-box.danger {
+  border-color: #C62828;
+  box-shadow: inset 0 0 12px rgba(220, 20, 20, 0.45);
+}
+
+.wp-scope-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.wp-scope-lbl {
+  position: absolute;
+  bottom: 4px;
+  font-family: "Courier New", monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 5px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #79F2A0;
+}
+
+.wp-scope-lbl.left { left: 6px; }
+.wp-scope-lbl.right { right: 6px; }
+.wp-scope-lbl.right.danger { color: #FF9494; border: 1px solid rgba(255, 65, 65, 0.55); }
+
+.wp-timeline-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wp-time-box {
+  width: 96px;
+  padding: 2px 6px;
+  background: #FFFFFF;
+  border: 1px solid #8A867A;
+  font-family: "Courier New", monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #111111;
+  text-align: center;
+}
+
+.wp-slider-track {
+  flex: 1;
+  height: 10px;
+  position: relative;
+  background: #D5D2C5;
+  border-top: 1px solid #808080;
+  border-left: 1px solid #808080;
+  border-right: 1px solid #FFFFFF;
+  border-bottom: 1px solid #FFFFFF;
+}
+
+.wp-slider-fill {
+  height: 100%;
+  background: #279B48;
+}
+
+.wp-slider-fill.danger {
+  background: #C62828;
+}
+
+.wp-slider-thumb {
+  position: absolute;
+  top: -4px;
+  width: 10px;
+  height: 16px;
+  margin-left: -5px;
+  background: #ECE9D8;
+  border-top: 1px solid #FFFFFF;
+  border-left: 1px solid #FFFFFF;
+  border-right: 1px solid #555555;
+  border-bottom: 1px solid #555555;
+}
+
+.wp-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wp-ctl-btn {
+  padding: 4px 12px;
+  background: linear-gradient(180deg, #FBFBF8 0%, #DFDCD0 100%);
+  border: 1px solid #7E7A6E;
+  border-radius: 2px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #181818;
+}
+
+.wp-ctl-btn.active {
+  background: linear-gradient(180deg, #DCF5E3 0%, #A9E4BA 100%);
+  border-color: #1C7A39;
+  color: #0B4A1F;
+}
+
+.wp-ctl-btn.hover {
+  outline: 1.5px solid #0055EA;
+}
+
+.wp-ctl-btn.disabled-lock {
+  color: #888888;
+  text-decoration: line-through;
+}
+
+.wp-ctl-btn.loop-on {
+  background: #C62828;
+  border-color: #7A0B0B;
+  color: #FFF4C2;
+}
+
+.wp-vol-tag {
+  margin-left: auto;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #1A497A;
+}
+
+.wp-vol-tag.danger {
+  color: #B71C1C;
+}
+
+.wp-log-box {
+  flex: 1;
+  min-height: 0;
+  background: #0F1419;
+  border: 1px solid #586A7D;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.wp-log-hdr {
+  padding: 3px 8px;
+  background: #1C2733;
+  border-bottom: 1px solid #35495E;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #A6C8EB;
+}
+
+.wp-log-body {
+  flex: 1;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+  font-family: "Courier New", "PingFang SC", monospace;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.wp-log-ln.ok { color: #8DE8AA; }
+.wp-log-ln.warn { color: #FFE082; font-weight: 700; }
+.wp-log-ln.danger { color: #FF8A80; font-weight: 700; }
+.wp-log-ln.critical {
+  color: #FFF5C0;
+  background: rgba(183, 28, 28, 0.72);
+  padding: 2px 5px;
+  border-left: 3px solid #FF5252;
+  font-weight: 800;
+}
+.wp-log-ln.locked {
+  color: #FFFFFF;
+  background: #9E0B0B;
+  padding: 2px 5px;
+  font-weight: 800;
+}

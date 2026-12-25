@@ -124,6 +124,46 @@
       },
       ooVideo: {},
       ooTyping: {},
+      minesweeper: {
+        menuOpen: false,
+        menuHover: "",
+        scoresOpen: false,
+        highlightStep: 0,
+        smiley: "normal",
+        minesLeft: "010",
+        timer: "000",
+      },
+      winrar: {
+        decrypted: false,
+        selectedId: null,
+        extractHover: false,
+        pwdDialogOpen: false,
+        pwdText: "",
+        pwdTyped: "",
+        pwdStartT: 0,
+        pwdTypeDur: 0,
+        pwdPressedOk: false,
+        extractOpen: false,
+        extractStartT: 0,
+        extractDur: 0,
+        extractPct: 0,
+        extractFile: "",
+      },
+      wavPlayer: {
+        playing: false,
+        playStartT: 0,
+        startPos: 0,
+        rate: 1.0,
+        autoLoop: false,
+        loopStart: 13.0,
+        loopEnd: 25.0,
+        pos: 0,
+        duration: 26.0,
+        spliceAt: 13.0,
+        loopLocked: false,
+        stopHover: false,
+        playHover: false,
+      },
       recycleFiles: null,
       recycleSelectedId: null,
       restoredIds: new Set(),
@@ -459,6 +499,7 @@
             camMeta: ev.camMeta || "",
             noteText: ev.noteText || "",
             noteLines: ev.noteLines || null,
+            maxScroll: ev.maxScroll || 420,
             peerName: ev.peerName,
             peerId: ev.peerId,
             peerSig: ev.peerSig,
@@ -602,6 +643,62 @@
           if (ev.threadTitle !== undefined) state.tieba.threadTitle = ev.threadTitle;
           if (ev.posts !== undefined) state.tieba.posts = ev.posts.slice();
           if (ev.replyFlashDur) state.tieba.replyFlashUntil = ev.t + Number(ev.replyFlashDur);
+          break;
+        }
+        case "minesweeper_set": {
+          if (ev.menuOpen !== undefined) state.minesweeper.menuOpen = Boolean(ev.menuOpen);
+          if (ev.menuHover !== undefined) state.minesweeper.menuHover = ev.menuHover;
+          if (ev.scoresOpen !== undefined) state.minesweeper.scoresOpen = Boolean(ev.scoresOpen);
+          if (ev.highlightStep !== undefined) state.minesweeper.highlightStep = Number(ev.highlightStep);
+          if (ev.smiley !== undefined) state.minesweeper.smiley = ev.smiley;
+          if (ev.minesLeft !== undefined) state.minesweeper.minesLeft = String(ev.minesLeft);
+          if (ev.timer !== undefined) state.minesweeper.timer = String(ev.timer);
+          break;
+        }
+        case "winrar_set": {
+          if (ev.decrypted !== undefined) state.winrar.decrypted = Boolean(ev.decrypted);
+          if (ev.selectedId !== undefined) state.winrar.selectedId = ev.selectedId;
+          if (ev.extractHover !== undefined) state.winrar.extractHover = Boolean(ev.extractHover);
+          if (ev.pwdDialogOpen !== undefined) state.winrar.pwdDialogOpen = Boolean(ev.pwdDialogOpen);
+          if (ev.pwdPressedOk !== undefined) state.winrar.pwdPressedOk = Boolean(ev.pwdPressedOk);
+          if (ev.pwdText !== undefined) {
+            state.winrar.pwdText = String(ev.pwdText);
+            state.winrar.pwdStartT = ev.t;
+            state.winrar.pwdTypeDur = Number(ev.pwdTypeDur || 0);
+          }
+          if (ev.extractOpen !== undefined) state.winrar.extractOpen = Boolean(ev.extractOpen);
+          if (ev.extractDur !== undefined) {
+            state.winrar.extractStartT = ev.t;
+            state.winrar.extractDur = Math.max(0.05, Number(ev.extractDur));
+          } else if (ev.extractPct !== undefined) {
+            state.winrar.extractDur = 0;
+            state.winrar.extractPct = Number(ev.extractPct);
+          }
+          if (ev.extractFile !== undefined) state.winrar.extractFile = String(ev.extractFile);
+          break;
+        }
+        case "wav_player_set": {
+          if (ev.duration !== undefined) state.wavPlayer.duration = Number(ev.duration);
+          if (ev.spliceAt !== undefined) state.wavPlayer.spliceAt = Number(ev.spliceAt);
+          if (ev.loopLocked !== undefined) state.wavPlayer.loopLocked = Boolean(ev.loopLocked);
+          if (ev.stopHover !== undefined) state.wavPlayer.stopHover = Boolean(ev.stopHover);
+          if (ev.playHover !== undefined) state.wavPlayer.playHover = Boolean(ev.playHover);
+          if (ev.rate !== undefined) state.wavPlayer.rate = Number(ev.rate);
+          if (ev.autoLoop !== undefined) state.wavPlayer.autoLoop = Boolean(ev.autoLoop);
+          if (ev.loopStart !== undefined) state.wavPlayer.loopStart = Number(ev.loopStart);
+          if (ev.loopEnd !== undefined) state.wavPlayer.loopEnd = Number(ev.loopEnd);
+          if (ev.startPos !== undefined) {
+            state.wavPlayer.startPos = Number(ev.startPos);
+            state.wavPlayer.playStartT = ev.t;
+          }
+          if (ev.playing !== undefined) {
+            const wantPlay = Boolean(ev.playing);
+            if (!wantPlay && state.wavPlayer.playing) {
+              state.wavPlayer.startPos = evalWavPos(state.wavPlayer, ev.t);
+              state.wavPlayer.playStartT = ev.t;
+            }
+            state.wavPlayer.playing = wantPlay;
+          }
           break;
         }
         case "recycle_set_files":
@@ -865,6 +962,25 @@
       }
     }
 
+    // Finalize WinRAR typing / extraction & WAV player playhead deterministically at t
+    if (state.winrar.pwdTypeDur > 0 && state.winrar.pwdText.length > 0) {
+      const dt = Math.max(0, t - state.winrar.pwdStartT);
+      const n = Math.max(
+        0,
+        Math.min(
+          state.winrar.pwdText.length,
+          Math.floor((dt / state.winrar.pwdTypeDur) * state.winrar.pwdText.length) + (dt > 0.02 ? 1 : 0)
+        )
+      );
+      state.winrar.pwdTyped = state.winrar.pwdText.slice(0, n);
+    } else {
+      state.winrar.pwdTyped = state.winrar.pwdText;
+    }
+    if (state.winrar.extractDur > 0) {
+      state.winrar.extractPct = Math.max(0, Math.min(100, ((t - state.winrar.extractStartT) / state.winrar.extractDur) * 100));
+    }
+    state.wavPlayer.pos = state.wavPlayer.playing ? evalWavPos(state.wavPlayer, t) : Math.min(state.wavPlayer.duration, state.wavPlayer.startPos);
+
     // Finalize per-window scroll / autotype animations
     const openWins = Array.from(winMap.values()).sort((a, b) => a.z - b.z);
     for (const w of openWins) {
@@ -903,6 +1019,16 @@
   function evalScroll(anim, t) {
     const p = easeValue((t - anim.t0) / anim.dur, "inOutQuad");
     return anim.from + (anim.to - anim.from) * p;
+  }
+
+  function evalWavPos(wp, t) {
+    const dur = wp.duration || 26.0;
+    const rawPos = wp.startPos + Math.max(0, t - wp.playStartT) * (wp.rate || 1.0);
+    if (!wp.autoLoop || rawPos <= wp.loopEnd) {
+      return Math.min(dur, rawPos);
+    }
+    const span = Math.max(0.5, wp.loopEnd - wp.loopStart);
+    return wp.loopStart + ((rawPos - wp.loopStart) % span);
   }
 
   function evalCursor(anim, t) {
@@ -1092,6 +1218,11 @@
     dom.trayVolIcon.textContent = state.trayMute.muted ? "🔇" : "🔊";
     dom.trayVolIcon.classList.toggle("muted-ico", state.trayMute.muted);
     dom.trayMuteBanner.classList.toggle("hidden", !state.trayMute.bannerVisible);
+    dom.trayMuteBanner.classList.toggle("unmuted-banner", !state.trayMute.muted);
+    const muteDot = dom.trayMuteBanner.querySelector(".mute-dot");
+    if (muteDot) {
+      muteDot.textContent = state.trayMute.muted ? "🔇" : "🔊";
+    }
     if (state.trayMute.bannerVisible) {
       dom.trayMuteText.textContent = state.trayMute.label;
     }
