@@ -27,7 +27,7 @@
   - `原创_2007二手电脑怪谈/scripts/generate_ep05_assets.mjs`、`validate_timeline.py`、`smoke_test_studio.mjs`、`build_audio.py`
   - `原创_2007二手电脑怪谈/output/ep05_final.mp4`、`output/ep05_qa_sheet.jpg`
 
-- **Git 提交**：待提交
+- **Git 提交**：`d3c3420 feat: build 2007 XiaoMan ep05 minesweeper wav studio and render ep05`
 
 ---
 
