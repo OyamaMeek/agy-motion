@@ -21,4 +21,4 @@
 - [x] 切片 3：向后兼容扩展 `studio/`（`ep06_pre`/`ep06_clean` 桌面、XP 开始菜单与三按钮关机弹窗、XP 关机/BIOS/开机启动层、`bsod_purge` 0%–100% 清除蓝屏与母亲口吻求饶气泡、小满彻底消失、`我的电脑` Z 盘消失、校内网昨夜二手转让帖详情页）
 - [x] 切片 4：编写 `story/ep06_timeline.json`（175 条单调事件、`0.0s–245.0s` / `7350` 帧）并扩展 `scripts/validate_timeline.py` 通过第 01–06 集全季校验
 - [x] 切片 5：扩展 `scripts/build_audio.py` 生成并校验 `assets/audio/ep06_audio.wav`（`-25.0 dB` 均值、`-1.2 dB` 峰值、末尾 4 秒 `-91.0 dB`）；运行 `smoke_test_studio.mjs` 完成第 01–06 集零报错回归与第 06 集 9 帧只读视觉复核 9/9 全部 PASS
-- [x] 切片 6：运行 `scripts/render_video.mjs --episode ep06` 导出 `output/ep06_final.mp4`（`26.06 MB`）与 `output/ep06_qa_sheet.jpg`（12/12 全部 PASS），完成全季 6 集收官验收与 `docs/CHANGELOG.md` 更新
+- [x] 切片 6：运行 `scripts/render_video.mjs --episode ep06` 导出 `output/ep06_final.mp4`（`26.06 MB`）与 `output/ep06_qa_sheet.jpg`（12/12 全部 PASS），完成全季 6 集收官验收与 `docs/CHANGELOG.md` 更新（主交付提交 `48ed4d6`）

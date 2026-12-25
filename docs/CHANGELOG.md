@@ -27,7 +27,7 @@
   - `原创_2007二手电脑怪谈/scripts/generate_ep06_assets.mjs`、`validate_timeline.py`、`smoke_test_studio.mjs`、`build_audio.py`
   - `原创_2007二手电脑怪谈/output/ep06_final.mp4`、`output/ep06_qa_sheet.jpg`
 
-- **Git 提交**：待提交
+- **Git 提交**：`48ed4d6 feat: build 2007 XiaoMan ep06 purge finale studio and render ep06`
 
 ---
 
